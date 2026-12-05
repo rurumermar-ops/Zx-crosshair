@@ -77,6 +77,12 @@
   .tabsw button { font: 700 15px var(--font); color: var(--muted); background: none; border: 0; padding: 10px 20px; border-radius: 12px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
   .tabsw button.on { color: #fff; background: linear-gradient(100deg, var(--acc-d), var(--pink)); box-shadow: 0 8px 24px -8px rgba(217,70,239,.8); }
   .gen { display: grid; grid-template-columns: 110px 190px 1fr auto; gap: 10px; align-items: end; padding: 20px; border-radius: 22px; background: var(--glass); border: 1px solid var(--stroke); margin-bottom: 18px; }
+  .dverify { grid-template-columns: 1fr auto; }
+  .dv-out { grid-column: 1 / -1; font-weight: 700; font-size: 14px; }
+  .dv-out:empty { display: none; }
+  .dv-out.ok { color: #4ade80; } .dv-out.bad { color: #f87171; }
+  .prem-star { color: #fbbf24; margin-right: 4px; }
+  .item.premium { border-color: rgba(251,191,36,.45); box-shadow: 0 0 0 1px rgba(251,191,36,.18) inset; }
   .gen label { display: grid; gap: 6px; font-weight: 700; font-size: 13px; color: var(--muted); }
   .gen input, .gen select { font: 600 14px var(--font); color: var(--text); padding: 11px 13px; border-radius: 12px; background: rgba(10,4,24,.5); border: 1px solid var(--stroke); outline: none; width: 100%; }
   .gen select option { background: var(--panel); }
@@ -169,6 +175,11 @@
         <button class="btn btn-primary" type="submit">🔑 Generar</button>
       </form>
       <div class="newkeys" id="newkeys"><b>¡Claves nuevas! Cópialas y pásaselas a quien quieras:</b><pre id="newkeys-txt"></pre><button class="btn btn-sm btn-ghost" id="copyall">Copiar todas</button></div>
+      <form class="gen dverify" id="dverify">
+        <label>Verificar código de Discord (ZXP-…)<input name="c" maxlength="12" placeholder="ZXP-1A2B3C4D" autocomplete="off"></label>
+        <button class="btn btn-ghost" type="submit">👑 Comprobar</button>
+        <div class="dv-out" id="dv-out"></div>
+      </form>
       <div class="filters">
         <input id="kq" placeholder="Buscar clave o nota…">
         <select id="kf"><option value="">Todas</option><option value="libre">Sin usar</option><option value="usada">En uso</option><option value="revocada">Revocadas</option><option value="caducada">Caducadas</option></select>
@@ -190,6 +201,6 @@
 
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="admin.js?v=38d"></script>
+<script src="admin.js?v=39a"></script>
 </body>
 </html>

@@ -261,6 +261,19 @@
   function bad(el) { el.classList.remove("bad"); void el.offsetWidth; el.classList.add("bad"); el.focus(); }
   [form.titulo, form.descripcion].forEach(el => el.addEventListener("input", () => el.classList.remove("bad")));
 
+  // Soporte prioritario: la app abre la web con ?premium=CLAVE
+  const qs = new URLSearchParams(location.search);
+  const premKey = (qs.get("premium") || sessionStorage.getItem("zx_prem") || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 40);
+  if (premKey) {
+    sessionStorage.setItem("zx_prem", premKey);
+    const note = document.createElement("div");
+    note.className = "prem-note";
+    note.textContent = "⭐ Soporte prioritario Premium: tu mensaje sale el primero en la lista.";
+    form.insertBefore(note, form.querySelector(".field"));
+    if (qs.get("v") && form.version_app) form.version_app.value = qs.get("v").slice(0, 20);
+    if (qs.has("premium")) history.replaceState(null, "", location.pathname + location.hash);
+  }
+
   form.addEventListener("submit", async e => {
     e.preventDefault();
     if (form.web.value) return;                           // trampa para bots
@@ -294,7 +307,11 @@
         contacto: form.contacto.value.trim().slice(0, 100) || null,
         adjuntos, navegador: navigator.userAgent.slice(0, 300),
       };
-      const { error } = await client.from("reportes").insert(row);
+      if (premKey) row.clave = premKey;
+      let { error } = await client.from("reportes").insert(row);
+      if (error && premKey && /clave/.test(error.message)) {   // la columna aún no existe en Supabase
+        delete row.clave; row.titulo = "⭐ " + row.titulo; ({ error } = await client.from("reportes").insert(row));
+      }
       if (error) throw new Error(error.message);
       bar.style.width = "100%";
       localStorage.setItem("zx_last_report", Date.now());

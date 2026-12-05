@@ -110,6 +110,27 @@
         </div></div>`;
     }).join("") : `<div class="empty">Todavía no hay claves. Genera la primera arriba 🔑</div>`;
   }
+  // código del rol Premium en Discord: «ZXP-» + 8 primeras letras de sha256("zx-discord|" + clave)
+  async function discordCode(clave) {
+    const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("zx-discord|" + clave));
+    return "ZXP-" + [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 8).toUpperCase();
+  }
+  $("#dverify").addEventListener("submit", async e => {
+    e.preventDefault();
+    const out = $("#dv-out"), c = e.target.c.value.trim().toUpperCase();
+    if (!/^ZXP-[0-9A-F]{8}$/.test(c)) { out.className = "dv-out bad"; out.textContent = "Tiene que ser ZXP- y 8 letras/números"; return; }
+    if (!keys.length) await loadKeys();
+    for (const k of keys) {
+      if (await discordCode(k.clave) === c) {
+        const s = kState(k);
+        out.className = "dv-out " + (s === "usada" ? "ok" : "bad");
+        out.textContent = s === "usada" ? `✅ Válido: clave ${k.clave} (${k.nota || "sin nota"}) en uso. Dale el rol Premium 👑`
+          : `⚠️ Es de la clave ${k.clave}, pero está «${K_NAMES[s]}». No le des el rol.`;
+        return;
+      }
+    }
+    out.className = "dv-out bad"; out.textContent = "❌ Ese código no es de ninguna clave";
+  });
   $("#kq").addEventListener("input", renderKeys); $("#kf").addEventListener("input", renderKeys);
   $("#kreload").addEventListener("click", loadKeys);
   $("#klist").addEventListener("click", async e => {
@@ -149,7 +170,9 @@
       const { data: adm } = await db.from("admins").select("user_id").limit(1);
       if (!adm || !adm.length) toast("Tu usuario aún no es admin en Supabase");
     }
-    rows = data; render();
+    rows = data.sort((a, b) => (!!b.clave - !!a.clave) || (new Date(b.creado) - new Date(a.creado)));
+    if (rows.some(r => r.clave) && !keys.length) loadKeys();
+    render();
   }
 
   function render() {
@@ -163,9 +186,9 @@
     const list = rows.filter(r => (!ft || r.tipo === ft) && (!fe || (fe === "abiertos" ? open(r) : r.estado === fe))
       && (!q || [r.titulo, r.descripcion, r.contacto, r.nota_admin].join(" ").toLowerCase().includes(q)));
     $("#list").innerHTML = list.length ? list.map((r, i) => `
-      <div class="item ${r.estado}" data-id="${r.id}" style="animation-delay:${Math.min(i, 12) * 30}ms">
+      <div class="item ${r.estado}${r.clave ? " premium" : ""}" data-id="${r.id}" style="animation-delay:${Math.min(i, 12) * 30}ms">
         <div class="ti ${r.tipo}"><svg><use href="#i-${r.tipo === "bug" ? "bug" : "bulb"}"/></svg></div>
-        <div><h3>${esc(r.titulo)}</h3><p>${esc(r.descripcion)}</p></div>
+        <div><h3>${r.clave ? `<span class="prem-star" title="Usuario Premium: soporte prioritario">⭐</span>` : ""}${esc(r.titulo)}</h3><p>${esc(r.descripcion)}</p></div>
         <div class="meta">${(r.adjuntos || []).length ? `<span class="clip"><svg><use href="#i-clip"/></svg>${r.adjuntos.length}</span>` : ""}
           <span>${new Date(r.creado).toLocaleString("es-ES", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
           <span class="badge b-${r.estado}">${ESTADOS[r.estado] || r.estado}</span></div>
@@ -186,6 +209,7 @@
         ${r.version_app ? `<div><b>Versión app</b>${esc(r.version_app)}</div>` : ""}
         ${r.windows ? `<div><b>Windows</b>${esc(r.windows)}</div>` : ""}
         ${r.contacto ? `<div><b>Contacto</b>${esc(r.contacto)}</div>` : ""}
+        ${r.clave ? `<div><b>⭐ Premium</b>${esc(r.clave)} ${(() => { const k = keys.find(x => x.clave === r.clave); return k ? "(" + K_NAMES[kState(k)] + ")" : ""; })()}</div>` : ""}
       </div>
       <div class="desc">${esc(r.descripcion)}</div>
       <div class="media" id="media">${(r.adjuntos || []).length ? "Cargando adjuntos…" : ""}</div>

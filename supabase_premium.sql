@@ -88,3 +88,54 @@ revoke all on function public.canjear_clave(text, text) from public;
 revoke all on function public.estado_clave(text, text) from public;
 grant execute on function public.canjear_clave(text, text) to anon, authenticated;
 grant execute on function public.estado_clave(text, text) to anon, authenticated;
+
+-- 4) Copia en la nube (Premium) ---------------------------------------------------
+create table if not exists public.copias (
+  clave_id    uuid primary key references public.claves(id) on delete cascade,
+  datos       jsonb not null,
+  actualizada timestamptz not null default now()
+);
+alter table public.copias enable row level security;   -- sin políticas: solo se usa con las funciones
+
+create or replace function public.guardar_copia(p_clave text, p_dispositivo text, p_datos jsonb)
+returns json language plpgsql security definer set search_path = public as $$
+declare k public.claves;
+begin
+  select * into k from public.claves where clave = upper(trim(p_clave));
+  if not found or not k.usada or k.revocada or k.dispositivo is distinct from p_dispositivo then
+    return json_build_object('ok', false, 'error', 'no_valida');
+  end if;
+  if octet_length(p_datos::text) > 1000000 then
+    return json_build_object('ok', false, 'error', 'muy_grande');
+  end if;
+  insert into public.copias (clave_id, datos, actualizada) values (k.id, p_datos, now())
+    on conflict (clave_id) do update set datos = excluded.datos, actualizada = now();
+  return json_build_object('ok', true);
+end $$;
+
+create or replace function public.cargar_copia(p_clave text, p_dispositivo text)
+returns json language plpgsql security definer set search_path = public as $$
+declare k public.claves; c public.copias;
+begin
+  select * into k from public.claves where clave = upper(trim(p_clave));
+  if not found or not k.usada or k.revocada or k.dispositivo is distinct from p_dispositivo then
+    return json_build_object('ok', false, 'error', 'no_valida');
+  end if;
+  select * into c from public.copias where clave_id = k.id;
+  if not found then
+    return json_build_object('ok', false, 'error', 'sin_copia');
+  end if;
+  return json_build_object('ok', true, 'datos', c.datos, 'fecha', c.actualizada);
+end $$;
+
+revoke all on function public.guardar_copia(text, text, jsonb) from public;
+revoke all on function public.cargar_copia(text, text) from public;
+grant execute on function public.guardar_copia(text, text, jsonb) to anon, authenticated;
+grant execute on function public.cargar_copia(text, text) to anon, authenticated;
+
+-- 5) Soporte prioritario: los reportes pueden llevar la clave Premium --------------
+do $$ begin
+  if to_regclass('public.reportes') is not null then
+    alter table public.reportes add column if not exists clave text;
+  end if;
+end $$;
