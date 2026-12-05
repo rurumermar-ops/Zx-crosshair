@@ -1,13 +1,13 @@
 {
-  "version": "4.2",
+  "version": "4.3",
   "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
-  "obligatoria": true,
+  "obligatoria": false,
   "minima": "4.2",
   "novedades": [
-    "Arreglado: al escribir una @ ya no salta la alerta «GG WP»",
-    "Cuentas: inicia sesión y marca «Recordar esta cuenta»",
-    "Tus miras, perfiles y ajustes se guardan en la nube y los tienes en cualquier PC",
-    "El Premium va con tu cuenta (las claves antiguas se pasan solas a tu cuenta)"
+    "Colección Élite: 8 temas Premium animados (agujero negro, synthwave, tormenta, medusas, código…)",
+    "La letra de Spotify va al segundo: aunque pauses, adelantes o la empieces a medias",
+    "La ruedita del ratón ya no cambia las opciones sin querer",
+    "Instalador y desinstalador nuevos con el diseño de la app"
   ]
 }
