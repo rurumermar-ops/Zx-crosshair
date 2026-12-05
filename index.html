@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zx_Crosshair 💎 · Tu mira, fija y perfecta</title>
+<meta name="description" content="Zx_Crosshair: mira fija encima de cualquier juego, overlays de FPS, temporizadores, teclas en pantalla, calculadora de sensibilidad y mucho más. Gratis para Windows.">
+<meta name="theme-color" content="#120827">
+<meta property="og:title" content="Zx_Crosshair 💎">
+<meta property="og:description" content="Tu mira, fija y perfecta. Encima de cualquier juego.">
+<meta property="og:image" content="assets/img/inicio.webp">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+  <canvas id="stars"></canvas>
+  <div class="grain"></div>
+</div>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<!-- ======================== barra ======================== -->
+<header class="nav" id="nav">
+  <a class="brand" href="#inicio" aria-label="Zx_Crosshair">
+    <span class="logo"><svg viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#f0abfc"/></linearGradient></defs><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="#170a33" stroke="url(#lg)" stroke-width="2"/><g stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M20 9v6M20 25v6M9 20h6M25 20h6"/></g><circle cx="20" cy="20" r="2.2" fill="#f0abfc"/></svg></span>
+    <span class="brand-name">Zx_Crosshair</span><span class="gem">💎</span>
+  </a>
+  <nav class="links">
+    <a href="#funciones">Funciones</a>
+    <a href="#capturas">Capturas</a>
+    <a href="#tutorial">Instalación</a>
+    <a href="#comunidad">Comunidad</a>
+  </nav>
+  <a class="btn btn-sm btn-primary magnetic" href="#descargar"><svg class="ic"><use href="#i-download"/></svg>Descargar</a>
+</header>
+
+<main>
+<!-- ======================== portada ======================== -->
+<section class="hero" id="inicio">
+  <div class="hero-text">
+    <div class="pill reveal"><span class="dot"></span><span id="hero-version">Versión 3.7</span> · Gratis para Windows</div>
+    <h1 class="title">
+      <span class="line"><span class="word">Tu</span> <span class="word">mira,</span></span>
+      <span class="line"><span class="word shine">fija</span> <span class="word">y</span> <span class="word shine">perfecta.</span></span>
+    </h1>
+    <p class="lead reveal">Una mira encima de cualquier juego que no se mueve, no molesta y los clics la atraviesan. Con contador de FPS reales, temporizadores, teclas en pantalla, perfiles por juego y tu sensibilidad perfecta.</p>
+    <div class="cta reveal">
+      <a class="btn btn-primary btn-lg magnetic" href="#descargar" id="hero-download"><svg class="ic"><use href="#i-download"/></svg>Descargar gratis</a>
+      <a class="btn btn-discord btn-lg magnetic" target="_blank" rel="noopener" data-discord><svg class="ic"><use href="#i-discord"/></svg>Únete al Discord</a>
+    </div>
+    <div class="mini reveal">
+      <span><svg class="ic"><use href="#i-check"/></svg>Sin anuncios</span>
+      <span><svg class="ic"><use href="#i-check"/></svg>Casi 0 % de CPU jugando</span>
+      <span><svg class="ic"><use href="#i-check"/></svg>Español · English</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <svg class="big-cross" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
+      <circle class="draw" cx="100" cy="100" r="78" fill="none" stroke="url(#cg)" stroke-width="3" stroke-dasharray="30 14"/>
+      <g class="draw arms" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M100 30v42M100 128v42M30 100h42M128 100h42"/></g>
+      <circle cx="100" cy="100" r="6" fill="#f0abfc" class="pulse-dot"/>
+    </svg>
+    <div class="shot tilt" data-tilt>
+      <img src="assets/img/inicio.webp" alt="Ventana principal de Zx_Crosshair" width="1600" height="982">
+      <div class="glare"></div>
+    </div>
+    <div class="float-card fc1"><img src="assets/img/aviso.webp" alt="Aviso de logro desbloqueado" loading="lazy"></div>
+  </div>
+  <a class="scroll-hint" href="#funciones" aria-label="Bajar"><span></span></a>
+</section>
+
+<!-- ======================== marquesina ======================== -->
+<div class="marquee" aria-label="Funciona con">
+  <div class="track">
+    <span>FORTNITE</span><i>✦</i><span>VALORANT</span><i>✦</i><span>CS2</span><i>✦</i><span>APEX LEGENDS</span><i>✦</i><span>OVERWATCH 2</span><i>✦</i><span>CALL OF DUTY</span><i>✦</i><span>RAINBOW SIX</span><i>✦</i><span>MINECRAFT</span><i>✦</i><span>ROBLOX</span><i>✦</i><span>PUBG</span><i>✦</i>
+    <span>FORTNITE</span><i>✦</i><span>VALORANT</span><i>✦</i><span>CS2</span><i>✦</i><span>APEX LEGENDS</span><i>✦</i><span>OVERWATCH 2</span><i>✦</i><span>CALL OF DUTY</span><i>✦</i><span>RAINBOW SIX</span><i>✦</i><span>MINECRAFT</span><i>✦</i><span>ROBLOX</span><i>✦</i><span>PUBG</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ======================== números ======================== -->
+<section class="stats">
+  <div class="stat reveal"><b data-count="50" data-suffix="+">0</b><span>miras listas para usar</span></div>
+  <div class="stat reveal"><b data-count="28">0</b><span>logros que desbloquear</span></div>
+  <div class="stat reveal"><b data-count="8">0</b><span>temas de color</span></div>
+  <div class="stat reveal"><b data-count="0" data-suffix=" €">0</b><span>para siempre</span></div>
+</section>
+
+<!-- ======================== funciones ======================== -->
+<section class="section" id="funciones">
+  <div class="head reveal">
+    <span class="kicker">Funciones</span>
+    <h2>Todo lo que necesitas.<br><span class="grad">Nada que estorbe.</span></h2>
+  </div>
+  <div class="features">
+    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-target"/></svg></div><h3>Mira fija encima del juego</h3><p>Siempre en el centro, encima de cualquier juego en «ventana sin bordes». Los clics la atraviesan. Se enseña o se oculta con F8.</p></article>
+    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-sliders"/></svg></div><h3>Diséñala en directo</h3><p>Color, tamaño, grosor, hueco, contorno, punto, círculo… o usa una imagen. Todo se ve al instante.</p></article>
+    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-gauge"/></svg></div><h3>FPS reales</h3><p>Cuenta los fotogramas que el juego envía a la pantalla (como PresentMon o la Game Bar) y te dice el nombre del juego.</p></article>
+    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-timer"/></svg></div><h3>Overlays flotantes</h3><p>Temporizadores, cronómetros y las teclas que pulsas con CPS, siempre por encima. Perfecto para streams.</p></article>
+    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-users"/></svg></div><h3>Un perfil por juego</h3><p>Guarda una mira para Valorant, otra para Fortnite… y cambia en plena partida con F9.</p></article>
+    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-mouse"/></svg></div><h3>Tu sensibilidad perfecta</h3><p>Pon tus DPI: te calcula los cm/360, la pasa a otros juegos y te ayuda a encontrar la ideal en 7 rondas.</p></article>
+    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-search"/></svg></div><h3>Buscador Ctrl+K</h3><p>Escribe lo que buscas y te lleva directo al ajuste, iluminado. Nunca más perderte entre opciones.</p></article>
+    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-trophy"/></svg></div><h3>Logros y estadísticas</h3><p>Cuánto juegas con cada mira, días seguidos, clics… y 28 logros que ir desbloqueando.</p></article>
+    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-bolt"/></svg></div><h3>Ligera de verdad</h3><p>Mientras juegas deja de animarse y apenas usa CPU. Se inicia con Windows y espera en la bandeja.</p></article>
+  </div>
+</section>
+
+<!-- ======================== capturas ======================== -->
+<section class="section" id="capturas">
+  <div class="head reveal">
+    <span class="kicker">Capturas</span>
+    <h2>Diseño de <span class="grad">cristal líquido</span>.</h2>
+    <p class="sub">Fondos que se mueven, brillos que siguen al ratón y 8 temas de color.</p>
+  </div>
+  <div class="gallery reveal">
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-img="en_juego" role="tab">En el juego</button>
+      <button class="tab" data-img="miras" role="tab">Miras</button>
+      <button class="tab" data-img="diseno" role="tab">Diseño</button>
+      <button class="tab" data-img="overlays" role="tab">Overlays</button>
+      <button class="tab" data-img="sensibilidad" role="tab">Sensibilidad</button>
+      <button class="tab" data-img="logros" role="tab">Logros</button>
+      <button class="tab" data-img="buscador" role="tab">Buscador</button>
+    </div>
+    <div class="viewer tilt-soft">
+      <img id="gal-img" src="assets/img/en_juego.webp" alt="Captura de Zx_Crosshair" loading="lazy">
+      <div class="viewer-cap" id="gal-cap">La mira y los overlays encima de una partida</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== tutorial en vídeo ======================== -->
+<section class="section" id="tutorial">
+  <div class="head reveal">
+    <span class="kicker">Instalación</span>
+    <h2>Instalada en <span class="grad">30 segundos</span>.</h2>
+    <p class="sub">Descarga, extrae y abre. Este vídeo te lo enseña paso a paso.</p>
+  </div>
+  <div class="player reveal" id="player">
+    <video id="vid" preload="metadata" playsinline poster="assets/video/poster.webp">
+      <source src="assets/video/tutorial_instalacion.mp4" type="video/mp4">
+    </video>
+    <button class="play-big" id="play-big" aria-label="Reproducir el tutorial"><svg><use href="#i-play"/></svg></button>
+    <div class="controls">
+      <button class="cbtn" id="pp" aria-label="Reproducir / pausar"><svg><use href="#i-play"/></svg></button>
+      <div class="bar" id="bar"><div class="fill" id="fill"></div><div class="marks" id="marks"></div></div>
+      <span class="time" id="time">0:00</span>
+      <button class="cbtn" id="fs" aria-label="Pantalla completa"><svg><use href="#i-expand"/></svg></button>
+    </div>
+  </div>
+  <div class="chapters reveal" id="chapters">
+    <button data-t="2.4"><b>1</b>Descarga</button>
+    <button data-t="6.5"><b>2</b>Extrae el zip</button>
+    <button data-t="13.8"><b>3</b>Aviso de Windows</button>
+    <button data-t="22.4"><b>4</b>Instala</button>
+    <button data-t="28.6"><b>5</b>¡A jugar!</button>
+  </div>
+  <ol class="steps reveal">
+    <li><b>Descarga</b> el archivo <code>Zx_Crosshair_Instalador.zip</code>.</li>
+    <li>Clic derecho en el zip › <b>Extraer todo…</b> › <b>Extraer</b>.</li>
+    <li>Abre <code>Zx_Crosshair_Setup.exe</code>. Si Windows avisa: <b>Más información</b> › <b>Ejecutar de todas formas</b>.</li>
+    <li>Se instala sola y se abre. ¡Ya tienes la mira en pantalla!</li>
+  </ol>
+</section>
+
+<!-- ======================== aviso de Windows ======================== -->
+<section class="section" id="seguridad">
+  <div class="warn-card reveal">
+    <div class="warn-icon"><svg><use href="#i-shield"/></svg></div>
+    <div class="warn-body">
+      <span class="kicker">Importante</span>
+      <h2>¿Windows dice que puede ser peligrosa?</h2>
+      <p>Es normal y <b>no es un virus</b>. Windows SmartScreen (y a veces el antivirus) avisa con cualquier programa que <b>no está firmado digitalmente</b>. Ese certificado de «editor identificado» cuesta cientos de euros al año, y Zx_Crosshair es gratis y la hace una sola persona, así que todavía no lo tiene.</p>
+      <div class="warn-grid">
+        <div><b>Qué verás</b><span>«Windows protegió su PC» o «Editor desconocido».</span></div>
+        <div><b>Qué hacer</b><span>Pulsa <u>Más información</u> y luego <u>Ejecutar de todas formas</u>.</span></div>
+        <div><b>Por qué es segura</b><span>No pide administrador para instalarse, no tiene anuncios y solo dibuja tu mira. Por dentro usa el Python oficial, por eso en el Administrador de tareas aparece como «Python».</span></div>
+      </div>
+      <p class="fine">Descárgala siempre desde esta página o desde el Discord oficial. Si alguien te la pasa por otro sitio, no la abras.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== descarga ======================== -->
+<section class="section" id="descargar">
+  <div class="dl-card reveal">
+    <div class="dl-glow"></div>
+    <div class="dl-left">
+      <span class="kicker">Descargar</span>
+      <h2>Zx_Crosshair <span class="grad" id="dl-version">3.7</span></h2>
+      <p class="sub" id="dl-meta">Windows 10 y 11 · 64 bits · sin Python ni nada más</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg magnetic" id="dl-btn" href="descargas/Zx_Crosshair_Instalador.zip" download><svg class="ic"><use href="#i-download"/></svg><span>Descargar instalador</span></a>
+        <a class="btn btn-ghost btn-lg" id="dl-all" target="_blank" rel="noopener"><svg class="ic"><use href="#i-list"/></svg>Todas las versiones</a>
+      </div>
+      <p class="fine">Al terminar de descargar, mira el <a href="#tutorial">vídeo de instalación</a>.</p>
+    </div>
+    <div class="dl-right">
+      <h3><svg class="ic"><use href="#i-sparkles"/></svg>Novedades</h3>
+      <div class="notes" id="dl-notes">
+        <ul>
+          <li>Buscador Ctrl+K que te lleva a cualquier ajuste.</li>
+          <li>Barra superior nueva y menú ordenado por grupos.</li>
+          <li>Avisos propios con el diseño de la app.</li>
+          <li>FPS reales sin abrir como administrador.</li>
+          <li>Mucho menos consumo de CPU mientras juegas.</li>
+          <li>Tutorial de bienvenida la primera vez.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== comunidad ======================== -->
+<section class="section" id="comunidad">
+  <div class="head reveal">
+    <span class="kicker">Comunidad</span>
+    <h2>Haz que Zx_Crosshair <span class="grad">sea aún mejor</span>.</h2>
+    <p class="sub">Únete al Discord, propón ideas o avisa de cualquier fallo. Lo leo todo.</p>
+  </div>
+  <div class="community">
+    <a class="discord-card reveal magnetic-soft" target="_blank" rel="noopener" data-discord>
+      <div class="dc-logo"><svg><use href="#i-discord"/></svg></div>
+      <h3>Servidor de Discord</h3>
+      <p>Novedades antes que nadie, miras de la comunidad, ayuda y sorteos.</p>
+      <span class="btn btn-discord">Entrar al Discord<svg class="ic"><use href="#i-arrow"/></svg></span>
+    </a>
+
+    <form class="report reveal" id="report" novalidate>
+      <div class="seg" role="tablist">
+        <button type="button" class="on" data-tipo="sugerencia"><svg class="ic"><use href="#i-bulb"/></svg>Sugerencia</button>
+        <button type="button" data-tipo="bug"><svg class="ic"><use href="#i-bug"/></svg>Reportar un bug</button>
+        <span class="seg-pill"></span>
+      </div>
+      <label class="field"><span>Título</span><input name="titulo" maxlength="120" required placeholder="Ej.: Que se pueda elegir la mira por color"></label>
+      <label class="field"><span id="desc-label">Cuéntamelo con detalle</span><textarea name="descripcion" maxlength="5000" rows="5" required placeholder="Cuanto más detalle, mejor."></textarea></label>
+      <div class="row2 only-bug">
+        <label class="field"><span>Versión de la app</span><input name="version_app" maxlength="20" placeholder="3.7"></label>
+        <label class="field"><span>Windows</span><select name="windows"><option>Windows 11</option><option>Windows 10</option><option>Otro / no lo sé</option></select></label>
+      </div>
+      <label class="field"><span>Tu Discord o email <i>(opcional, para responderte)</i></span><input name="contacto" maxlength="100" placeholder="usuario#0000"></label>
+      <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="drop" id="drop" tabindex="0">
+        <input type="file" id="files" accept="image/*,video/mp4,video/webm,video/quicktime" multiple hidden>
+        <svg class="ic"><use href="#i-upload"/></svg>
+        <div><b>Arrastra fotos o vídeos aquí</b><span>o haz clic para elegirlos · hasta <i id="max-n">6</i> archivos de <i id="max-mb">50</i> MB</span></div>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <button class="btn btn-primary btn-lg send magnetic" type="submit" id="send"><svg class="ic"><use href="#i-send"/></svg><span>Enviar</span></button>
+      <div class="progress" id="progress" hidden><div></div></div>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="brand"><span class="brand-name">Zx_Crosshair</span><span class="gem">💎</span></div>
+  <p>Hecho con cariño para jugar mejor. No está afiliado a ningún juego ni compañía.</p>
+  <div class="foot-links"><a href="#descargar">Descargar</a><a data-discord target="_blank" rel="noopener">Discord</a><a href="#comunidad">Sugerencias</a><a href="admin.html" class="muted">Admin</a></div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- iconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 11.8 0l.5.4a12.7 12.7 0 0 1-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.4-5.2-.7-9.8-3.4-13.7ZM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 13 4-4"/><circle cx="12" cy="13" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="M12 8v5M12 16.5v.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 11v9M9 4l1.5 2.5M15 4l-1.5 2.5M3 13h4M17 13h4M4 7l3 2M20 7l-3 2M4 19l3-2M20 19l-3-2"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

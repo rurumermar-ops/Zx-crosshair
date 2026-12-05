@@ -1,0 +1,127 @@
+/* Zx_Crosshair 💎 · panel de admin */
+(() => {
+  "use strict";
+  const C = window.ZX_CONFIG || {};
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const ESTADOS = { nuevo: "Nuevo", visto: "Visto", en_proceso: "En proceso", arreglado: "Arreglado", descartado: "Descartado" };
+  let toastT;
+  const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); };
+
+  if (!C.supabaseUrl || !C.supabaseAnonKey || !window.supabase) { $("#setup").hidden = false; return; }
+  const db = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
+  let rows = [];
+
+  async function start() {
+    const { data } = await db.auth.getSession();
+    if (data.session) enter(); else { $("#login").hidden = false; }
+  }
+
+  $("#login").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, m = $("#login-msg");
+    m.textContent = "";
+    const { error } = await db.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value });
+    if (error) { m.textContent = "Email o contraseña incorrectos"; return; }
+    enter();
+  });
+  $("#logout").addEventListener("click", async () => { await db.auth.signOut(); location.reload(); });
+  $("#reload").addEventListener("click", load);
+  ["#q", "#f-tipo", "#f-estado"].forEach(s => $(s).addEventListener("input", render));
+
+  async function enter() {
+    $("#login").hidden = true; $("#logout").hidden = false; $("#dash").hidden = false;
+    await load();
+    setInterval(load, 60000);
+  }
+
+  async function load() {
+    const { data, error } = await db.from("reportes").select("*").order("creado", { ascending: false }).limit(1000);
+    if (error) { toast("Error: " + error.message); return; }
+    if (!data.length && !rows.length) {
+      const { data: adm } = await db.from("admins").select("user_id").limit(1);
+      if (!adm || !adm.length) toast("Tu usuario aún no es admin: mira LEEME_WEB.md (paso del admin)");
+    }
+    rows = data; render();
+  }
+
+  function render() {
+    const q = $("#q").value.trim().toLowerCase(), ft = $("#f-tipo").value, fe = $("#f-estado").value;
+    const open = r => !["arreglado", "descartado"].includes(r.estado);
+    $("#k-total").textContent = rows.length;
+    $("#k-new").textContent = rows.filter(r => r.estado === "nuevo").length;
+    $("#k-bug").textContent = rows.filter(r => r.tipo === "bug" && open(r)).length;
+    $("#k-sug").textContent = rows.filter(r => r.tipo === "sugerencia").length;
+    $("#k-ok").textContent = rows.filter(r => r.estado === "arreglado").length;
+    const list = rows.filter(r => (!ft || r.tipo === ft) && (!fe || (fe === "abiertos" ? open(r) : r.estado === fe))
+      && (!q || [r.titulo, r.descripcion, r.contacto, r.nota_admin].join(" ").toLowerCase().includes(q)));
+    $("#list").innerHTML = list.length ? list.map((r, i) => `
+      <div class="item ${r.estado}" data-id="${r.id}" style="animation-delay:${Math.min(i, 12) * 30}ms">
+        <div class="ti ${r.tipo}"><svg><use href="#i-${r.tipo === "bug" ? "bug" : "bulb"}"/></svg></div>
+        <div><h3>${esc(r.titulo)}</h3><p>${esc(r.descripcion)}</p></div>
+        <div class="meta">${(r.adjuntos || []).length ? `<span class="clip"><svg><use href="#i-clip"/></svg>${r.adjuntos.length}</span>` : ""}
+          <span>${new Date(r.creado).toLocaleString("es-ES", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
+          <span class="badge b-${r.estado}">${ESTADOS[r.estado] || r.estado}</span></div>
+      </div>`).join("") : `<div class="empty">No hay nada por aquí todavía ✨</div>`;
+    document.querySelectorAll(".item").forEach(el => el.addEventListener("click", () => openRow(el.dataset.id)));
+  }
+
+  async function openRow(id) {
+    const r = rows.find(x => x.id === id); if (!r) return;
+    if (r.estado === "nuevo") { await update(r, { estado: "visto" }, true); }
+    const m = $("#modal");
+    m.innerHTML = `
+      <button class="close" id="m-close" aria-label="Cerrar"><svg><use href="#i-x"/></svg></button>
+      <span class="badge b-${r.estado}">${r.tipo === "bug" ? "🐞 Bug" : "💡 Sugerencia"}</span>
+      <h2>${esc(r.titulo)}</h2>
+      <div class="kv">
+        <div><b>Enviado</b>${new Date(r.creado).toLocaleString("es-ES")}</div>
+        ${r.version_app ? `<div><b>Versión app</b>${esc(r.version_app)}</div>` : ""}
+        ${r.windows ? `<div><b>Windows</b>${esc(r.windows)}</div>` : ""}
+        ${r.contacto ? `<div><b>Contacto</b>${esc(r.contacto)}</div>` : ""}
+      </div>
+      <div class="desc">${esc(r.descripcion)}</div>
+      <div class="media" id="media">${(r.adjuntos || []).length ? "Cargando adjuntos…" : ""}</div>
+      <label class="field"><span>Nota para ti</span><textarea id="m-note" rows="3" placeholder="Ej.: arreglado en la 3.8">${esc(r.nota_admin || "")}</textarea></label>
+      <div class="actions">
+        <select id="m-estado">${Object.entries(ESTADOS).map(([k, v]) => `<option value="${k}" ${k === r.estado ? "selected" : ""}>${v}</option>`).join("")}</select>
+        <button class="btn btn-primary" id="m-save">Guardar</button>
+        <button class="btn btn-danger" id="m-del">Borrar</button>
+      </div>
+      ${r.navegador ? `<p class="fine">${esc(r.navegador)}</p>` : ""}`;
+    $("#modal-bg").classList.add("open");
+    $("#m-close").onclick = close;
+    $("#m-save").onclick = async () => { await update(r, { estado: $("#m-estado").value, nota_admin: $("#m-note").value.trim() || null }); toast("Guardado ✓"); close(); };
+    $("#m-del").onclick = async () => {
+      if (!confirm("¿Borrar este reporte y sus adjuntos para siempre?")) return;
+      const paths = (r.adjuntos || []).map(a => a.path);
+      if (paths.length) await db.storage.from("adjuntos").remove(paths);
+      const { error } = await db.from("reportes").delete().eq("id", r.id);
+      if (error) return toast("Error: " + error.message);
+      rows = rows.filter(x => x.id !== r.id); render(); close(); toast("Borrado");
+    };
+    if ((r.adjuntos || []).length) {
+      const { data, error } = await db.storage.from("adjuntos").createSignedUrls(r.adjuntos.map(a => a.path), 3600);
+      const media = $("#media");
+      if (error) { media.textContent = "No se han podido cargar los adjuntos"; return; }
+      media.innerHTML = r.adjuntos.map((a, i) => {
+        const u = data[i] && data[i].signedUrl; if (!u) return "";
+        return a.tipo.startsWith("video") ? `<video src="${u}" controls preload="metadata"></video>`
+          : `<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(a.nombre)}"></a>`;
+      }).join("");
+    }
+  }
+
+  async function update(r, patch, silent) {
+    const { error } = await db.from("reportes").update(patch).eq("id", r.id);
+    if (error) { toast("Error: " + error.message); return; }
+    Object.assign(r, patch); render();
+    if (!silent) return;
+  }
+
+  function close() { $("#modal-bg").classList.remove("open"); }
+  $("#modal-bg").addEventListener("click", e => { if (e.target.id === "modal-bg") close(); });
+  addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+
+  start();
+})();
