@@ -1,13 +1,13 @@
 {
-  "version": "4.3",
+  "version": "4.4",
   "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
-  "obligatoria": false,
-  "minima": "4.2",
+  "obligatoria": true,
+  "minima": "4.4",
   "novedades": [
-    "Colección Élite: 8 temas Premium animados (agujero negro, synthwave, tormenta, medusas, código…)",
-    "La letra de Spotify va al segundo: aunque pauses, adelantes o la empieces a medias",
-    "La ruedita del ratón ya no cambia las opciones sin querer",
-    "Instalador y desinstalador nuevos con el diseño de la app"
+    "Todas las versiones nuevas se instalan solas: pantalla de actualización nueva",
+    "Chispas de colores al pulsar botones (se pueden quitar en Ajustes)",
+    "Colección Élite: 8 temas Premium animados",
+    "La letra de Spotify va al segundo y la ruedita ya no cambia opciones"
   ]
 }

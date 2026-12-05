@@ -225,10 +225,10 @@
       </div>
       <form class="vcard" id="vform">
         <h3>📦 Versión de la app</h3>
-        <p>Quien tenga una versión más vieja que la «última» verá el aviso de actualizar al abrir la app. Si pones una «mínima», los que estén por debajo tendrán que actualizar sí o sí.</p>
+        <p>Todas las versiones nuevas son obligatorias: quien tenga una más vieja que la «última» tendrá que actualizar al abrir la app (se descarga e instala sola).</p>
         <div class="vgrid">
           <label>Última versión<input name="ultima_version" maxlength="20" placeholder="4.1"></label>
-          <label>Versión mínima<input name="version_minima" maxlength="20" placeholder="(opcional)"></label>
+          <label>Obligatoria<input value="Siempre ✓" disabled title="Todas las versiones nuevas son obligatorias"></label>
           <label>Enlace de descarga<input name="descarga" maxlength="300" placeholder="https://…/Zx_Crosshair_Instalador.zip"></label>
         </div>
         <label style="margin-top:10px">Novedades (una por línea, salen en el aviso)<textarea name="novedades" rows="3" placeholder="Cuentas de usuario&#10;Tus miras en la nube"></textarea></label>
@@ -255,6 +255,6 @@
 
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="admin.js?v=41a"></script>
+<script src="admin.js?v=44a"></script>
 </body>
 </html>

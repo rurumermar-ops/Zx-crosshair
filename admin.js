@@ -203,7 +203,6 @@
   function fillCfg() {
     const f = $("#vform");
     f.ultima_version.value = cfg.ultima_version || "";
-    f.version_minima.value = cfg.version_minima || "";
     f.descarga.value = cfg.descarga || "";
     f.novedades.value = (Array.isArray(cfg.novedades) ? cfg.novedades : []).join("\n");
   }
@@ -247,11 +246,10 @@
   });
   $("#vform").addEventListener("submit", async e => {
     e.preventDefault();
-    const f = e.target, ver = f.ultima_version.value.trim(), min = f.version_minima.value.trim();
-    if (!/^\d+(\.\d+){0,3}$/.test(ver)) return toast("La última versión tiene que ser tipo 4.1");
-    if (min && !/^\d+(\.\d+){0,3}$/.test(min)) return toast("La versión mínima tiene que ser tipo 4.0 (o vacía)");
-    if (min && vcmp(min, ver) > 0) return toast("La mínima no puede ser mayor que la última");
-    const patch = { ultima_version: ver, version_minima: min || null, descarga: f.descarga.value.trim() || null,
+    const f = e.target, ver = f.ultima_version.value.trim();
+    if (!/^\d+(\.\d+){0,3}$/.test(ver)) return toast("La última versión tiene que ser tipo 4.4");
+    // todas las versiones nuevas son obligatorias: la mínima es siempre la última
+    const patch = { ultima_version: ver, version_minima: ver, descarga: f.descarga.value.trim() || null,
       novedades: f.novedades.value.split("\n").map(x => x.trim()).filter(Boolean).slice(0, 12) };
     const { error } = await db.from("app_config").update(patch).eq("id", 1);
     if (error) return toast("Error: " + error.message);
