@@ -11,6 +11,15 @@
   body { min-height: 100vh; }
   .wrap { width: min(1240px, calc(100% - 32px)); margin: 0 auto; padding: 100px 0 60px; }
   [hidden] { display: none !important; }
+  .ksetup { margin: 0 0 22px; padding: 24px 26px; border-radius: 22px; border: 1px solid rgba(251,191,36,.5);
+    background: linear-gradient(140deg, rgba(245,158,11,.16), rgba(20,10,30,.5)); }
+  .ksetup h3 { margin: 0 0 6px; font-size: 20px; }
+  .ksetup p { margin: 0 0 14px; color: var(--muted); }
+  .ksetup ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .ksetup li { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .ksetup li span { color: var(--muted); font-size: 14px; }
+  .ksetup .kstep { color: #fff; font-size: 15px; }
+  .ksetup kbd { padding: 1px 7px; border-radius: 6px; background: rgba(255,255,255,.1); border: 1px solid var(--stroke); font-size: 12px; }
   .login { max-width: 420px; margin: 12vh auto 0; padding: 36px; border-radius: 28px; background: var(--glass); border: 1px solid var(--stroke); backdrop-filter: blur(14px); display: grid; gap: 16px; text-align: center; animation: popIn .7s var(--spring); }
   .login h1 { margin: 0; font-size: 28px; letter-spacing: -.03em; }
   .login p { margin: 0; color: var(--muted); }
@@ -99,7 +108,7 @@
 <div class="wrap">
   <div class="setup" id="setup" hidden>
     <h2 style="font-size:26px;margin-top:0">Falta conectar la base de datos</h2>
-    <p style="color:var(--muted)">Abre <code>config.js</code> y pega <b>supabaseUrl</b> y <b>supabaseAnonKey</b> de tu proyecto de Supabase. Los pasos están en <code>LEEME_WEB.md</code>.</p>
+    <p style="color:var(--muted)">Abre <code>config.js</code> y pega <b>supabaseUrl</b> y <b>supabaseAnonKey</b> de tu proyecto de Supabase.</p>
   </div>
 
   <form class="login" id="login" hidden>
@@ -136,6 +145,16 @@
 
     <div id="tab-keys" hidden>
       <div class="top"><h1>Claves Premium</h1><button class="btn btn-sm btn-ghost" id="kreload">↻ Actualizar</button></div>
+      <div class="ksetup" id="ksetup" hidden>
+        <h3>⚙️ Falta un último paso (solo una vez)</h3>
+        <p>Tu base de datos todavía no tiene la tabla de claves. Haz esto y listo, ya no te lo volverá a pedir:</p>
+        <ol>
+          <li><button class="btn btn-sm btn-primary" id="kcopy">📋 1. Copiar el código</button></li>
+          <li><a class="btn btn-sm btn-ghost" id="kopen" target="_blank" rel="noopener">↗ 2. Abrir Supabase</a> <span>se abre el editor SQL de tu proyecto</span></li>
+          <li><span class="kstep">3. Pega el código (<kbd>Ctrl</kbd>+<kbd>V</kbd>) y pulsa el botón verde <b>Run</b>. Debe salir <i>Success</i>.</span></li>
+          <li><button class="btn btn-sm btn-ghost" id="kcheck">✓ 4. Ya lo he hecho, comprobar</button></li>
+        </ol>
+      </div>
       <div class="kpis">
         <div class="kpi"><b id="kk-total">0</b><span>creadas</span></div>
         <div class="kpi ok"><b id="kk-libre">0</b><span>sin usar</span></div>
@@ -171,6 +190,6 @@
 
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="admin.js?v=38b"></script>
+<script src="admin.js?v=38d"></script>
 </body>
 </html>

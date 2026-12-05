@@ -64,9 +64,28 @@
 
   async function loadKeys() {
     const { data, error } = await db.from("claves").select("*").order("creada", { ascending: false }).limit(2000);
-    if (error) { toast(error.code === "42P01" || /claves/.test(error.message) ? "Falta ejecutar supabase_premium.sql en Supabase" : "Error: " + error.message); return; }
+    const missing = error && (error.code === "42P01" || error.code === "PGRST205" || /claves/.test(error.message));
+    $("#ksetup").hidden = !missing;
+    $("#gen").hidden = !!missing;
+    if (error) { if (!missing) toast("Error: " + error.message); return false; }
     keys = data; renderKeys();
+    return true;
   }
+  // asistente para crear la tabla de claves en Supabase
+  const ref = (C.supabaseUrl.match(/https:\/\/([a-z0-9]+)\.supabase\.co/) || [])[1];
+  $("#kopen").href = ref ? "https://supabase.com/dashboard/project/" + ref + "/sql/new" : "https://supabase.com/dashboard";
+  $("#kcopy").addEventListener("click", async () => {
+    try {
+      const sql = await (await fetch("supabase_premium.sql", { cache: "no-store" })).text();
+      await navigator.clipboard.writeText(sql);
+      toast("Código copiado ✓ Ahora abre Supabase y pégalo");
+    } catch (_) { toast("No se pudo copiar. Abre supabase_premium.sql en el repo y cópialo a mano"); }
+  });
+  $("#kcheck").addEventListener("click", async () => {
+    if (await loadKeys()) toast("¡Listo! Ya puedes crear claves Premium 🔑");
+    else toast("Todavía no está. ¿Pulsaste Run y salió Success?");
+  });
+
   function renderKeys() {
     const st = keys.map(kState);
     $("#kk-total").textContent = keys.length;
@@ -115,7 +134,7 @@
     const f = e.target, n = Math.max(1, Math.min(50, +f.n.value || 1));
     const rows = Array.from({ length: n }, () => ({ clave: newKey(), duracion_dias: f.dias.value ? +f.dias.value : null, nota: f.nota.value.trim() || null }));
     const { error } = await db.from("claves").insert(rows);
-    if (error) return toast(/claves/.test(error.message) ? "Falta ejecutar supabase_premium.sql en Supabase" : "Error: " + error.message);
+    if (error) { if (/claves/.test(error.message)) { $("#ksetup").hidden = false; return toast("Antes haz el paso de Supabase de arriba"); } return toast("Error: " + error.message); }
     $("#newkeys-txt").textContent = rows.map(r => r.clave).join("\n");
     $("#newkeys").classList.remove("show"); void $("#newkeys").offsetWidth; $("#newkeys").classList.add("show");
     toast(n === 1 ? "Clave creada 🔑" : `${n} claves creadas 🔑`);
@@ -128,7 +147,7 @@
     if (error) { toast("Error: " + error.message); return; }
     if (!data.length && !rows.length) {
       const { data: adm } = await db.from("admins").select("user_id").limit(1);
-      if (!adm || !adm.length) toast("Tu usuario aún no es admin: mira LEEME_WEB.md (paso del admin)");
+      if (!adm || !adm.length) toast("Tu usuario aún no es admin en Supabase");
     }
     rows = data; render();
   }
