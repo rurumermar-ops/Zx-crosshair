@@ -182,7 +182,7 @@ create table if not exists public.app_config (
   novedades      jsonb not null default '[]'::jsonb
 );
 insert into public.app_config (id, ultima_version, descarga) values
-  (1, '4.1', 'https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip')
+  (1, '4.2', 'https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip')
   on conflict (id) do nothing;
 
 alter table public.cuentas    enable row level security;
