@@ -473,3 +473,32 @@ code, kbd.k { background: rgba(255,255,255,.08); border: 1px solid var(--stroke)
 
 .prem-note { padding: 12px 16px; border-radius: 14px; font-weight: 700; font-size: 14px; color: #fde68a;
   background: linear-gradient(135deg, rgba(251,191,36,.16), rgba(251,191,36,.05)); border: 1px solid rgba(251,191,36,.4); }
+
+/* 3.9: TikTok Live y música con letra */
+.c-tt, .c-lyr { grid-column: span 2; min-height: 330px; }
+.bento { grid-auto-rows: minmax(250px, auto); }
+.new-badge { position: absolute; top: 18px; right: 18px; z-index: 3; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  color: #1a0b2e; background: linear-gradient(135deg, #fde68a, #f0abfc); box-shadow: 0 4px 18px rgba(240,171,252,.35); }
+.tt-board { position: absolute; top: 18px; left: 20px; width: min(300px, 62%); padding: 10px 12px; border-radius: 16px;
+  background: rgba(10,4,24,.55); border: 1px solid var(--stroke); backdrop-filter: blur(8px); }
+.tt-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 6px; }
+.tt-clock { font-weight: 900; font-size: 13px; padding: 2px 9px; border-radius: 999px; background: #8b5cf6; font-variant-numeric: tabular-nums; }
+.tt-clock.warn { background: #ef4444; animation: ttp .5s ease-in-out infinite alternate; }
+@keyframes ttp { to { opacity: .55; } }
+.tt-rows { position: relative; height: 96px; }
+.tt-row { position: absolute; left: 0; right: 0; height: 28px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700;
+  transition: transform .6s var(--spring), background .6s; border-radius: 9px; padding: 0 6px; }
+.tt-row.flash { background: rgba(251,191,36,.22); }
+.tt-row .n { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #1a1206; flex: none; }
+.tt-row .av { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; color: #fff; flex: none; }
+.tt-row .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tt-row .co { color: #a5f3fc; font-variant-numeric: tabular-nums; }
+.lyr { position: absolute; top: 60px; left: 0; right: 0; text-align: center; display: grid; gap: 6px; padding: 0 16px; }
+.lyr small { color: var(--muted); font-weight: 700; font-size: 12px; }
+.lyr b { position: relative; font-size: clamp(18px, 2.2vw, 26px); font-weight: 900; color: #fff; letter-spacing: -.01em;
+  filter: drop-shadow(0 2px 0 #000) drop-shadow(0 0 10px rgba(196,181,253,.45)); transition: opacity .35s, transform .35s; }
+.lyr b span { background: linear-gradient(90deg, #c4b5fd var(--p, 0%), #fff var(--p, 0%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lyr b.out { opacity: 0; transform: translateY(-10px); }
+.lyr i { font-style: normal; font-weight: 800; color: rgba(255,255,255,.5); font-size: 15px; }
+@media (max-width: 1000px) { .c-tt, .c-lyr { grid-column: span 2; } }
+@media (max-width: 640px) { .c-tt, .c-lyr { grid-column: auto; min-height: 340px; } .tt-board { width: auto; right: 20px; top: 54px; } .c-tt { min-height: 380px; } }

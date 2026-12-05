@@ -344,3 +344,54 @@
     }
   }
 })();
+
+/* ---------- 3.9: demo de TikTok Live y de la letra flotando ---------- */
+(() => {
+  const rows = document.getElementById("ttrows"), clock = document.getElementById("ttclock");
+  if (rows) {
+    const people = [["Luna 💜", 280], ["darkdani_07", 190], ["Mia ✨", 120], ["Kira", 60], ["Pablo", 25]];
+    const med = ["#fbbf24", "#d1d5db", "#f59e0b"], els = {};
+    people.forEach(([n], i) => {
+      const r = document.createElement("div"); r.className = "tt-row";
+      r.innerHTML = '<span class="n"></span><span class="av"></span><span class="nm"></span><span class="co"></span>';
+      r.querySelector(".av").style.background = `hsl(${i * 67 % 360} 70% 55%)`;
+      r.querySelector(".av").textContent = n[0].toUpperCase(); r.querySelector(".nm").textContent = n;
+      rows.appendChild(r); els[n] = r;
+    });
+    const data = people.map(([n, c]) => ({ n, c }));
+    const draw = () => {
+      data.sort((a, b) => b.c - a.c);
+      data.forEach((d, i) => {
+        const r = els[d.n]; r.style.transform = `translateY(${i < 3 ? i * 32 : 200}px)`; r.style.opacity = i < 3 ? 1 : 0;
+        const n = r.querySelector(".n"); n.textContent = i + 1; n.style.background = med[i] || "#666";
+        r.querySelector(".co").textContent = "💎 " + d.c;
+      });
+    };
+    draw();
+    let left = 299;
+    setInterval(() => {
+      left = left <= 0 ? 299 : left - 1;
+      clock.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+      clock.classList.toggle("warn", left <= 10);
+    }, 1000);
+    setInterval(() => {
+      const d = data[Math.floor(Math.random() * data.length)];
+      d.c += [1, 1, 5, 5, 30, 99][Math.floor(Math.random() * 6)];
+      const r = els[d.n]; r.classList.add("flash"); setTimeout(() => r.classList.remove("flash"), 700);
+      draw();
+    }, 1400);
+  }
+  const line = document.getElementById("lyrline"), nxt = document.getElementById("lyrnext");
+  if (line) {
+    const L = ["La letra flota encima del juego", "y se colorea mientras suena", "sincronizada con tu canción", "o con lo que suena en Spotify"];
+    let i = 0, p = 0;
+    setInterval(() => {
+      p += 2.2;
+      if (p > 112) {
+        p = 0; i = (i + 1) % L.length; line.classList.add("out");
+        setTimeout(() => { line.firstChild.textContent = L[i]; nxt.textContent = L[(i + 1) % L.length]; line.classList.remove("out"); }, 300);
+      }
+      line.firstChild.style.setProperty("--p", Math.min(100, p) + "%");
+    }, 60);
+  }
+})();
