@@ -35,6 +35,91 @@
     setInterval(load, 60000);
   }
 
+  /* ---------- pestañas ---------- */
+  document.querySelectorAll("#tabsw button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#tabsw button").forEach(x => x.classList.toggle("on", x === b));
+    $("#tab-rep").hidden = b.dataset.tab !== "rep";
+    $("#tab-keys").hidden = b.dataset.tab !== "keys";
+    if (b.dataset.tab === "keys") loadKeys();
+  }));
+
+  /* ---------- claves premium ---------- */
+  let keys = [];
+  const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";       // sin O/0 ni I/1 para que no se confundan
+  function newKey() {
+    const out = [];
+    while (out.length < 12) {
+      const b = crypto.getRandomValues(new Uint8Array(16));
+      for (const x of b) if (x < 256 - (256 % ABC.length) && out.length < 12) out.push(ABC[x % ABC.length]);
+    }
+    return "ZX-" + out.slice(0, 4).join("") + "-" + out.slice(4, 8).join("") + "-" + out.slice(8).join("");
+  }
+  const kState = k => k.revocada ? "revocada" : !k.usada ? "libre"
+    : (k.duracion_dias && new Date(k.usada_en).getTime() + k.duracion_dias * 864e5 < Date.now()) ? "caducada" : "usada";
+  const K_NAMES = { libre: "Sin usar", usada: "En uso", revocada: "Revocada", caducada: "Caducada" };
+  const fdate = d => d ? new Date(d).toLocaleString("es-ES", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+
+  async function loadKeys() {
+    const { data, error } = await db.from("claves").select("*").order("creada", { ascending: false }).limit(2000);
+    if (error) { toast(error.code === "42P01" || /claves/.test(error.message) ? "Falta ejecutar supabase_premium.sql en Supabase" : "Error: " + error.message); return; }
+    keys = data; renderKeys();
+  }
+  function renderKeys() {
+    const st = keys.map(kState);
+    $("#kk-total").textContent = keys.length;
+    $("#kk-libre").textContent = st.filter(x => x === "libre").length;
+    $("#kk-usada").textContent = st.filter(x => x === "usada").length;
+    $("#kk-rev").textContent = st.filter(x => x === "revocada").length;
+    $("#kk-cad").textContent = st.filter(x => x === "caducada").length;
+    const q = $("#kq").value.trim().toLowerCase(), f = $("#kf").value;
+    const list = keys.filter((k, i) => (!f || st[i] === f) && (!q || (k.clave + " " + (k.nota || "")).toLowerCase().includes(q)));
+    $("#klist").innerHTML = list.length ? list.map((k, i) => {
+      const s = kState(k);
+      const dur = k.duracion_dias ? `${k.duracion_dias} días` : "para siempre";
+      const hasta = k.usada && k.duracion_dias ? ` · hasta el ${fdate(new Date(new Date(k.usada_en).getTime() + k.duracion_dias * 864e5))}` : "";
+      return `<div class="krow" style="animation-delay:${Math.min(i, 12) * 25}ms">
+        <div><code>${esc(k.clave)}</code> <span class="badge b-${s}">${K_NAMES[s]}</span>
+          <div class="sub2">${esc(k.nota || "Sin nota")} · Premium ${dur} · creada ${fdate(k.creada)}${k.usada ? ` · canjeada ${fdate(k.usada_en)}${hasta}` : ""}</div></div>
+        <div class="acts">
+          <button class="mini-btn" data-act="copy" data-id="${k.id}">Copiar</button>
+          <button class="mini-btn" data-act="rev" data-id="${k.id}">${k.revocada ? "Reactivar" : "Revocar"}</button>
+          ${k.usada && !k.revocada ? `<button class="mini-btn" data-act="free" data-id="${k.id}" title="Deja que se use en otro ordenador">Liberar</button>` : ""}
+          <button class="mini-btn del" data-act="del" data-id="${k.id}">Borrar</button>
+        </div></div>`;
+    }).join("") : `<div class="empty">Todavía no hay claves. Genera la primera arriba 🔑</div>`;
+  }
+  $("#kq").addEventListener("input", renderKeys); $("#kf").addEventListener("input", renderKeys);
+  $("#kreload").addEventListener("click", loadKeys);
+  $("#klist").addEventListener("click", async e => {
+    const b = e.target.closest("button[data-act]"); if (!b) return;
+    const k = keys.find(x => x.id === b.dataset.id); if (!k) return;
+    if (b.dataset.act === "copy") { await navigator.clipboard.writeText(k.clave); toast("Clave copiada ✓"); return; }
+    let res;
+    if (b.dataset.act === "rev") res = await db.from("claves").update({ revocada: !k.revocada }).eq("id", k.id);
+    if (b.dataset.act === "free") {
+      if (!confirm("¿Liberar la clave? El ordenador que la usa perderá el Premium la próxima vez que abra la app y la clave se podrá volver a usar.")) return;
+      res = await db.from("claves").update({ usada: false, usada_en: null, dispositivo: null }).eq("id", k.id);
+    }
+    if (b.dataset.act === "del") {
+      if (!confirm("¿Borrar la clave para siempre? Si alguien la está usando, perderá el Premium.")) return;
+      res = await db.from("claves").delete().eq("id", k.id);
+    }
+    if (res && res.error) return toast("Error: " + res.error.message);
+    toast("Hecho ✓"); loadKeys();
+  });
+  $("#gen").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, n = Math.max(1, Math.min(50, +f.n.value || 1));
+    const rows = Array.from({ length: n }, () => ({ clave: newKey(), duracion_dias: f.dias.value ? +f.dias.value : null, nota: f.nota.value.trim() || null }));
+    const { error } = await db.from("claves").insert(rows);
+    if (error) return toast(/claves/.test(error.message) ? "Falta ejecutar supabase_premium.sql en Supabase" : "Error: " + error.message);
+    $("#newkeys-txt").textContent = rows.map(r => r.clave).join("\n");
+    $("#newkeys").classList.remove("show"); void $("#newkeys").offsetWidth; $("#newkeys").classList.add("show");
+    toast(n === 1 ? "Clave creada 🔑" : `${n} claves creadas 🔑`);
+    loadKeys();
+  });
+  $("#copyall").addEventListener("click", async () => { await navigator.clipboard.writeText($("#newkeys-txt").textContent); toast("Copiadas ✓"); });
+
   async function load() {
     const { data, error } = await db.from("reportes").select("*").order("creado", { ascending: false }).limit(1000);
     if (error) { toast("Error: " + error.message); return; }

@@ -53,7 +53,7 @@ Al momento, la web hace esto sola:
 
 No tienes que tocar nada más.
 
-> Mientras no haya ninguna Release, la web descarga el zip de la carpeta `descargas/` (la 3.7).
+> Mientras no haya ninguna Release, la web descarga el zip de la carpeta `descargas/` (la 3.8).
 
 ---
 
@@ -118,3 +118,29 @@ En el panel puedes:
 | Textos de la página | `index.html` |
 | Vídeo del tutorial | `assets/video/tutorial_instalacion.mp4` y `poster.webp` |
 | Capturas | `assets/img/*.webp` |
+
+---
+
+## 5. Claves Premium 👑
+
+Desde la 3.8, la app pide al abrirse **Invitado** (gratis) o **Premium** (con clave).
+
+**Activarlo (una sola vez):**
+- En Supabase, ve a **SQL Editor › New query**.
+- Pega **todo** `supabase_premium.sql` y pulsa **Run**.
+
+**Crear claves:**
+1. Entra en `admin.html` y abre la pestaña **🔑 Claves Premium**.
+2. Elige cuántas, la duración (7, 30, 90 o 365 días, o *para siempre*) y una nota.
+3. Pulsa **Generar**.
+4. Copia las claves (`ZX-XXXX-XXXX-XXXX`) y pásaselas a quien quieras.
+
+**Cómo funciona una clave:**
+- Sirve para **un solo ordenador**: el primero que la mete se la queda y ya no vale para nadie más.
+- Si ese mismo PC la vuelve a meter (por ejemplo, tras reinstalar), sigue funcionando.
+- La duración empieza a contar cuando se canjea.
+
+**Acciones en cada clave:**
+- **Revocar:** le quita el Premium la próxima vez que abra la app con internet.
+- **Liberar:** la deja libre para que se use en otro PC.
+- **Borrar:** la elimina.
