@@ -1,13 +1,13 @@
 {
-  "version": "4.0",
+  "version": "4.1",
   "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": false,
   "minima": "",
   "novedades": [
-    "La app avisa sola cuando hay una versión nueva y se actualiza con un clic",
-    "TikTok Live: top donadores con temporizador de ronda y modo prueba",
-    "Música con la letra flotando encima del juego, estilo karaoke",
-    "Página Premium con efectos de mira, lupa, macros y overlays de streamer"
+    "Cuentas: inicia sesión y marca «Recordar esta cuenta»",
+    "Tus miras, perfiles y ajustes se guardan en la nube y los tienes en cualquier PC",
+    "El Premium va con tu cuenta (las claves antiguas se pasan solas a tu cuenta)",
+    "La app comprueba tu versión y te avisa para actualizar"
   ]
 }

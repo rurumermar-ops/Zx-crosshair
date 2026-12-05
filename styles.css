@@ -502,3 +502,21 @@ code, kbd.k { background: rgba(255,255,255,.08); border: 1px solid var(--stroke)
 .lyr i { font-style: normal; font-weight: 800; color: rgba(255,255,255,.5); font-size: 15px; }
 @media (max-width: 1000px) { .c-tt, .c-lyr { grid-column: span 2; } }
 @media (max-width: 640px) { .c-tt, .c-lyr { grid-column: auto; min-height: 340px; } .tt-board { width: auto; right: 20px; top: 54px; } .c-tt { min-height: 380px; } }
+
+/* ---- 4.1: cuentas ---- */
+.c-acc { grid-column: span 4; display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; align-items: center; min-height: 290px; padding-top: 52px; }
+.c-acc h3 { font-size: 26px; margin-top: 18px; }
+.c-acc p { max-width: 560px; }
+.acc-mock { justify-self: end; width: min(330px, 100%); padding: 18px; border-radius: 22px; background: linear-gradient(160deg, rgba(124,58,237,.28), rgba(10,4,24,.55)); border: 1px solid var(--stroke); box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); display: grid; gap: 10px; animation: amFloat 6s ease-in-out infinite; }
+@keyframes amFloat { 50% { transform: translateY(-6px) rotate(-.4deg); } }
+.am-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12.5px; font-weight: 800; text-align: center; }
+.am-tabs span { padding: 8px; border-radius: 11px; border: 1px solid var(--stroke); color: var(--muted); }
+.am-tabs .on { color: #fff; border-color: transparent; background: linear-gradient(100deg, #8b5cf6, #d946ef); }
+.am-in { padding: 10px 13px; border-radius: 11px; background: rgba(0,0,0,.3); border: 1px solid var(--stroke); color: var(--muted); font-size: 13.5px; }
+.am-rem { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; }
+.am-rem i { width: 32px; height: 18px; border-radius: 9px; background: linear-gradient(100deg, #8b5cf6, #d946ef); position: relative; }
+.am-rem i::after { content: ""; position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.am-btn { padding: 10px; border-radius: 12px; text-align: center; font-weight: 800; font-size: 14px; background: linear-gradient(100deg, #8b5cf6, #d946ef); box-shadow: 0 10px 24px -10px rgba(217,70,239,.9); }
+.am-sync { font-size: 12.5px; color: #4ade80; font-weight: 700; text-align: center; }
+@media (max-width: 1000px) { .c-acc { grid-column: span 2; } }
+@media (max-width: 640px) { .c-acc { grid-column: auto; grid-template-columns: 1fr; } .acc-mock { justify-self: stretch; width: auto; } }

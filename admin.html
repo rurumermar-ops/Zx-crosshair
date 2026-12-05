@@ -100,6 +100,24 @@
   .b-revocada { background: rgba(251,113,133,.15); color: var(--danger); } .b-caducada { background: rgba(255,255,255,.08); color: var(--muted); }
   @media (max-width: 860px) { .gen { grid-template-columns: 1fr 1fr; } .krow { grid-template-columns: 1fr; } }
   @media (max-width: 860px) { .kpis { grid-template-columns: repeat(2, 1fr); } .item { grid-template-columns: auto 1fr; } .item .meta { grid-column: 1 / -1; } }
+  .b-prem { background: rgba(251,191,36,.16); color: #fbbf24; } .b-free { background: rgba(255,255,255,.08); color: var(--muted); }
+  .b-old { background: rgba(251,113,133,.15); color: var(--danger); } .b-cur { background: rgba(74,222,128,.15); color: var(--ok); }
+  .b-blk { background: rgba(251,113,133,.25); color: #fecdd3; }
+  .urow .uname { font: 800 16px var(--font); color: #fff; margin-right: 6px; }
+  .urow .badge { margin-right: 4px; }
+  .urow.blocked { opacity: .6; }
+  .vcard { padding: 20px; border-radius: 22px; background: var(--glass); border: 1px solid var(--stroke); margin-bottom: 18px; }
+  .vcard h3 { margin: 0 0 4px; font-size: 17px; } .vcard > p { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; }
+  .vgrid { display: grid; grid-template-columns: 140px 140px 1fr; gap: 10px; }
+  .vcard label { display: grid; gap: 6px; font-weight: 700; font-size: 13px; color: var(--muted); }
+  .vcard input, .vcard textarea { font: 600 14px var(--font); color: var(--text); padding: 11px 13px; border-radius: 12px; background: rgba(10,4,24,.5); border: 1px solid var(--stroke); outline: none; width: 100%; box-sizing: border-box; resize: vertical; }
+  .vcard .vfoot { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-top: 12px; flex-wrap: wrap; }
+  .vbars { display: flex; gap: 8px; flex-wrap: wrap; }
+  .vbars span { font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--stroke); }
+  .vbars span.old { color: var(--danger); border-color: rgba(251,113,133,.35); }
+  .pwbox { font: 800 22px ui-monospace, Consolas, monospace; letter-spacing: .06em; padding: 14px 18px; border-radius: 14px; background: rgba(10,4,24,.6); border: 1px solid var(--stroke); margin: 12px 0; text-align: center; color: #fff; }
+  .dgrid { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 4px; }
+  @media (max-width: 860px) { .vgrid { grid-template-columns: 1fr 1fr; } .vgrid label:last-child { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
@@ -128,7 +146,7 @@
   </form>
 
   <section id="dash" hidden>
-    <div class="tabsw" id="tabsw"><button class="on" data-tab="rep">📮 Reportes</button><button data-tab="keys">🔑 Claves Premium</button></div>
+    <div class="tabsw" id="tabsw"><button class="on" data-tab="rep">📮 Reportes</button><button data-tab="keys">🔑 Claves Premium</button><button data-tab="users">👤 Usuarios</button></div>
     <div id="tab-rep">
     <div class="top">
       <h1>Reportes</h1>
@@ -186,6 +204,42 @@
       </div>
       <div class="list" id="klist"></div>
     </div>
+    <div id="tab-users" hidden>
+      <div class="top"><h1>Usuarios</h1><button class="btn btn-sm btn-ghost" id="ureload">↻ Actualizar</button></div>
+      <div class="ksetup" id="usetup" hidden>
+        <h3>⚙️ Falta actualizar la base de datos (solo una vez)</h3>
+        <p>Las cuentas de usuario son nuevas en la 4.1. Vuelve a ejecutar el código SQL y listo (no borra nada de lo que ya tienes):</p>
+        <ol>
+          <li><button class="btn btn-sm btn-primary" data-sqlcopy>📋 1. Copiar el código</button></li>
+          <li><a class="btn btn-sm btn-ghost" data-sqlopen target="_blank" rel="noopener">↗ 2. Abrir Supabase</a> <span>se abre el editor SQL de tu proyecto</span></li>
+          <li><span class="kstep">3. Pega el código (<kbd>Ctrl</kbd>+<kbd>V</kbd>) y pulsa el botón verde <b>Run</b>. Debe salir <i>Success</i>.</span></li>
+          <li><button class="btn btn-sm btn-ghost" id="ucheck">✓ 4. Ya lo he hecho, comprobar</button></li>
+        </ol>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b id="uk-total">0</b><span>cuentas</span></div>
+        <div class="kpi sug"><b id="uk-prem">0</b><span>con Premium</span></div>
+        <div class="kpi ok"><b id="uk-act">0</b><span>activas (7 días)</span></div>
+        <div class="kpi bug"><b id="uk-old">0</b><span>desactualizadas</span></div>
+        <div class="kpi"><b id="uk-blk">0</b><span>bloqueadas</span></div>
+      </div>
+      <form class="vcard" id="vform">
+        <h3>📦 Versión de la app</h3>
+        <p>Quien tenga una versión más vieja que la «última» verá el aviso de actualizar al abrir la app. Si pones una «mínima», los que estén por debajo tendrán que actualizar sí o sí.</p>
+        <div class="vgrid">
+          <label>Última versión<input name="ultima_version" maxlength="20" placeholder="4.1"></label>
+          <label>Versión mínima<input name="version_minima" maxlength="20" placeholder="(opcional)"></label>
+          <label>Enlace de descarga<input name="descarga" maxlength="300" placeholder="https://…/Zx_Crosshair_Instalador.zip"></label>
+        </div>
+        <label style="margin-top:10px">Novedades (una por línea, salen en el aviso)<textarea name="novedades" rows="3" placeholder="Cuentas de usuario&#10;Tus miras en la nube"></textarea></label>
+        <div class="vfoot"><div class="vbars" id="vbars"></div><button class="btn btn-primary" type="submit">💾 Guardar versión</button></div>
+      </form>
+      <div class="filters">
+        <input id="uq" placeholder="Buscar usuario o email…">
+        <select id="uf"><option value="">Todas las cuentas</option><option value="prem">Con Premium</option><option value="free">Sin Premium</option><option value="old">Desactualizadas</option><option value="blk">Bloqueadas</option></select>
+      </div>
+      <div class="list" id="ulist"></div>
+    </div>
   </section>
 </div>
 
@@ -201,6 +255,6 @@
 
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="admin.js?v=39a"></script>
+<script src="admin.js?v=41a"></script>
 </body>
 </html>

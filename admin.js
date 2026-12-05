@@ -41,9 +41,9 @@
   /* ---------- pestañas ---------- */
   document.querySelectorAll("#tabsw button").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll("#tabsw button").forEach(x => x.classList.toggle("on", x === b));
-    $("#tab-rep").hidden = b.dataset.tab !== "rep";
-    $("#tab-keys").hidden = b.dataset.tab !== "keys";
-    if (b.dataset.tab === "keys") loadKeys();
+    ["rep", "keys", "users"].forEach(t => { $("#tab-" + t).hidden = b.dataset.tab !== t; });
+    if (b.dataset.tab === "keys") { loadKeys(); if (!users.length) loadUsers(true); }
+    if (b.dataset.tab === "users") loadUsers();
   }));
 
   /* ---------- claves premium ---------- */
@@ -74,6 +74,8 @@
   // asistente para crear la tabla de claves en Supabase
   const ref = (C.supabaseUrl.match(/https:\/\/([a-z0-9]+)\.supabase\.co/) || [])[1];
   $("#kopen").href = ref ? "https://supabase.com/dashboard/project/" + ref + "/sql/new" : "https://supabase.com/dashboard";
+  document.querySelectorAll("[data-sqlopen]").forEach(a => { a.href = $("#kopen").href; });
+  document.querySelectorAll("[data-sqlcopy]").forEach(b => b.addEventListener("click", () => $("#kcopy").click()));
   $("#kcopy").addEventListener("click", async () => {
     try {
       const sql = await (await fetch("supabase_premium.sql", { cache: "no-store" })).text();
@@ -101,7 +103,7 @@
       const hasta = k.usada && k.duracion_dias ? ` · hasta el ${fdate(new Date(new Date(k.usada_en).getTime() + k.duracion_dias * 864e5))}` : "";
       return `<div class="krow" style="animation-delay:${Math.min(i, 12) * 25}ms">
         <div><code>${esc(k.clave)}</code> <span class="badge b-${s}">${K_NAMES[s]}</span>
-          <div class="sub2">${esc(k.nota || "Sin nota")} · Premium ${dur} · creada ${fdate(k.creada)}${k.usada ? ` · canjeada ${fdate(k.usada_en)}${hasta}` : ""}</div></div>
+          <div class="sub2">${k.cuenta_id ? "👤 " + esc((users.find(u => u.id === k.cuenta_id) || {}).usuario || "cuenta") + " · " : ""}${esc(k.nota || "Sin nota")} · Premium ${dur} · creada ${fdate(k.creada)}${k.usada ? ` · canjeada ${fdate(k.usada_en)}${hasta}` : ""}</div></div>
         <div class="acts">
           <button class="mini-btn" data-act="copy" data-id="${k.id}">Copiar</button>
           <button class="mini-btn" data-act="rev" data-id="${k.id}">${k.revocada ? "Reactivar" : "Revocar"}</button>
@@ -140,8 +142,8 @@
     let res;
     if (b.dataset.act === "rev") res = await db.from("claves").update({ revocada: !k.revocada }).eq("id", k.id);
     if (b.dataset.act === "free") {
-      if (!confirm("¿Liberar la clave? El ordenador que la usa perderá el Premium la próxima vez que abra la app y la clave se podrá volver a usar.")) return;
-      res = await db.from("claves").update({ usada: false, usada_en: null, dispositivo: null }).eq("id", k.id);
+      if (!confirm("¿Liberar la clave? Quien la usa perderá el Premium la próxima vez que abra la app y la clave se podrá volver a usar.")) return;
+      res = await db.from("claves").update({ usada: false, usada_en: null, dispositivo: null, cuenta_id: null }).eq("id", k.id);
     }
     if (b.dataset.act === "del") {
       if (!confirm("¿Borrar la clave para siempre? Si alguien la está usando, perderá el Premium.")) return;
@@ -162,6 +164,148 @@
     loadKeys();
   });
   $("#copyall").addEventListener("click", async () => { await navigator.clipboard.writeText($("#newkeys-txt").textContent); toast("Copiadas ✓"); });
+
+
+  /* ---------- usuarios (cuentas de la app 4.1) ---------- */
+  let users = [], cfg = null;
+  const vnum = v => String(v || "0").split(/[^0-9]+/).filter(Boolean).map(Number);
+  const vcmp = (a, b) => { const x = vnum(a), y = vnum(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
+  const ago = d => {
+    if (!d) return "nunca";
+    const m = (Date.now() - new Date(d).getTime()) / 6e4;
+    if (m < 2) return "ahora mismo"; if (m < 60) return `hace ${Math.round(m)} min`;
+    if (m < 1440) return `hace ${Math.round(m / 60)} h`; if (m < 43200) { const d = Math.round(m / 1440); return d <= 1 ? "ayer" : `hace ${d} días`; }
+    return fdate(d);
+  };
+  // Premium de una cuenta = sus claves en uso (la que dure más)
+  function uPrem(u) {
+    const ks = keys.filter(k => k.cuenta_id === u.id && kState(k) === "usada");
+    if (!ks.length) return null;
+    if (ks.some(k => !k.duracion_dias)) return { forever: true };
+    return { until: new Date(Math.max(...ks.map(k => new Date(k.usada_en).getTime() + k.duracion_dias * 864e5))) };
+  }
+  const uOld = u => !!(cfg && cfg.ultima_version && u.version_app && vcmp(u.version_app, cfg.ultima_version) < 0);
+
+  async function loadUsers(quiet) {
+    const [r1, r2] = await Promise.all([
+      db.from("cuentas").select("id,usuario,email,creada,ultimo_acceso,version_app,dispositivo,bloqueada,datos_fecha").order("creada", { ascending: false }).limit(5000),
+      db.from("app_config").select("*").eq("id", 1)]);
+    const err = r1.error || r2.error;
+    const missing = err && (err.code === "42P01" || err.code === "PGRST205" || /cuentas|app_config/.test(err.message));
+    $("#usetup").hidden = !missing;
+    $("#vform").hidden = !!missing;
+    if (err) { if (!missing && !quiet) toast("Error: " + err.message); return false; }
+    users = r1.data; cfg = (r2.data || [])[0] || { id: 1 };
+    if (!keys.length) await loadKeys();
+    fillCfg(); renderUsers(); if (!$("#tab-keys").hidden) renderKeys();
+    return true;
+  }
+  function fillCfg() {
+    const f = $("#vform");
+    f.ultima_version.value = cfg.ultima_version || "";
+    f.version_minima.value = cfg.version_minima || "";
+    f.descarga.value = cfg.descarga || "";
+    f.novedades.value = (Array.isArray(cfg.novedades) ? cfg.novedades : []).join("\n");
+  }
+  function renderUsers() {
+    const prem = users.map(uPrem);
+    $("#uk-total").textContent = users.length;
+    $("#uk-prem").textContent = prem.filter(Boolean).length;
+    $("#uk-act").textContent = users.filter(u => u.ultimo_acceso && Date.now() - new Date(u.ultimo_acceso) < 7 * 864e5).length;
+    $("#uk-old").textContent = users.filter(uOld).length;
+    $("#uk-blk").textContent = users.filter(u => u.bloqueada).length;
+    // cuántos usan cada versión
+    const cnt = {};
+    users.forEach(u => { const v = u.version_app || "?"; cnt[v] = (cnt[v] || 0) + 1; });
+    $("#vbars").innerHTML = Object.keys(cnt).sort((a, b) => vcmp(b, a)).map(v =>
+      `<span class="${v !== "?" && cfg.ultima_version && vcmp(v, cfg.ultima_version) < 0 ? "old" : ""}">v${esc(v)} · ${cnt[v]}</span>`).join("");
+    const q = $("#uq").value.trim().toLowerCase(), f = $("#uf").value;
+    const list = users.filter((u, i) => (!q || (u.usuario + " " + u.email).toLowerCase().includes(q)) &&
+      (!f || (f === "prem" && prem[i]) || (f === "free" && !prem[i]) || (f === "old" && uOld(u)) || (f === "blk" && u.bloqueada)));
+    $("#ulist").innerHTML = list.length ? list.map((u, i) => {
+      const p = uPrem(u), old = uOld(u);
+      return `<div class="krow urow${u.bloqueada ? " blocked" : ""}" style="animation-delay:${Math.min(i, 12) * 25}ms">
+        <div><span class="uname">${esc(u.usuario)}</span>
+          ${p ? `<span class="badge b-prem">👑 Premium ${p.forever ? "para siempre" : "hasta " + fdate(p.until).split(",")[0]}</span>` : `<span class="badge b-free">Gratis</span>`}
+          ${u.version_app ? `<span class="badge ${old ? "b-old" : "b-cur"}">v${esc(u.version_app)}${old ? " · desactualizada" : ""}</span>` : ""}
+          ${u.bloqueada ? `<span class="badge b-blk">🚫 Bloqueada</span>` : ""}
+          <div class="sub2">${esc(u.email)} · creada ${fdate(u.creada)} · última vez ${ago(u.ultimo_acceso)}${u.datos_fecha ? " · miras guardadas " + ago(u.datos_fecha) : ""}</div></div>
+        <div class="acts">
+          <button class="mini-btn" data-uact="prem" data-id="${u.id}">${p ? "👑 Más Premium" : "👑 Dar Premium"}</button>
+          ${p ? `<button class="mini-btn" data-uact="unprem" data-id="${u.id}">Quitar Premium</button>` : ""}
+          <button class="mini-btn" data-uact="pass" data-id="${u.id}" title="Si se le ha olvidado la contraseña">🔑 Nueva contraseña</button>
+          <button class="mini-btn" data-uact="blk" data-id="${u.id}">${u.bloqueada ? "Desbloquear" : "Bloquear"}</button>
+          <button class="mini-btn del" data-uact="del" data-id="${u.id}">Borrar</button>
+        </div></div>`;
+    }).join("") : `<div class="empty">${users.length ? "Nadie coincide con la búsqueda" : "Todavía no se ha registrado nadie. Las cuentas se crean desde la app 4.1 👤"}</div>`;
+  }
+  $("#uq").addEventListener("input", renderUsers); $("#uf").addEventListener("input", renderUsers);
+  $("#ureload").addEventListener("click", async () => { await loadKeys(); loadUsers(); });
+  $("#ucheck").addEventListener("click", async () => {
+    if (await loadUsers(true)) toast("¡Listo! Ya se ven las cuentas 👤");
+    else toast("Todavía no está. ¿Pulsaste Run y salió Success?");
+  });
+  $("#vform").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, ver = f.ultima_version.value.trim(), min = f.version_minima.value.trim();
+    if (!/^\d+(\.\d+){0,3}$/.test(ver)) return toast("La última versión tiene que ser tipo 4.1");
+    if (min && !/^\d+(\.\d+){0,3}$/.test(min)) return toast("La versión mínima tiene que ser tipo 4.0 (o vacía)");
+    if (min && vcmp(min, ver) > 0) return toast("La mínima no puede ser mayor que la última");
+    const patch = { ultima_version: ver, version_minima: min || null, descarga: f.descarga.value.trim() || null,
+      novedades: f.novedades.value.split("\n").map(x => x.trim()).filter(Boolean).slice(0, 12) };
+    const { error } = await db.from("app_config").update(patch).eq("id", 1);
+    if (error) return toast("Error: " + error.message);
+    Object.assign(cfg, patch); renderUsers(); toast("Versión guardada ✓ Las apps lo verán al abrirse");
+  });
+  function modal(html) {
+    $("#modal").innerHTML = `<button class="close" id="m-close" aria-label="Cerrar"><svg><use href="#i-x"/></svg></button>` + html;
+    $("#modal-bg").classList.add("open"); $("#m-close").onclick = close;
+  }
+  $("#ulist").addEventListener("click", async e => {
+    const b = e.target.closest("button[data-uact]"); if (!b) return;
+    const u = users.find(x => x.id === b.dataset.id); if (!u) return;
+    const act = b.dataset.uact;
+    if (act === "prem") {
+      modal(`<span class="badge b-prem">👑 Premium</span><h2>Dar Premium a ${esc(u.usuario)}</h2>
+        <p class="fine">Se crea una clave ya canjeada en su cuenta. Lo tendrá la próxima vez que abra la app.</p>
+        <div class="dgrid">${[[7, "7 días"], [30, "30 días"], [90, "3 meses"], [365, "1 año"], [0, "Para siempre"]].map(([d, t]) =>
+          `<button class="btn btn-sm ${d ? "btn-ghost" : "btn-primary"}" data-d="${d}">${t}</button>`).join("")}</div>`);
+      $("#modal").querySelectorAll("[data-d]").forEach(x => x.onclick = async () => {
+        const { data, error } = await db.rpc("admin_premium", { p_cuenta: u.id, p_dias: +x.dataset.d || null, p_quitar: false });
+        if (error || !data || !data.ok) return toast("Error: " + (error ? error.message : "no eres admin"));
+        close(); toast(`Premium dado a ${u.usuario} 👑`); await loadKeys(); renderUsers();
+      });
+      return;
+    }
+    if (act === "unprem") {
+      if (!confirm(`¿Quitar el Premium a ${u.usuario}? Se revocan sus claves.`)) return;
+      const { data, error } = await db.rpc("admin_premium", { p_cuenta: u.id, p_dias: null, p_quitar: true });
+      if (error || !data || !data.ok) return toast("Error: " + (error ? error.message : "no eres admin"));
+      toast("Premium quitado"); await loadKeys(); renderUsers(); return;
+    }
+    if (act === "pass") {
+      if (!confirm(`¿Crear una contraseña nueva para ${u.usuario}? La vieja deja de valer y se le cierra la sesión en todos los PCs.`)) return;
+      const { data, error } = await db.rpc("admin_nueva_pass", { p_cuenta: u.id });
+      if (error || !data || !data.ok) return toast("Error: " + (error ? error.message : "no eres admin"));
+      modal(`<span class="badge b-usada">🔑 Contraseña nueva</span><h2>${esc(u.usuario)}</h2>
+        <p class="fine">Pásasela (por Discord, por ejemplo). Luego la puede cambiar en Ajustes → Tu cuenta.</p>
+        <div class="pwbox">${esc(data.pass)}</div>
+        <div class="actions"><button class="btn btn-primary" id="pw-copy">Copiar</button></div>`);
+      $("#pw-copy").onclick = async () => { await navigator.clipboard.writeText(data.pass); toast("Copiada ✓"); };
+      return;
+    }
+    let res;
+    if (act === "blk") {
+      if (!u.bloqueada && !confirm(`¿Bloquear a ${u.usuario}? No podrá iniciar sesión hasta que lo desbloquees.`)) return;
+      res = await db.from("cuentas").update({ bloqueada: !u.bloqueada }).eq("id", u.id);
+    }
+    if (act === "del") {
+      if (!confirm(`¿Borrar la cuenta ${u.usuario} para siempre? Se pierden sus miras guardadas y su Premium.`)) return;
+      res = await db.from("cuentas").delete().eq("id", u.id);
+    }
+    if (res && res.error) return toast("Error: " + res.error.message);
+    toast("Hecho ✓"); loadUsers();
+  });
 
   async function load() {
     const { data, error } = await db.from("reportes").select("*").order("creado", { ascending: false }).limit(1000);
