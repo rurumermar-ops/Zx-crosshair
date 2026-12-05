@@ -1,13 +1,13 @@
 {
-  "version": "4.4",
+  "version": "4.5",
   "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.4",
+  "minima": "4.5",
   "novedades": [
-    "Todas las versiones nuevas se instalan solas: pantalla de actualización nueva",
-    "Chispas de colores al pulsar botones (se pueden quitar en Ajustes)",
-    "Colección Élite: 8 temas Premium animados",
-    "La letra de Spotify va al segundo y la ruedita ya no cambia opciones"
+    "Overlays flotantes rediseñados: fondo oscuro con borde neón, sin gris",
+    "Top donadores de TikTok estilo subasta: tiempo gigante, «FINALIZADO», confeti y ganador",
+    "El ranking se congela al acabar la ronda (los regalos tardíos ya no cambian al ganador)",
+    "Total de participantes y monedas doradas en el overlay"
   ]
 }
