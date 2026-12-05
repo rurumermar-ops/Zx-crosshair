@@ -1,13 +1,13 @@
 {
-  "version": "4.1",
+  "version": "4.1.1",
   "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": false,
   "minima": "",
   "novedades": [
+    "Arreglado: al escribir una @ ya no salta la alerta «GG WP»",
     "Cuentas: inicia sesión y marca «Recordar esta cuenta»",
     "Tus miras, perfiles y ajustes se guardan en la nube y los tienes en cualquier PC",
-    "El Premium va con tu cuenta (las claves antiguas se pasan solas a tu cuenta)",
-    "La app comprueba tu versión y te avisa para actualizar"
+    "El Premium va con tu cuenta (las claves antiguas se pasan solas a tu cuenta)"
   ]
 }
