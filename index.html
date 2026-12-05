@@ -4,17 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zx_Crosshair 💎 · Tu mira, fija y perfecta</title>
-<meta name="description" content="Zx_Crosshair: mira fija encima de cualquier juego, overlays de FPS, temporizadores, teclas en pantalla, calculadora de sensibilidad y mucho más. Gratis para Windows.">
-<meta name="theme-color" content="#120827">
+<meta name="description" content="Zx_Crosshair: mira fija encima de cualquier juego, FPS reales, temporizadores, teclas en pantalla, perfiles por juego y tu sensibilidad perfecta. Gratis para Windows.">
+<meta name="theme-color" content="#0b0418">
 <meta property="og:title" content="Zx_Crosshair 💎">
-<meta property="og:description" content="Tu mira, fija y perfecta. Encima de cualquier juego.">
-<meta property="og:image" content="assets/img/inicio.webp">
+<meta property="og:description" content="Tu mira, fija y perfecta. Encima de cualquier juego. Gratis para Windows.">
+<meta property="og:image" content="assets/img/icono_hd.png">
 <link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/img/icono_hd.webp">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="loading">
+<div class="intro" aria-hidden="true"><img src="assets/img/icono_hd.webp" alt=""></div>
+<div class="progress-top" aria-hidden="true"></div>
 <div class="bg" aria-hidden="true">
-  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+  <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
   <canvas id="stars"></canvas>
   <div class="grain"></div>
 </div>
@@ -22,54 +26,47 @@
 
 <!-- ======================== barra ======================== -->
 <header class="nav" id="nav">
-  <a class="brand" href="#inicio" aria-label="Zx_Crosshair">
-    <span class="logo"><svg viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#f0abfc"/></linearGradient></defs><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="#170a33" stroke="url(#lg)" stroke-width="2"/><g stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M20 9v6M20 25v6M9 20h6M25 20h6"/></g><circle cx="20" cy="20" r="2.2" fill="#f0abfc"/></svg></span>
-    <span class="brand-name">Zx_Crosshair</span><span class="gem">💎</span>
+  <a class="brand" href="#inicio" aria-label="Zx_Crosshair, ir al inicio">
+    <img class="brand-icon" src="assets/img/icono_128.webp" alt="" width="38" height="38">
+    <span class="brand-name">Zx_Crosshair</span>
   </a>
   <nav class="links">
     <a href="#funciones">Funciones</a>
     <a href="#capturas">Capturas</a>
     <a href="#tutorial">Instalación</a>
-    <a href="#comunidad">Comunidad</a>
+    <a href="#sugerencias">Sugerencias</a>
   </nav>
-  <a class="btn btn-sm btn-primary magnetic" href="#descargar"><svg class="ic"><use href="#i-download"/></svg>Descargar</a>
+  <a class="btn btn-sm btn-discord" target="_blank" rel="noopener" data-discord aria-label="Discord"><svg class="ic"><use href="#i-discord"/></svg><span class="hide-sm">Discord</span></a>
+  <a class="btn btn-sm btn-primary" data-dl href="descargas/Zx_Crosshair_Instalador.zip"><svg class="ic"><use href="#i-download"/></svg><span class="hide-sm">Descargar</span></a>
 </header>
 
 <main>
 <!-- ======================== portada ======================== -->
 <section class="hero" id="inicio">
-  <div class="hero-text">
-    <div class="pill reveal"><span class="dot"></span><span id="hero-version">Versión 3.7</span> · Gratis para Windows</div>
-    <h1 class="title">
-      <span class="line"><span class="word">Tu</span> <span class="word">mira,</span></span>
-      <span class="line"><span class="word shine">fija</span> <span class="word">y</span> <span class="word shine">perfecta.</span></span>
-    </h1>
-    <p class="lead reveal">Una mira encima de cualquier juego que no se mueve, no molesta y los clics la atraviesan. Con contador de FPS reales, temporizadores, teclas en pantalla, perfiles por juego y tu sensibilidad perfecta.</p>
-    <div class="cta reveal">
-      <a class="btn btn-primary btn-lg magnetic" href="#descargar" id="hero-download"><svg class="ic"><use href="#i-download"/></svg>Descargar gratis</a>
-      <a class="btn btn-discord btn-lg magnetic" target="_blank" rel="noopener" data-discord><svg class="ic"><use href="#i-discord"/></svg>Únete al Discord</a>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="orb" aria-hidden="true">
+    <div class="halo"></div>
+    <div class="pulse"><i></i><i></i><i></i></div>
+    <div class="orbit o1"><b></b></div>
+    <div class="orbit o2"><b></b></div>
+    <div class="orbit o3"><b></b></div>
+    <div class="icon-wrap">
+      <img class="icon" src="assets/img/icono_hd.webp" alt="" width="640" height="640">
+      <div class="icon-shine"></div>
     </div>
-    <div class="mini reveal">
-      <span><svg class="ic"><use href="#i-check"/></svg>Sin anuncios</span>
-      <span><svg class="ic"><use href="#i-check"/></svg>Casi 0 % de CPU jugando</span>
-      <span><svg class="ic"><use href="#i-check"/></svg>Español · English</span>
-    </div>
+    <div class="icon-reflect"></div>
   </div>
-  <div class="hero-visual">
-    <div class="ring r1"></div><div class="ring r2"></div>
-    <svg class="big-cross" viewBox="0 0 200 200" aria-hidden="true">
-      <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
-      <circle class="draw" cx="100" cy="100" r="78" fill="none" stroke="url(#cg)" stroke-width="3" stroke-dasharray="30 14"/>
-      <g class="draw arms" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M100 30v42M100 128v42M30 100h42M128 100h42"/></g>
-      <circle cx="100" cy="100" r="6" fill="#f0abfc" class="pulse-dot"/>
-    </svg>
-    <div class="shot tilt" data-tilt>
-      <img src="assets/img/inicio.webp" alt="Ventana principal de Zx_Crosshair" width="1600" height="982">
-      <div class="glare"></div>
-    </div>
-    <div class="float-card fc1"><img src="assets/img/aviso.webp" alt="Aviso de logro desbloqueado" loading="lazy"></div>
+
+  <div class="pill hero-in" style="--d:.9s"><span class="dot"></span><span>Versión <span data-version>3.7</span> · Gratis para Windows</span></div>
+  <h1 class="title" aria-label="Zx_Crosshair"><span class="split">Zx_Crosshair</span></h1>
+  <p class="tagline hero-in" style="--d:1.35s">Tu mira, <em>fija y perfecta</em>. Encima de cualquier juego.</p>
+  <div class="cta hero-in" style="--d:1.5s">
+    <a class="btn-mega" data-dl href="descargas/Zx_Crosshair_Instalador.zip">
+      <span class="mega-ic"><svg><use href="#i-download"/></svg></span>
+      <span class="mega-tx"><b>Descargar gratis</b><small>v<span data-version>3.7</span> · Windows 10 y 11</small></span>
+    </a>
+    <a class="btn btn-lg btn-ghost" href="#tutorial"><svg class="ic"><use href="#i-play"/></svg>Cómo se instala</a>
   </div>
-  <a class="scroll-hint" href="#funciones" aria-label="Bajar"><span></span></a>
 </section>
 
 <!-- ======================== marquesina ======================== -->
@@ -80,30 +77,57 @@
   </div>
 </div>
 
-<!-- ======================== números ======================== -->
-<section class="stats">
-  <div class="stat reveal"><b data-count="50" data-suffix="+">0</b><span>miras listas para usar</span></div>
-  <div class="stat reveal"><b data-count="28">0</b><span>logros que desbloquear</span></div>
-  <div class="stat reveal"><b data-count="8">0</b><span>temas de color</span></div>
-  <div class="stat reveal"><b data-count="0" data-suffix=" €">0</b><span>para siempre</span></div>
-</section>
-
-<!-- ======================== funciones ======================== -->
+<!-- ======================== funciones (bento) ======================== -->
 <section class="section" id="funciones">
   <div class="head reveal">
     <span class="kicker">Funciones</span>
     <h2>Todo lo que necesitas.<br><span class="grad">Nada que estorbe.</span></h2>
   </div>
-  <div class="features">
-    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-target"/></svg></div><h3>Mira fija encima del juego</h3><p>Siempre en el centro, encima de cualquier juego en «ventana sin bordes». Los clics la atraviesan. Se enseña o se oculta con F8.</p></article>
-    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-sliders"/></svg></div><h3>Diséñala en directo</h3><p>Color, tamaño, grosor, hueco, contorno, punto, círculo… o usa una imagen. Todo se ve al instante.</p></article>
-    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-gauge"/></svg></div><h3>FPS reales</h3><p>Cuenta los fotogramas que el juego envía a la pantalla (como PresentMon o la Game Bar) y te dice el nombre del juego.</p></article>
-    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-timer"/></svg></div><h3>Overlays flotantes</h3><p>Temporizadores, cronómetros y las teclas que pulsas con CPS, siempre por encima. Perfecto para streams.</p></article>
-    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-users"/></svg></div><h3>Un perfil por juego</h3><p>Guarda una mira para Valorant, otra para Fortnite… y cambia en plena partida con F9.</p></article>
-    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-mouse"/></svg></div><h3>Tu sensibilidad perfecta</h3><p>Pon tus DPI: te calcula los cm/360, la pasa a otros juegos y te ayuda a encontrar la ideal en 7 rondas.</p></article>
-    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-search"/></svg></div><h3>Buscador Ctrl+K</h3><p>Escribe lo que buscas y te lleva directo al ajuste, iluminado. Nunca más perderte entre opciones.</p></article>
-    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-trophy"/></svg></div><h3>Logros y estadísticas</h3><p>Cuánto juegas con cada mira, días seguidos, clics… y 28 logros que ir desbloqueando.</p></article>
-    <article class="feature reveal" data-spot><div class="fi"><svg><use href="#i-bolt"/></svg></div><h3>Ligera de verdad</h3><p>Mientras juegas deja de animarse y apenas usa CPU. Se inicia con Windows y espera en la bandeja.</p></article>
+  <div class="bento">
+    <article class="cell c-game reveal" data-spot>
+      <img src="assets/img/en_juego.webp" alt="La mira y los overlays encima de una partida" loading="lazy">
+      <div class="cell-tx"><span class="chip"><svg class="ic"><use href="#i-target"/></svg>F8</span><h3>Mira fija encima del juego</h3><p>Siempre en el centro, en cualquier juego en «ventana sin bordes». Los clics la atraviesan.</p></div>
+    </article>
+
+    <article class="cell c-fps reveal" data-spot>
+      <div class="fps-num"><b id="fps">144</b><span>FPS</span></div>
+      <svg class="spark" viewBox="0 0 200 50" preserveAspectRatio="none"><path id="spark" d=""/></svg>
+      <h3>FPS reales</h3><p>Los fotogramas de verdad, sin abrir como administrador.</p>
+    </article>
+
+    <article class="cell c-design reveal" data-spot>
+      <div class="xhair" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+      <h3>Diséñala en directo</h3><p>Color, tamaño, hueco, contorno, punto… o una imagen.</p>
+    </article>
+
+    <article class="cell c-over reveal" data-spot>
+      <div class="ov">
+        <div class="ov-timer"><span>Temporizador</span><b id="ovt">1:33</b><i><u id="ovbar"></u></i></div>
+        <div class="keys"><kbd data-k="w">W</kbd><kbd data-k="a">A</kbd><kbd data-k="s">S</kbd><kbd data-k="d">D</kbd></div>
+      </div>
+      <h3>Overlays flotantes</h3><p>Temporizadores y teclas con CPS.</p>
+    </article>
+
+    <article class="cell c-prof reveal" data-spot>
+      <div class="games"><span>VALORANT</span><span>FORTNITE</span><span>CS2</span><span>APEX</span></div>
+      <h3>Un perfil por juego</h3><p>Cada juego con su mira. Cambia en plena partida con <kbd class="k">F9</kbd>.</p>
+    </article>
+
+    <article class="cell c-search reveal" data-spot>
+      <div class="sbox"><svg class="ic"><use href="#i-search"/></svg><span id="stype"></span><i class="caret"></i><kbd>Ctrl K</kbd></div>
+      <div class="sres"><div><svg class="ic"><use href="#i-sparkles"/></svg><span id="sres1">Sensibilidad › cm/360</span></div><div><svg class="ic"><use href="#i-sparkles"/></svg><span id="sres2">Sensibilidad › Pasar a otro juego</span></div></div>
+      <h3>Buscador Ctrl+K</h3><p>Escribe lo que buscas y te lleva directo al ajuste, iluminado.</p>
+    </article>
+
+    <article class="cell c-cpu reveal" data-spot>
+      <div class="big">≈0<small>%</small></div>
+      <h3>Ligera de verdad</h3><p>Casi nada de CPU mientras juegas.</p>
+    </article>
+
+    <article class="cell c-sens reveal" data-spot>
+      <div class="big"><span id="cm">34,6</span><small>cm/360</small></div>
+      <h3>Sensibilidad perfecta</h3><p>Calcula, convierte y encuentra la tuya en 7 rondas.</p>
+    </article>
   </div>
 </section>
 
@@ -112,11 +136,11 @@
   <div class="head reveal">
     <span class="kicker">Capturas</span>
     <h2>Diseño de <span class="grad">cristal líquido</span>.</h2>
-    <p class="sub">Fondos que se mueven, brillos que siguen al ratón y 8 temas de color.</p>
   </div>
   <div class="gallery reveal">
     <div class="tabs" role="tablist">
-      <button class="tab on" data-img="en_juego" role="tab">En el juego</button>
+      <span class="tab-pill"></span>
+      <button class="tab on" data-img="inicio" role="tab">Inicio</button>
       <button class="tab" data-img="miras" role="tab">Miras</button>
       <button class="tab" data-img="diseno" role="tab">Diseño</button>
       <button class="tab" data-img="overlays" role="tab">Overlays</button>
@@ -124,9 +148,9 @@
       <button class="tab" data-img="logros" role="tab">Logros</button>
       <button class="tab" data-img="buscador" role="tab">Buscador</button>
     </div>
-    <div class="viewer tilt-soft">
-      <img id="gal-img" src="assets/img/en_juego.webp" alt="Captura de Zx_Crosshair" loading="lazy">
-      <div class="viewer-cap" id="gal-cap">La mira y los overlays encima de una partida</div>
+    <div class="viewer">
+      <img id="gal-img" src="assets/img/inicio.webp" alt="Captura de Zx_Crosshair" width="1600" height="981" loading="lazy">
+      <div class="viewer-cap" id="gal-cap">Todo a mano desde la pantalla de inicio</div>
     </div>
   </div>
 </section>
@@ -136,7 +160,7 @@
   <div class="head reveal">
     <span class="kicker">Instalación</span>
     <h2>Instalada en <span class="grad">30 segundos</span>.</h2>
-    <p class="sub">Descarga, extrae y abre. Este vídeo te lo enseña paso a paso.</p>
+    <p class="sub">Descarga, extrae y abre. El vídeo te lo enseña paso a paso.</p>
   </div>
   <div class="player reveal" id="player">
     <video id="vid" preload="metadata" playsinline poster="assets/video/poster.webp">
@@ -157,113 +181,49 @@
     <button data-t="22.4"><b>4</b>Instala</button>
     <button data-t="28.6"><b>5</b>¡A jugar!</button>
   </div>
-  <ol class="steps reveal">
-    <li><b>Descarga</b> el archivo <code>Zx_Crosshair_Instalador.zip</code>.</li>
-    <li>Clic derecho en el zip › <b>Extraer todo…</b> › <b>Extraer</b>.</li>
-    <li>Abre <code>Zx_Crosshair_Setup.exe</code>. Si Windows avisa: <b>Más información</b> › <b>Ejecutar de todas formas</b>.</li>
-    <li>Se instala sola y se abre. ¡Ya tienes la mira en pantalla!</li>
-  </ol>
 </section>
 
-<!-- ======================== aviso de Windows ======================== -->
-<section class="section" id="seguridad">
-  <div class="warn-card reveal">
-    <div class="warn-icon"><svg><use href="#i-shield"/></svg></div>
-    <div class="warn-body">
-      <span class="kicker">Importante</span>
-      <h2>¿Windows dice que puede ser peligrosa?</h2>
-      <p>Es normal y <b>no es un virus</b>. Windows SmartScreen (y a veces el antivirus) avisa con cualquier programa que <b>no está firmado digitalmente</b>. Ese certificado de «editor identificado» cuesta cientos de euros al año, y Zx_Crosshair es gratis y la hace una sola persona, así que todavía no lo tiene.</p>
-      <div class="warn-grid">
-        <div><b>Qué verás</b><span>«Windows protegió su PC» o «Editor desconocido».</span></div>
-        <div><b>Qué hacer</b><span>Pulsa <u>Más información</u> y luego <u>Ejecutar de todas formas</u>.</span></div>
-        <div><b>Por qué es segura</b><span>No pide administrador para instalarse, no tiene anuncios y solo dibuja tu mira. Por dentro usa el Python oficial, por eso en el Administrador de tareas aparece como «Python».</span></div>
-      </div>
-      <p class="fine">Descárgala siempre desde esta página o desde el Discord oficial. Si alguien te la pasa por otro sitio, no la abras.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ======================== descarga ======================== -->
-<section class="section" id="descargar">
-  <div class="dl-card reveal">
-    <div class="dl-glow"></div>
-    <div class="dl-left">
-      <span class="kicker">Descargar</span>
-      <h2>Zx_Crosshair <span class="grad" id="dl-version">3.7</span></h2>
-      <p class="sub" id="dl-meta">Windows 10 y 11 · 64 bits · sin Python ni nada más</p>
-      <div class="cta">
-        <a class="btn btn-primary btn-lg magnetic" id="dl-btn" href="descargas/Zx_Crosshair_Instalador.zip" download><svg class="ic"><use href="#i-download"/></svg><span>Descargar instalador</span></a>
-        <a class="btn btn-ghost btn-lg" id="dl-all" target="_blank" rel="noopener"><svg class="ic"><use href="#i-list"/></svg>Todas las versiones</a>
-      </div>
-      <p class="fine">Al terminar de descargar, mira el <a href="#tutorial">vídeo de instalación</a>.</p>
-    </div>
-    <div class="dl-right">
-      <h3><svg class="ic"><use href="#i-sparkles"/></svg>Novedades</h3>
-      <div class="notes" id="dl-notes">
-        <ul>
-          <li>Buscador Ctrl+K que te lleva a cualquier ajuste.</li>
-          <li>Barra superior nueva y menú ordenado por grupos.</li>
-          <li>Avisos propios con el diseño de la app.</li>
-          <li>FPS reales sin abrir como administrador.</li>
-          <li>Mucho menos consumo de CPU mientras juegas.</li>
-          <li>Tutorial de bienvenida la primera vez.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================== comunidad ======================== -->
-<section class="section" id="comunidad">
+<!-- ======================== sugerencias ======================== -->
+<section class="section" id="sugerencias">
   <div class="head reveal">
-    <span class="kicker">Comunidad</span>
-    <h2>Haz que Zx_Crosshair <span class="grad">sea aún mejor</span>.</h2>
-    <p class="sub">Únete al Discord, propón ideas o avisa de cualquier fallo. Lo leo todo.</p>
+    <span class="kicker">Sugerencias</span>
+    <h2>¿Una idea o <span class="grad">un fallo</span>?</h2>
+    <p class="sub">Cuéntamelo aquí, con fotos o vídeos si quieres. Lo leo todo.</p>
   </div>
-  <div class="community">
-    <a class="discord-card reveal magnetic-soft" target="_blank" rel="noopener" data-discord>
-      <div class="dc-logo"><svg><use href="#i-discord"/></svg></div>
-      <h3>Servidor de Discord</h3>
-      <p>Novedades antes que nadie, miras de la comunidad, ayuda y sorteos.</p>
-      <span class="btn btn-discord">Entrar al Discord<svg class="ic"><use href="#i-arrow"/></svg></span>
-    </a>
-
-    <form class="report reveal" id="report" novalidate>
-      <div class="seg" role="tablist">
-        <button type="button" class="on" data-tipo="sugerencia"><svg class="ic"><use href="#i-bulb"/></svg>Sugerencia</button>
-        <button type="button" data-tipo="bug"><svg class="ic"><use href="#i-bug"/></svg>Reportar un bug</button>
-        <span class="seg-pill"></span>
-      </div>
-      <label class="field"><span>Título</span><input name="titulo" maxlength="120" required placeholder="Ej.: Que se pueda elegir la mira por color"></label>
-      <label class="field"><span id="desc-label">Cuéntamelo con detalle</span><textarea name="descripcion" maxlength="5000" rows="5" required placeholder="Cuanto más detalle, mejor."></textarea></label>
-      <div class="row2 only-bug">
-        <label class="field"><span>Versión de la app</span><input name="version_app" maxlength="20" placeholder="3.7"></label>
-        <label class="field"><span>Windows</span><select name="windows"><option>Windows 11</option><option>Windows 10</option><option>Otro / no lo sé</option></select></label>
-      </div>
-      <label class="field"><span>Tu Discord o email <i>(opcional, para responderte)</i></span><input name="contacto" maxlength="100" placeholder="usuario#0000"></label>
-      <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="drop" id="drop" tabindex="0">
-        <input type="file" id="files" accept="image/*,video/mp4,video/webm,video/quicktime" multiple hidden>
-        <svg class="ic"><use href="#i-upload"/></svg>
-        <div><b>Arrastra fotos o vídeos aquí</b><span>o haz clic para elegirlos · hasta <i id="max-n">6</i> archivos de <i id="max-mb">50</i> MB</span></div>
-      </div>
-      <div class="thumbs" id="thumbs"></div>
-      <button class="btn btn-primary btn-lg send magnetic" type="submit" id="send"><svg class="ic"><use href="#i-send"/></svg><span>Enviar</span></button>
-      <div class="progress" id="progress" hidden><div></div></div>
-      <p class="form-msg" id="form-msg" role="status"></p>
-    </form>
-  </div>
+  <form class="report reveal" id="report" novalidate>
+    <div class="seg" role="tablist">
+      <button type="button" class="on" data-tipo="sugerencia"><svg class="ic"><use href="#i-bulb"/></svg>Sugerencia</button>
+      <button type="button" data-tipo="bug"><svg class="ic"><use href="#i-bug"/></svg>Reportar un bug</button>
+      <span class="seg-pill"></span>
+    </div>
+    <label class="field"><span>Título</span><input name="titulo" maxlength="120" required placeholder="Ej.: Que se pueda elegir la mira por color"></label>
+    <label class="field"><span id="desc-label">Cuéntamelo con detalle</span><textarea name="descripcion" maxlength="5000" rows="5" required placeholder="Cuanto más detalle, mejor."></textarea></label>
+    <div class="row2 only-bug">
+      <label class="field"><span>Versión de la app</span><input name="version_app" maxlength="20" placeholder="3.7"></label>
+      <label class="field"><span>Windows</span><select name="windows"><option>Windows 11</option><option>Windows 10</option><option>Otro / no lo sé</option></select></label>
+    </div>
+    <label class="field"><span>Tu Discord o email <i>(opcional, para responderte)</i></span><input name="contacto" maxlength="100" placeholder="usuario o correo"></label>
+    <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="drop" id="drop" tabindex="0">
+      <input type="file" id="files" accept="image/*,video/mp4,video/webm,video/quicktime" multiple hidden>
+      <span class="drop-ic"><svg class="ic"><use href="#i-upload"/></svg></span>
+      <div><b>Arrastra fotos o vídeos aquí</b><span>o haz clic para elegirlos · hasta <i id="max-n">6</i> archivos de <i id="max-mb">50</i> MB</span></div>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+    <button class="btn btn-primary btn-lg send" type="submit" id="send"><svg class="ic"><use href="#i-send"/></svg><span>Enviar</span></button>
+    <div class="progress" id="progress" hidden><div></div></div>
+    <p class="form-msg" id="form-msg" role="status"></p>
+  </form>
 </section>
 </main>
 
 <footer class="footer">
-  <div class="brand"><span class="brand-name">Zx_Crosshair</span><span class="gem">💎</span></div>
-  <p>Hecho con cariño para jugar mejor. No está afiliado a ningún juego ni compañía.</p>
-  <div class="foot-links"><a href="#descargar">Descargar</a><a data-discord target="_blank" rel="noopener">Discord</a><a href="#comunidad">Sugerencias</a><a href="admin.html" class="muted">Admin</a></div>
+  <div class="foot-brand"><img src="assets/img/icono_128.webp" alt="" width="30" height="30"><span class="brand-name">Zx_Crosshair</span></div>
+  <p>Hecho con cariño para jugar mejor · No está afiliado a ningún juego ni compañía.</p>
+  <a href="admin.html" class="admin-link">Admin</a>
 </footer>
 
 <div class="toast" id="toast"></div>
-
 <!-- iconos -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></symbol>
@@ -291,7 +251,6 @@
   <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 </svg>
-
 <script src="config.js"></script>
 <script src="vendor/supabase.js" defer></script>
 <script src="app.js" defer></script>

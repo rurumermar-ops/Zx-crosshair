@@ -6,6 +6,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(pointer: fine)").matches;
+  const visible = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 
   /* ---------- aviso flotante ---------- */
   let toastT;
@@ -14,31 +15,37 @@
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(toastT);
-    toastT = setTimeout(() => t.classList.remove("show"), 3200);
+    toastT = setTimeout(() => t.classList.remove("show"), 3400);
   }
+
+  /* ---------- título letra a letra ---------- */
+  $$(".split").forEach(el => {
+    el.innerHTML = [...el.textContent].map((c, i) => `<span class="ch" style="--i:${i}">${c}</span>`).join("");
+  });
 
   /* ---------- estrellas ---------- */
   (function stars() {
     const cv = $("#stars"), ctx = cv.getContext("2d");
-    let W, H, pts = [], dpr = Math.min(2, devicePixelRatio || 1), mx = 0, my = 0;
+    let W, H, pts = [], dpr = Math.min(2, devicePixelRatio || 1), mx = 0, my = 0, smx = 0, smy = 0;
     function size() {
       W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
-      const n = Math.round(innerWidth * innerHeight / 9000);
+      const n = Math.round(innerWidth * innerHeight / 8000);
       pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, z: Math.random() * .8 + .2,
-        r: Math.random() * 1.3 + .3, t: Math.random() * 6.28 }));
+        r: Math.random() * 1.3 + .3, t: Math.random() * 6.28, s: Math.random() * .03 + .01 }));
     }
     size(); addEventListener("resize", size);
-    addEventListener("mousemove", e => { mx = (e.clientX / innerWidth - .5); my = (e.clientY / innerHeight - .5); }, { passive: true });
+    addEventListener("mousemove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
     let last = 0;
     function frame(ts) {
       requestAnimationFrame(frame);
       if (document.hidden || ts - last < 33) return; last = ts;
+      smx += (mx - smx) * .06; smy += (my - smy) * .06;
       ctx.clearRect(0, 0, W, H);
-      const sy = scrollY * dpr * .15;
+      const sy = scrollY * dpr * .12;
       for (const p of pts) {
-        p.t += .03;
-        const a = (.35 + .35 * Math.sin(p.t)) * p.z;
-        const x = (p.x - mx * 30 * p.z * dpr + W) % W, y = ((p.y - sy * p.z - my * 30 * p.z * dpr) % H + H) % H;
+        p.t += p.s * 3;
+        const a = (.3 + .4 * Math.sin(p.t)) * p.z;
+        const x = ((p.x - smx * 40 * p.z * dpr) % W + W) % W, y = ((p.y - sy * p.z - smy * 40 * p.z * dpr) % H + H) % H;
         ctx.fillStyle = `rgba(230,220,255,${a})`;
         ctx.beginPath(); ctx.arc(x, y, p.r * dpr * p.z, 0, 6.28); ctx.fill();
       }
@@ -51,61 +58,30 @@
   if (fine && !reduce) {
     let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy;
     addEventListener("mousemove", e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-    (function loop() { gx += (tx - gx) * .12; gy += (ty - gy) * .12; glow.style.transform = `translate(${gx - 260}px, ${gy - 260}px)`; requestAnimationFrame(loop); })();
+    (function loop() { gx += (tx - gx) * .1; gy += (ty - gy) * .1; glow.style.transform = `translate(${gx - 300}px, ${gy - 300}px)`; requestAnimationFrame(loop); })();
   } else glow.style.display = "none";
 
-  /* ---------- barra superior ---------- */
-  const nav = $("#nav");
+  /* ---------- barra superior y progreso ---------- */
+  const nav = $("#nav"), prog = $(".progress-top");
   const navLinks = $$(".links a");
-  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 30), { passive: true });
+  function onScroll() {
+    nav.classList.toggle("scrolled", scrollY > 30);
+    const h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+  }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
   const secObs = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
   $$("section[id]").forEach(s => secObs.observe(s));
 
   /* ---------- aparición al hacer scroll ---------- */
-  $$(".features .reveal").forEach((el, i) => el.style.setProperty("--d", (i % 3) * .1 + "s"));
-  $$(".stats .reveal").forEach((el, i) => el.style.setProperty("--d", i * .08 + "s"));
+  $$(".bento .reveal").forEach((el, i) => el.style.setProperty("--d", (i % 4) * .08 + "s"));
+  $$(".chapters.reveal, .tabs").forEach(el => el.style.setProperty("--d", ".1s"));
   const obs = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); }
-  }), { threshold: .14 });
+  }), { threshold: .12 });
   $$(".reveal").forEach(el => obs.observe(el));
-
-  /* ---------- contadores ---------- */
-  const cObs = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    cObs.unobserve(e.target);
-    const el = e.target, to = +el.dataset.count, suf = el.dataset.suffix || "", t0 = performance.now(), dur = 1600;
-    if (!to) { el.textContent = "0" + suf; return; }
-    (function step(t) {
-      const k = Math.min(1, (t - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 4)));
-      el.textContent = v + suf; if (k < 1) requestAnimationFrame(step);
-    })(t0);
-  }), { threshold: .6 });
-  $$("[data-count]").forEach(el => cObs.observe(el));
-
-  /* ---------- captura 3D que sigue al ratón ---------- */
-  const tilt = $("[data-tilt]");
-  if (tilt && fine && !reduce) {
-    const vis = $(".hero-visual");
-    vis.addEventListener("mousemove", e => {
-      const r = vis.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      tilt.style.setProperty("--ry", (x - .5) * 22 - 6 + "deg");
-      tilt.style.setProperty("--rx", (.5 - y) * 16 + 4 + "deg");
-      tilt.style.setProperty("--gx", x * 100 + "%"); tilt.style.setProperty("--gy", y * 100 + "%");
-    });
-    vis.addEventListener("mouseleave", () => { tilt.style.setProperty("--ry", "-14deg"); tilt.style.setProperty("--rx", "8deg"); });
-  }
-
-  /* ---------- botones magnéticos ---------- */
-  if (fine && !reduce) $$(".magnetic").forEach(b => {
-    b.addEventListener("mousemove", e => {
-      const r = b.getBoundingClientRect();
-      b.style.setProperty("--x", (e.clientX - r.left - r.width / 2) * .25 + "px");
-      b.style.setProperty("--y", (e.clientY - r.top - r.height / 2) * .35 + "px");
-    });
-    b.addEventListener("mouseleave", () => { b.style.setProperty("--x", "0px"); b.style.setProperty("--y", "0px"); });
-  });
 
   /* ---------- foco de luz en las tarjetas ---------- */
   $$("[data-spot]").forEach(c => c.addEventListener("mousemove", e => {
@@ -113,21 +89,77 @@
     c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px");
   }));
 
-  /* ---------- enlaces de Discord ---------- */
+  /* ---------- Discord ---------- */
   $$("[data-discord]").forEach(a => a.href = C.discord || "#");
 
+  /* ---------- tarjetas vivas ---------- */
+  const bento = $(".bento");
+  // FPS
+  const fpsEl = $("#fps"), spark = $("#spark"), hist = Array.from({ length: 40 }, () => 144);
+  // overlays
+  let tSec = 93; const ovt = $("#ovt"), ovbar = $("#ovbar"), keys = $$(".keys kbd");
+  const seq = ["w", "w", "a", "w", "d", "s", "a", "w", "w", "d"]; let ki = 0;
+  // perfiles
+  const games = $$(".games span"); let gi = 0;
+  // buscador
+  const QUERIES = [["sensibilidad", "Sensibilidad › cm/360", "Sensibilidad › Pasar a otro juego"],
+    ["color de la mira", "Diseño › Color", "Diseño › Contorno"],
+    ["fps", "Overlays › FPS reales", "Overlays › Posición del FPS"],
+    ["tema", "Ajustes › Tema de color", "Ajustes › Fondo animado"]];
+  let qi = 0, qc = 0, qdir = 1, qwait = 0;
+  const stype = $("#stype"), sres = $(".sres");
+  // cm/360
+  const cm = $("#cm"); const CMS = [34.6, 41.2, 27.9, 52.0, 30.5]; let ci = 0;
+
+  let tick = 0;
+  setInterval(() => {
+    if (reduce || document.hidden || !visible(bento)) return;
+    tick++;
+    // FPS cada 250 ms
+    const v = Math.round(141 + Math.random() * 8 - (Math.random() < .06 ? 18 : 0));
+    fpsEl.textContent = v; hist.push(v); hist.shift();
+    spark.setAttribute("d", hist.map((h, i) => `${i ? "L" : "M"}${(i / (hist.length - 1)) * 200} ${50 - (h - 110) * 1.2}`).join(" "));
+    // teclas
+    keys.forEach(k => k.classList.remove("on"));
+    if (tick % 2) { const k = keys.find(x => x.dataset.k === seq[ki++ % seq.length]); k && k.classList.add("on"); }
+    // temporizador cada segundo
+    if (tick % 4 === 0) {
+      tSec = tSec <= 0 ? 93 : tSec - 1;
+      ovt.textContent = `${Math.floor(tSec / 60)}:${String(tSec % 60).padStart(2, "0")}`;
+      ovbar.style.width = (tSec / 93) * 100 + "%";
+    }
+    // perfiles cada 1,5 s
+    if (tick % 6 === 0) { games.forEach((g, i) => g.classList.toggle("on", i === gi)); gi = (gi + 1) % games.length; }
+    // cm/360 cada 2,5 s
+    if (tick % 10 === 0) { ci = (ci + 1) % CMS.length; cm.textContent = CMS[ci].toFixed(1).replace(".", ","); }
+    // escribir en el buscador
+    if (qwait > 0) { qwait--; return; }
+    const q = QUERIES[qi][0];
+    qc += qdir;
+    stype.textContent = q.slice(0, qc);
+    if (qc >= q.length) { $("#sres1").textContent = QUERIES[qi][1]; $("#sres2").textContent = QUERIES[qi][2]; sres.classList.add("show"); qdir = -1; qwait = 10; }
+    else if (qc <= 0) { sres.classList.remove("show"); qdir = 1; qi = (qi + 1) % QUERIES.length; qwait = 2; }
+  }, 250);
+  games[0] && games[0].classList.add("on");
+
   /* ---------- galería ---------- */
-  const CAPS = { en_juego: "La mira y los overlays encima de una partida", miras: "Más de 50 miras listas: un clic y puesta",
+  const CAPS = { inicio: "Todo a mano desde la pantalla de inicio", miras: "Más de 50 miras listas: un clic y puesta",
     diseno: "Diseña tu mira y mírala en directo", overlays: "Temporizadores, FPS reales y teclas en pantalla",
-    sensibilidad: "Calcula tus cm/360 y encuentra tu sensibilidad perfecta", logros: "Estadísticas y 28 logros",
+    sensibilidad: "Calcula tus cm/360 y encuentra tu sensibilidad", logros: "Estadísticas y 28 logros",
     buscador: "Buscador Ctrl+K: te lleva a cualquier ajuste" };
-  const gImg = $("#gal-img"), gCap = $("#gal-cap");
-  Object.keys(CAPS).forEach(k => { const i = new Image(); i.src = `assets/img/${k}.webp`; });
-  $$(".tab").forEach(t => t.addEventListener("click", () => {
+  const gImg = $("#gal-img"), gCap = $("#gal-cap"), tabs = $$(".tab"), tpill = $(".tab-pill");
+  function movePill() {
+    const t = $(".tab.on"); if (!t) return;
+    Object.assign(tpill.style, { left: t.offsetLeft + "px", top: t.offsetTop + "px", width: t.offsetWidth + "px", height: t.offsetHeight + "px" });
+  }
+  addEventListener("resize", movePill); addEventListener("load", movePill); movePill();
+  let galPreloaded = false;
+  tabs.forEach(t => t.addEventListener("click", () => {
+    if (!galPreloaded) { galPreloaded = true; Object.keys(CAPS).forEach(k => { const i = new Image(); i.src = `assets/img/${k}.webp`; }); }
     if (t.classList.contains("on")) return;
-    $$(".tab").forEach(x => x.classList.toggle("on", x === t));
+    tabs.forEach(x => x.classList.toggle("on", x === t)); movePill();
     gImg.classList.add("swap");
-    setTimeout(() => { gImg.src = `assets/img/${t.dataset.img}.webp`; gCap.textContent = CAPS[t.dataset.img]; }, 220);
+    setTimeout(() => { gImg.src = `assets/img/${t.dataset.img}.webp`; gCap.textContent = CAPS[t.dataset.img]; }, 250);
     gImg.onload = () => requestAnimationFrame(() => gImg.classList.remove("swap"));
   }));
 
@@ -142,9 +174,8 @@
   vid.addEventListener("click", toggle);
   vid.addEventListener("play", () => { player.classList.add("playing"); setIcon(true); });
   vid.addEventListener("pause", () => { player.classList.remove("playing"); setIcon(false); });
-  vid.addEventListener("loadedmetadata", () => {
-    $("#marks").innerHTML = chapters.map(c => `<i style="left:${(+c.dataset.t / vid.duration) * 100}%"></i>`).join("");
-  });
+  function marks() { $("#marks").innerHTML = chapters.map(c => `<i style="left:${(+c.dataset.t / vid.duration) * 100}%"></i>`).join(""); }
+  vid.addEventListener("loadedmetadata", marks); if (vid.readyState >= 1) marks();
   vid.addEventListener("timeupdate", () => {
     fill.style.width = (vid.currentTime / (vid.duration || 1)) * 100 + "%";
     tm.textContent = `${fmt(vid.currentTime)} / ${fmt(vid.duration)}`;
@@ -156,40 +187,20 @@
   chapters.forEach(c => c.addEventListener("click", () => { vid.currentTime = +c.dataset.t; vid.play(); player.scrollIntoView({ behavior: "smooth", block: "center" }); }));
   $("#fs").addEventListener("click", () => document.fullscreenElement ? document.exitFullscreen() : player.requestFullscreen?.());
 
-  /* ---------- última versión (GitHub Releases) ---------- */
-  const repo = C.githubRepo;
-  if (repo) $("#dl-all").href = `https://github.com/${repo}/releases`;
-  else $("#dl-all").style.display = "none";
-  const mb = n => (n / 1048576).toFixed(1).replace(".", ",") + " MB";
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  function showVersion(v) {
-    v = String(v).replace(/^v/i, "");
-    $("#dl-version").textContent = v; $("#hero-version").textContent = "Versión " + v;
-  }
-  showVersion(C.versionDeRespaldo || "");
-  if (repo) fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
+  /* ---------- descarga: siempre la última versión (GitHub Releases) ---------- */
+  const dls = $$("[data-dl]");
+  const setVersion = v => { v = String(v).replace(/^v/i, ""); if (v) $$("[data-version]").forEach(e => e.textContent = v); };
+  setVersion(C.versionDeRespaldo || "");
+  dls.forEach(a => { a.href = C.descargaDeRespaldo || a.getAttribute("href"); a.setAttribute("download", ""); });
+  if (C.githubRepo) fetch(`https://api.github.com/repos/${C.githubRepo}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(rel => {
-      const assets = rel.assets || [];
-      const a = assets.find(x => /instalador.*\.zip$/i.test(x.name)) || assets.find(x => /setup.*\.exe$/i.test(x.name))
-        || assets.find(x => /\.zip$/i.test(x.name)) || assets[0];
-      showVersion(rel.tag_name || rel.name || "");
-      if (a) {
-        const btn = $("#dl-btn");
-        btn.href = a.browser_download_url;
-        btn.removeAttribute("download");
-        const d = new Date(rel.published_at);
-        $("#dl-meta").textContent = `Windows 10 y 11 · ${mb(a.size)} · publicada el ${d.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })}`;
-      }
-      if (rel.body && rel.body.trim()) {
-        const lines = rel.body.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-        const items = lines.map(l => l.replace(/^[-*•]\s*/, "")).map(l => esc(l).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>"));
-        $("#dl-notes").innerHTML = "<ul>" + items.map(i => `<li>${i}</li>`).join("") + "</ul>";
-      }
-    }).catch(() => { /* sin release todavía: se usa la descarga de respaldo */ });
-  $$("#dl-btn, #hero-download").forEach(b => b.addEventListener("click", () => {
-    if (b.id === "dl-btn") setTimeout(() => toast("¡Descarga en marcha! Ahora mira el vídeo de instalación 👇"), 400);
-  }));
+      const as = rel.assets || [];
+      const a = as.find(x => /instalador.*\.zip$/i.test(x.name)) || as.find(x => /setup.*\.exe$/i.test(x.name)) || as.find(x => /\.zip$/i.test(x.name)) || as[0];
+      setVersion(rel.tag_name || rel.name || "");
+      if (a) dls.forEach(b => { b.href = a.browser_download_url; b.removeAttribute("download"); });
+    }).catch(() => { /* sin release: se usa la descarga de respaldo */ });
+  dls.forEach(b => b.addEventListener("click", () => setTimeout(() => toast("¡Descarga en marcha! 💎 Mira el vídeo de instalación de abajo"), 500)));
 
   /* ---------- sugerencias y bugs ---------- */
   const form = $("#report"), drop = $("#drop"), input = $("#files"), thumbs = $("#thumbs"), msg = $("#form-msg");
