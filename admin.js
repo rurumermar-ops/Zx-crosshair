@@ -9,12 +9,15 @@
   const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); };
 
   if (!C.supabaseUrl || !C.supabaseAnonKey || !window.supabase) { $("#setup").hidden = false; return; }
-  const db = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
+  // Siempre se pide email y contraseña: la sesión solo vive mientras esta pestaña está abierta y nunca se guarda.
+  try { Object.keys(localStorage).filter(k => k.startsWith("sb-") && k.includes("auth")).forEach(k => localStorage.removeItem(k)); } catch (_) {}
+  const db = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey,
+    { auth: { persistSession: false, autoRefreshToken: true, detectSessionInUrl: false } });
   let rows = [];
 
   async function start() {
-    const { data } = await db.auth.getSession();
-    if (data.session) enter(); else { $("#login").hidden = false; }
+    $("#login").hidden = false;
+    setTimeout(() => { const em = $("#login [name=email]"); if (em) em.focus(); }, 300);
   }
 
   $("#login").addEventListener("submit", async e => {

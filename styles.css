@@ -468,3 +468,5 @@ code, kbd.k { background: rgba(255,255,255,.08); border: 1px solid var(--stroke)
   .links a { padding: 9px 10px; }
 }
 @media (max-width: 880px) { .links { display: none; } }
+@media (max-width: 430px) { .brand-name { font-size: 15px; } .nav .btn-sm { padding-left: 11px; padding-right: 11px; } }
+@media (max-width: 400px) { .nav .brand-name { display: none; } }
