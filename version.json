@@ -1,13 +1,13 @@
 {
-  "version": "4.5",
+  "version": "4.6",
   "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.5",
+  "minima": "4.6",
   "novedades": [
-    "Overlays flotantes rediseñados: fondo oscuro con borde neón, sin gris",
-    "Top donadores de TikTok estilo subasta: tiempo gigante, «FINALIZADO», confeti y ganador",
-    "El ranking se congela al acabar la ronda (los regalos tardíos ya no cambian al ganador)",
-    "Total de participantes y monedas doradas en el overlay"
+    "Regalos grandes de TikTok con animación de galaxia: viaje a la luz, destello y galaxia 3D girando",
+    "Galaxia dorada «legendaria» para regalos de 10.000 💎 o más (León, Universo…)",
+    "El avatar y el nombre del donador salen en grande con brillo",
+    "Botones para probar la animación desde la página de TikTok"
   ]
 }
