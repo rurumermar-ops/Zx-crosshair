@@ -1,13 +1,13 @@
 {
-  "version": "4.6",
+  "version": "4.7",
   "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.6",
+  "minima": "4.7",
   "novedades": [
-    "Regalos grandes de TikTok con animación de galaxia: viaje a la luz, destello y galaxia 3D girando",
-    "Galaxia dorada «legendaria» para regalos de 10.000 💎 o más (León, Universo…)",
-    "El avatar y el nombre del donador salen en grande con brillo",
-    "Botones para probar la animación desde la página de TikTok"
+    "Tiempo extra: si alguien dona en los últimos segundos, el reloj vuelve a los segundos que elijas",
+    "Cartel «MÍNIMO: X» o «NO MÍNIMO» encima del ranking; los regalos por debajo no cuentan",
+    "Cartel «TIEMPO EXTRA» con los segundos, que parpadea cuando salta",
+    "Animación de galaxia para los regalos grandes"
   ]
 }
