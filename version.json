@@ -1,13 +1,13 @@
 {
-  "version": "4.7",
+  "version": "4.8",
   "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.7",
+  "minima": "4.8",
   "novedades": [
-    "Tiempo extra: si alguien dona en los últimos segundos, el reloj vuelve a los segundos que elijas",
-    "Cartel «MÍNIMO: X» o «NO MÍNIMO» encima del ranking; los regalos por debajo no cuentan",
-    "Cartel «TIEMPO EXTRA» con los segundos, que parpadea cuando salta",
-    "Animación de galaxia para los regalos grandes"
+    "Cursores personalizados para todo Windows: Neón, Fuego, Hielo, Oro, RGB y más, o tu propia imagen",
+    "Letras de Spotify: encuentra más canciones (quita «Remastered», «feat.», varios artistas) y se salta los anuncios",
+    "La sincronía exacta con Spotify se recupera sola si Windows falla un momento",
+    "Fuera las chispas al hacer clic"
   ]
 }
