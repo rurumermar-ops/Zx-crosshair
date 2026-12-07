@@ -1,48 +1,42 @@
 {
- "version": "4.9.5",
+ "version": "4.9.6",
  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "4.9.5",
+ "minima": "4.9.6",
  "novedades": [
-  "Diseñador de cursores: forma, colores, borde, brillo, sombra, opacidad y giro",
-  "Sube tus cursores a la comunidad (con su diseño o su imagen)",
-  "Las miras con imagen se publican con su imagen y se ven tal cual",
-  "La app consume mucha menos CPU y va más fluida",
-  "Arreglado: el módulo de clips y audio ya funciona"
+  "Dos cursores: el normal y el de pasar por encima de botones y enlaces",
+  "Los cursores predeterminados ahora tienen su versión con dedo 👆",
+  "Cursores con GIF animado",
+  "Cada cursor con su estilo, diseño, colores o imagen",
+  "La comunidad guarda los dos cursores"
  ],
  "fecha": "7 dic 2026",
  "parche": [
   {
    "tipo": "nuevo",
    "icono": "mouse",
-   "titulo": "Diseña tu propio cursor",
-   "texto": "Elige forma (flecha, flecha fina, triángulo, punto, anillo o mira), un color, degradado o RGB, borde, brillo, sombra, opacidad y giro. Lo ves en directo.",
-   "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.9.5/cursor.png"
+   "titulo": "Cursor normal y cursor de «pasar por encima»",
+   "texto": "Elige uno para siempre y otro para cuando pasas por encima de botones y enlaces. Cada uno con su estilo, su diseño y colores, o tu imagen.",
+   "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.9.6/cursores.png"
   },
   {
    "tipo": "nuevo",
+   "icono": "play",
+   "titulo": "Cursores con GIF animado",
+   "texto": "Sube un GIF y el cursor se mueve en todo Windows, también el de pasar por encima."
+  },
+  {
+   "tipo": "mejora",
+   "icono": "sparkles",
+   "titulo": "Predeterminados con dedo",
+   "texto": "Neón, Fuego, Hielo, Oro, RGB… tienen su mano señalando para cuando pasas por encima. Y en «Diseñar» hay una forma nueva: Mano."
+  },
+  {
+   "tipo": "mejora",
    "icono": "upload",
-   "titulo": "Cursores en la comunidad",
-   "texto": "Nueva pestaña «Cursores»: publica el tuyo (con su diseño o con tu imagen) y ponte los de los demás con un clic."
-  },
-  {
-   "tipo": "mejora",
-   "icono": "image",
-   "titulo": "Miras con imagen en la comunidad",
-   "texto": "Si tu mira lleva imagen, se sube con ella y todo el mundo la ve exactamente como tú."
-  },
-  {
-   "tipo": "mejora",
-   "icono": "bolt",
-   "titulo": "Mucho menos consumo",
-   "texto": "La interfaz se ve igual, pero gasta unas 3 veces menos CPU con la ventana abierta y casi nada si está detrás."
-  },
-  {
-   "tipo": "arreglo",
-   "icono": "film",
-   "titulo": "Clips y audio funcionan",
-   "texto": "Faltaba un archivo interno del módulo de vídeo (QtNetwork). Ya viene incluido; si algo fallara, la app envía el error exacto sola."
+   "titulo": "La comunidad sube los dos cursores",
+   "texto": "Al publicar tu cursor se suben el normal y el de pasar por encima, con sus imágenes o GIF."
   }
  ]
 }
