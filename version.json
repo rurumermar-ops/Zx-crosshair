@@ -1,36 +1,20 @@
 {
- "version": "4.9.7",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
- "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
- "obligatoria": true,
- "minima": "4.9.7",
- "novedades": [
-  "Cursores rediseñados: mano de verdad, sombra suave, volumen y brillo",
-  "Temas con materiales reales: mármol, oro, madera, terciopelo, seda y agua",
-  "Arreglado: las letras largas ya no se cortan (se parten en 2 líneas)"
- ],
- "fecha": "7 dic 2026",
- "parche": [
-  {
-   "tipo": "nuevo",
-   "icono": "mouse",
-   "titulo": "Cursores rediseñados de cero",
-   "texto": "Una mano de verdad para pasar por encima (dedo con uña, nudillos, pulgar y puño), y todas las flechas con sombra difuminada, volumen, bisel y brillo. Se dibujan a 3× de resolución para que salgan nítidos.",
-   "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.9.7/cursores.png"
-  },
-  {
-   "tipo": "nuevo",
-   "icono": "palette",
-   "titulo": "Temas con materiales reales",
-   "texto": "Mármol negro, mármol con vetas de oro, madera, terciopelo rojo, seda rosa y agua con reflejos de luz. Las burbujas, pétalos y estrellas siguen animándose encima.",
-   "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.9.7/temas.jpg"
-  },
-  {
-   "tipo": "arreglo",
-   "icono": "music",
-   "titulo": "Las letras ya no se cortan",
-   "texto": "Las líneas largas se parten en 2 líneas en vez de salirse por los lados, y el color del karaoke sigue en la segunda. También la línea siguiente cabe entera.",
-   "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.9.7/letra.png"
-  }
- ]
+  "version": "4.9.8",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
+  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
+  "obligatoria": true,
+  "minima": "4.9.8",
+  "novedades": [
+    "Temas rehechos con un estilo simple y limpio: formas suaves, sin líneas ni realismo"
+  ],
+  "fecha": "7 dic 2026",
+  "parche": [
+    {
+      "tipo": "mejora",
+      "icono": "palette",
+      "titulo": "Temas más simples y limpios",
+      "texto": "Mármol, oro, madera, terciopelo, seda y océano ahora usan formas suaves y degradados limpios: ni fotos ultra realistas ni líneas. Las burbujas, pétalos y estrellas siguen animándose encima.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.9.8/temas.jpg"
+    }
+  ]
 }
