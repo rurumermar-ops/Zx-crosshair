@@ -1,15 +1,55 @@
 {
-  "version": "4.9.3",
+  "version": "4.9.4",
   "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.9.3",
+  "minima": "4.9.4",
   "novedades": [
-    "Contador de FPS: el permiso de Windows ya no se olvida al reiniciar la app y hay un segundo método para darlo",
-    "Nuevo botón «Abrir como administrador»: los FPS funcionan al momento, sin reiniciar el PC",
-    "Clips: si estaban activados pero parados, arrancan solos al pulsar la tecla",
-    "Clips: si falta el módulo de vídeo te lo dice claro, lo instala solo y enseña qué archivo falla",
-    "El módulo de vídeo se descarga e instala solo, sin reinstalar la app",
-    "Quitado el apartado Sensibilidad: tu sensibilidad perfecta está en Medir DPI"
+    "Letras que aparecen y se van como humo, con el color y el sitio que quieras",
+    "Carátula de la canción en su propia ventanita",
+    "Ventana de actualización nueva, con notas del parche y capturas",
+    "Arreglado: la letra ya no se descuadra con Spotify",
+    "Fuera el aviso de «no se puede reproducir audio»"
+  ],
+  "fecha": "7 dic 2026",
+  "parche": [
+    {
+      "tipo": "nuevo",
+      "icono": "music",
+      "titulo": "Letras que aparecen y se van como humo",
+      "texto": "Cada línea se forma letra a letra y la anterior sube y se deshace. También puedes elegir «Deslizar» o «Sin animación».",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.9.4/letra.png"
+    },
+    {
+      "tipo": "nuevo",
+      "icono": "image",
+      "titulo": "Carátula de la canción",
+      "texto": "La foto del disco en su propia ventanita, con nombre y artista. Muévela donde quieras.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.9.4/caratula.png"
+    },
+    {
+      "tipo": "nuevo",
+      "icono": "palette",
+      "titulo": "Color y sitio de la letra",
+      "texto": "8 colores o el que tú quieras, y elige en qué zona de la pantalla sale con un clic."
+    },
+    {
+      "tipo": "mejora",
+      "icono": "download",
+      "titulo": "Ventana de actualización nueva",
+      "texto": "Notas del parche ordenadas por Nuevo, Mejoras y Arreglos, con capturas."
+    },
+    {
+      "tipo": "arreglo",
+      "icono": "music",
+      "titulo": "La letra ya no se descuadra",
+      "texto": "Con Spotify espera a saber cuánto dura la canción para coger la versión correcta de la letra, y corrige las que se guardaron mal."
+    },
+    {
+      "tipo": "arreglo",
+      "icono": "warn",
+      "titulo": "Fuera el aviso de «no se puede reproducir audio»",
+      "texto": "Si falta el módulo, la app lo instala sola."
+    }
   ]
 }
