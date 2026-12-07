@@ -1,17 +1,16 @@
 {
-  "version": "4.9.1",
+  "version": "4.9.2",
   "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.9.1",
+  "minima": "4.9.2",
   "novedades": [
+    "Si a tu PC le falta el módulo de vídeo (clips y fondo de vídeo), la app lo descarga e instala sola, sin reinstalar",
+    "Quitado el apartado Sensibilidad: tu sensibilidad perfecta está ahora en Medir DPI",
     "La ventana de actualización ya nunca se sale de la pantalla (las novedades hacen scroll)",
     "Ninguna página se corta por la derecha: temas, cursores, comunidad, miras y Premium se reparten solos",
-    "Con la ventana estrecha se esconde la vista previa para dejar sitio",
-    "La ventana de Premium se adapta a ventanas pequeñas",
     "Comunidad: publica tu mira y vota las de los demás (top, top semana y nuevas)",
     "Mira por arma (teclas 1-5), generador de miras al azar y color adaptativo arreglado",
-    "Medir DPI real + mini campo de tiro que encuentra tu sensibilidad perfecta",
     "TikTok: «Adivina el número» automático con el chat (✅ ¡CORRECTO!) y sonidos por regalo"
   ]
 }
