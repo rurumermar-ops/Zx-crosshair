@@ -1,13 +1,17 @@
 {
-  "version": "4.8",
+  "version": "4.9",
   "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.8",
+  "minima": "4.9",
   "novedades": [
-    "Cursores personalizados para todo Windows: Neón, Fuego, Hielo, Oro, RGB y más, o tu propia imagen",
-    "Letras de Spotify: encuentra más canciones (quita «Remastered», «feat.», varios artistas) y se salta los anuncios",
-    "La sincronía exacta con Spotify se recupera sola si Windows falla un momento",
-    "Fuera las chispas al hacer clic"
+    "Comunidad: publica tu mira y vota las de los demás (top, top semana y nuevas)",
+    "Mira por arma (teclas 1-5), generador de miras al azar y color adaptativo arreglado",
+    "Medir DPI real + mini campo de tiro que encuentra tu sensibilidad perfecta",
+    "TikTok: «Adivina el número» automático con el chat (✅ ¡CORRECTO!) y sonidos por regalo",
+    "Premium: clips de los últimos segundos, fondo de vídeo, perfil y banner animados y lupa",
+    "Invita amigos: 7 días de Premium por cada amigo nuevo",
+    "Mi perfil, test de internet y sugerencias con capturas o vídeos desde la app",
+    "Los perfiles guardan mira + tema + cursor, menú lateral con scroll y ventanas nuevas mucho más bonitas"
   ]
 }
