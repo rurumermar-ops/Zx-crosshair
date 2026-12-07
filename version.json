@@ -1,42 +1,36 @@
 {
- "version": "4.9.6",
+ "version": "4.9.7",
  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "4.9.6",
+ "minima": "4.9.7",
  "novedades": [
-  "Dos cursores: el normal y el de pasar por encima de botones y enlaces",
-  "Los cursores predeterminados ahora tienen su versión con dedo 👆",
-  "Cursores con GIF animado",
-  "Cada cursor con su estilo, diseño, colores o imagen",
-  "La comunidad guarda los dos cursores"
+  "Cursores rediseñados: mano de verdad, sombra suave, volumen y brillo",
+  "Temas con materiales reales: mármol, oro, madera, terciopelo, seda y agua",
+  "Arreglado: las letras largas ya no se cortan (se parten en 2 líneas)"
  ],
  "fecha": "7 dic 2026",
  "parche": [
   {
    "tipo": "nuevo",
    "icono": "mouse",
-   "titulo": "Cursor normal y cursor de «pasar por encima»",
-   "texto": "Elige uno para siempre y otro para cuando pasas por encima de botones y enlaces. Cada uno con su estilo, su diseño y colores, o tu imagen.",
-   "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.9.6/cursores.png"
+   "titulo": "Cursores rediseñados de cero",
+   "texto": "Una mano de verdad para pasar por encima (dedo con uña, nudillos, pulgar y puño), y todas las flechas con sombra difuminada, volumen, bisel y brillo. Se dibujan a 3× de resolución para que salgan nítidos.",
+   "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.9.7/cursores.png"
   },
   {
    "tipo": "nuevo",
-   "icono": "play",
-   "titulo": "Cursores con GIF animado",
-   "texto": "Sube un GIF y el cursor se mueve en todo Windows, también el de pasar por encima."
+   "icono": "palette",
+   "titulo": "Temas con materiales reales",
+   "texto": "Mármol negro, mármol con vetas de oro, madera, terciopelo rojo, seda rosa y agua con reflejos de luz. Las burbujas, pétalos y estrellas siguen animándose encima.",
+   "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.9.7/temas.jpg"
   },
   {
-   "tipo": "mejora",
-   "icono": "sparkles",
-   "titulo": "Predeterminados con dedo",
-   "texto": "Neón, Fuego, Hielo, Oro, RGB… tienen su mano señalando para cuando pasas por encima. Y en «Diseñar» hay una forma nueva: Mano."
-  },
-  {
-   "tipo": "mejora",
-   "icono": "upload",
-   "titulo": "La comunidad sube los dos cursores",
-   "texto": "Al publicar tu cursor se suben el normal y el de pasar por encima, con sus imágenes o GIF."
+   "tipo": "arreglo",
+   "icono": "music",
+   "titulo": "Las letras ya no se cortan",
+   "texto": "Las líneas largas se parten en 2 líneas en vez de salirse por los lados, y el color del karaoke sigue en la segunda. También la línea siguiente cabe entera.",
+   "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.9.7/letra.png"
   }
  ]
 }
