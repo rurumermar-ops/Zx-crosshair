@@ -1,20 +1,35 @@
 {
-  "version": "4.9.8",
+  "version": "4.9.9",
   "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.9.8",
+  "minima": "4.9.9",
   "novedades": [
-    "Temas rehechos con un estilo simple y limpio: formas suaves, sin líneas ni realismo"
+    "Arreglado: la app se quedaba congelada («no responde») al guardar un clip",
+    "Todos los cursores de Windows cambian (escribir, cargando, mover, tamaño, ayuda…) y animados",
+    "Nueva ventana para poner tu imagen o GIF en cada tipo de cursor y colocar su punto de clic"
   ],
   "fecha": "7 dic 2026",
   "parche": [
     {
-      "tipo": "mejora",
-      "icono": "palette",
-      "titulo": "Temas más simples y limpios",
-      "texto": "Mármol, oro, madera, terciopelo, seda y océano ahora usan formas suaves y degradados limpios: ni fotos ultra realistas ni líneas. Las burbujas, pétalos y estrellas siguen animándose encima.",
-      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.9.8/temas.jpg"
+      "tipo": "arreglo",
+      "icono": "film",
+      "titulo": "Ya no se congela al guardar clips",
+      "texto": "Al guardar un clip, la app preparaba todo el vídeo de golpe y se quedaba pillada varios segundos (Windows decía «no responde»). Ahora se prepara poco a poco por detrás y la app sigue fluida. Además, si alguna vez se congela o se cierra sola, la app apunta dónde fue: envía un «Fallo / bug» en Sugerencias y el informe va adjunto solo."
+    },
+    {
+      "tipo": "nuevo",
+      "icono": "mouse",
+      "titulo": "Todos los cursores, animados",
+      "texto": "Ya no cambian solo la flecha y la mano: también escribir, cargando, trabajando de fondo, precisión, no disponible, mover, los 4 de cambiar tamaño, ayuda y selección alternativa. Cada pack tiene su animación (el aro de carga gira, la barra de texto parpadea, las flechas empujan…). Hay 10 packs, incluido uno Retro con reloj de arena.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.9.9/cursores.png"
+    },
+    {
+      "tipo": "nuevo",
+      "icono": "sliders",
+      "titulo": "Personaliza cada tipo de cursor",
+      "texto": "En Ajustes → Cursor → «Personalizar cada tipo…» eliges cualquier cursor, subes tu imagen o GIF y tocas la imagen (o usas las flechas) para poner el punto verde donde hace clic. Abajo hay una diana para probar que hace clic justo en la punta.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.9.9/ventana.png"
     }
   ]
 }
