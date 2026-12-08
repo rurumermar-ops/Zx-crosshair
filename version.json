@@ -1,27 +1,30 @@
 {
-  "version": "4.9.12",
+  "version": "4.10.0",
   "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.9.12",
+  "minima": "4.10.0",
   "novedades": [
-    "Arreglado: al cambiar de tema con los clips o el fondo de vídeo activados, la app podía quedarse colgada",
-    "Los clips y el fondo de vídeo siguen funcionando sin cortes al cambiar de tema",
-    "Si algún día se cuelga, el informe se guarda aunque la app esté bloqueada del todo y se envía solo"
+    "Nuevo: detector de movimiento. Ctrl + Mayús + M (o un botón del ratón) marca con círculos rojos todo lo que se mueve en la pantalla",
+    "Cursores rediseñados: limpios y profesionales, con animaciones suaves",
+    "Nuevos colores de cursor: Clásico (blanco) y Negro",
+    "Incluye el arreglo de la 4.9.12 al cambiar de tema con clips o fondo de vídeo"
   ],
   "fecha": "8 dic 2026",
   "parche": [
     {
-      "tipo": "arreglo",
-      "icono": "bolt",
-      "titulo": "Cambiar de tema ya no cuelga la app",
-      "texto": "Al cambiar de tema la app destruía y volvía a crear la grabación de pantalla de los clips y el fondo de vídeo. En Windows esa destrucción se podía quedar atascada dentro de Qt («Python no responde»). Ahora se crean una sola vez y pasan a la ventana nueva sin tocarlos: los clips siguen grabando y el vídeo sigue sonando sin cortes."
+      "tipo": "nuevo",
+      "icono": "eye",
+      "titulo": "Detector de movimiento",
+      "texto": "Pulsa Ctrl + Mayús + M (o el atajo que elijas: Alt + M, Ctrl + F9 o los botones laterales del ratón) y todo lo que cambie o se mueva en la pantalla se marca con un círculo rojo transparente que se desvanece solo. Si algo sigue moviéndose, el círculo lo sigue. Lo configuras en Overlays: sensibilidad y cuánto duran los círculos. Si gira toda la pantalla (al mover la cámara) no marca nada, para no llenarlo todo de círculos.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.10.0/detector.png"
     },
     {
-      "tipo": "arreglo",
-      "icono": "bolt",
-      "titulo": "Informes de cuelgues que no se pierden",
-      "texto": "Hay un vigilante nuevo que apunta dónde se quedó la app aunque esté bloqueada del todo, más los últimos pasos que hizo. Al volver a abrirla, el informe se envía solo."
+      "tipo": "mejora",
+      "icono": "mouse",
+      "titulo": "Cursores profesionales",
+      "texto": "Todos los cursores están rehechos desde cero: color liso, borde fino y nítido y sombra suave, sin brillos ni halos. El de cargando gira y se estira con suavidad, como en Windows 11. Hay dos colores nuevos, Clásico (blanco) y Negro.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.10.0/cursores.png"
     }
   ]
 }
