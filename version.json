@@ -1,20 +1,27 @@
 {
-  "version": "4.9.10",
+  "version": "4.9.11",
   "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.9.10",
+  "minima": "4.9.11",
   "novedades": [
-    "Arreglado: la app se quedaba congelada («no responde») al cambiar de tema con la sesión iniciada",
-    "Cambiar de tema es el doble de rápido"
+    "Si la app se congela o se cierra sola, el informe se envía solo al volver a abrirla (no hace falta que hagas nada)",
+    "La app busca actualizaciones cada media hora, así los arreglos te llegan enseguida",
+    "Incluye el arreglo de la 4.9.10: ya no se congela al cambiar de tema"
   ],
   "fecha": "8 dic 2026",
   "parche": [
     {
       "tipo": "arreglo",
       "icono": "bolt",
+      "titulo": "Los fallos se informan solos",
+      "texto": "Si la app se queda pillada («no responde») o se cierra sola, guarda qué estaba haciendo en ese momento y, la próxima vez que la abras, envía ese informe automáticamente. Ya no tienes que mandar tú el informe con la app congelada. Además ahora busca actualizaciones cada media hora en vez de cada 6 horas."
+    },
+    {
+      "tipo": "arreglo",
+      "icono": "bolt",
       "titulo": "Ya no se congela al cambiar de tema",
-      "texto": "Al cambiar de tema (o de idioma) con la sesión iniciada, la app se quedaba esperando a que el servidor guardara tus datos antes de seguir, y podía quedarse pillada varios segundos («Python no responde»). Ahora se guardan por detrás sin bloquear nada. Además el cambio de tema tarda la mitad, la ventana vieja se borra del todo y los cursores no se quitan y vuelven a poner en cada cambio."
+      "texto": "Al cambiar de tema con la sesión iniciada la app esperaba al servidor y podía quedarse pillada varios segundos. Ahora guarda tus datos por detrás sin bloquear nada."
     }
   ]
 }
