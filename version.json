@@ -1,27 +1,27 @@
 {
-  "version": "4.9.11",
+  "version": "4.9.12",
   "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.9.11",
+  "minima": "4.9.12",
   "novedades": [
-    "Si la app se congela o se cierra sola, el informe se envía solo al volver a abrirla (no hace falta que hagas nada)",
-    "La app busca actualizaciones cada media hora, así los arreglos te llegan enseguida",
-    "Incluye el arreglo de la 4.9.10: ya no se congela al cambiar de tema"
+    "Arreglado: al cambiar de tema con los clips o el fondo de vídeo activados, la app podía quedarse colgada",
+    "Los clips y el fondo de vídeo siguen funcionando sin cortes al cambiar de tema",
+    "Si algún día se cuelga, el informe se guarda aunque la app esté bloqueada del todo y se envía solo"
   ],
   "fecha": "8 dic 2026",
   "parche": [
     {
       "tipo": "arreglo",
       "icono": "bolt",
-      "titulo": "Los fallos se informan solos",
-      "texto": "Si la app se queda pillada («no responde») o se cierra sola, guarda qué estaba haciendo en ese momento y, la próxima vez que la abras, envía ese informe automáticamente. Ya no tienes que mandar tú el informe con la app congelada. Además ahora busca actualizaciones cada media hora en vez de cada 6 horas."
+      "titulo": "Cambiar de tema ya no cuelga la app",
+      "texto": "Al cambiar de tema la app destruía y volvía a crear la grabación de pantalla de los clips y el fondo de vídeo. En Windows esa destrucción se podía quedar atascada dentro de Qt («Python no responde»). Ahora se crean una sola vez y pasan a la ventana nueva sin tocarlos: los clips siguen grabando y el vídeo sigue sonando sin cortes."
     },
     {
       "tipo": "arreglo",
       "icono": "bolt",
-      "titulo": "Ya no se congela al cambiar de tema",
-      "texto": "Al cambiar de tema con la sesión iniciada la app esperaba al servidor y podía quedarse pillada varios segundos. Ahora guarda tus datos por detrás sin bloquear nada."
+      "titulo": "Informes de cuelgues que no se pierden",
+      "texto": "Hay un vigilante nuevo que apunta dónde se quedó la app aunque esté bloqueada del todo, más los últimos pasos que hizo. Al volver a abrirla, el informe se envía solo."
     }
   ]
 }
