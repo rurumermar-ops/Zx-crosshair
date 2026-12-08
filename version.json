@@ -1,30 +1,30 @@
 {
-  "version": "4.10.0",
+  "version": "4.11.0",
   "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.10.0",
+  "minima": "4.11.0",
   "novedades": [
-    "Nuevo: detector de movimiento. Ctrl + Mayús + M (o un botón del ratón) marca con círculos rojos todo lo que se mueve en la pantalla",
-    "Cursores rediseñados: limpios y profesionales, con animaciones suaves",
-    "Nuevos colores de cursor: Clásico (blanco) y Negro",
-    "Incluye el arreglo de la 4.9.12 al cambiar de tema con clips o fondo de vídeo"
+    "Cambiar de tema ahora abre el tema nuevo en círculo desde el ratón, con un aro de luz",
+    "Las tarjetas de cada página entran una detrás de otra, suaves",
+    "Las tarjetas se iluminan siguiendo al ratón y el borde brilla cerca de él",
+    "Los botones hacen una onda al pulsarlos y los selectores cambian de color con suavidad"
   ],
   "fecha": "8 dic 2026",
   "parche": [
     {
-      "tipo": "nuevo",
-      "icono": "eye",
-      "titulo": "Detector de movimiento",
-      "texto": "Pulsa Ctrl + Mayús + M (o el atajo que elijas: Alt + M, Ctrl + F9 o los botones laterales del ratón) y todo lo que cambie o se mueva en la pantalla se marca con un círculo rojo transparente que se desvanece solo. Si algo sigue moviéndose, el círculo lo sigue. Lo configuras en Overlays: sensibilidad y cuánto duran los círculos. Si gira toda la pantalla (al mover la cámara) no marca nada, para no llenarlo todo de círculos.",
-      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.10.0/detector.png"
+      "tipo": "mejora",
+      "icono": "palette",
+      "titulo": "Cambio de tema con revelado circular",
+      "texto": "Al elegir un tema, el nuevo se abre en un círculo que nace donde tienes el ratón y crece hasta cubrir la ventana, con un aro de luz del color del tema nuevo.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.11.0/tema.png"
     },
     {
       "tipo": "mejora",
-      "icono": "mouse",
-      "titulo": "Cursores profesionales",
-      "texto": "Todos los cursores están rehechos desde cero: color liso, borde fino y nítido y sombra suave, sin brillos ni halos. El de cargando gira y se estira con suavidad, como en Windows 11. Hay dos colores nuevos, Clásico (blanco) y Negro.",
-      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.10.0/cursores.png"
+      "icono": "sparkles",
+      "titulo": "Transiciones y efectos más fluidos",
+      "texto": "Al cambiar de página, las tarjetas aparecen una detrás de otra subiendo un poco. Las tarjetas tienen un foco de luz suave que sigue al ratón y les ilumina el borde. Los botones hacen una onda desde donde haces clic, y en los selectores el color pasa de una opción a otra con suavidad en vez de saltar. Si prefieres sin animaciones, se pueden quitar en Ajustes como siempre.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.11.0/paginas.png"
     }
   ]
 }
