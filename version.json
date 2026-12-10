@@ -1,17 +1,23 @@
 {
-  "version": "4.14.0",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.14.0",
+  "version": "4.14.1",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.14.1",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.14.0",
+  "minima": "4.14.1",
   "novedades": [
+    "Arreglado: la app ya no se queda sin abrir después de actualizar",
     "Nuevo: apartado de Amigos con solicitudes, quién está en línea y sus marcos y banners animados",
     "Marcos y banners mucho más espectaculares: dragón con ojos que brillan, aura de fuego y llamaradas de verdad",
-    "4 marcos y 5 banners en la tienda (Tormenta de plasma, Órbita galáctica, Anillo infernal, Agujero negro…)",
-    "El dragón del banner ahora quema el castillo con su aliento al pasar"
+    "4 marcos y 5 banners en la tienda (Tormenta de plasma, Órbita galáctica, Anillo infernal, Agujero negro…)"
   ],
   "fecha": "10 dic 2026",
   "parche": [
+    {
+      "tipo": "arreglo",
+      "icono": "power",
+      "titulo": "La app vuelve a abrirse siempre",
+      "texto": "Si se quedaba una copia de la app colgada o invisible (por ejemplo, tras una actualización), al abrirla no pasaba nada. Ahora la app lo detecta en unos segundos, cierra la copia colgada y se abre normal. Además, el instalador ya no puede cerrarse a sí mismo a medias, y la app ya no se queda actualizando en bucle si el panel apunta a una versión que todavía no está subida."
+    },
     {
       "tipo": "nuevo",
       "icono": "users",
