@@ -1,30 +1,36 @@
 {
-  "version": "4.12.0",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip",
+  "version": "4.13.0",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.13.0",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.12.0",
+  "minima": "4.13.0",
   "novedades": [
-    "Los 8 temas Élite rehechos desde cero con fondos de calidad cinematográfica",
-    "Agujero negro realista con disco de acreción, lente gravitatoria y chispas que orbitan",
-    "Tormenta con nubes de verdad, lluvia en dos capas y relámpagos que iluminan el cielo",
-    "Medusas translúcidas, synthwave con suelo en movimiento, circuito con pulsos de luz y más"
+    "Arreglado: la app ya no se queda sin abrir cuando hay una actualización",
+    "Arreglado: el instalador ya no se queda colgado; cierra bien la app (también si estaba como administrador)",
+    "Tus ajustes se guardan de forma segura aunque Windows cierre la app de golpe",
+    "Nuevo: marcos y banners animados en Mi perfil, con puntos (Dragón de fuego y Castillo en llamas)"
   ],
-  "fecha": "8 dic 2026",
+  "fecha": "10 dic 2026",
   "parche": [
     {
-      "tipo": "mejora",
-      "icono": "palette",
-      "titulo": "Temas Élite completamente nuevos",
-      "texto": "Los 8 temas Élite (Agujero negro, Synthwave, Código, Tormenta, Abismo, Holográfico, Circuito y Cosmos) tienen ahora fondos renderizados con mucho más detalle: luz, profundidad y color de verdad, en vez de dibujos simples. Encima va una capa animada ligera: el disco del agujero negro gira con chispas en órbita, el suelo synthwave avanza, llueve código en dos profundidades, los relámpagos iluminan las nubes, las medusas suben brillando, el holográfico cambia de reflejo, los pulsos recorren las pistas del circuito y caen estrellas fugaces.",
-      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.12.0/elite.png"
+      "tipo": "arreglo",
+      "icono": "download",
+      "titulo": "Actualizaciones que ya no se atascan",
+      "texto": "El instalador espera a que la app se cierre del todo y, si hace falta, la cierra a la fuerza (también cuando estaba abierta como administrador). Cierra instaladores antiguos que se hubieran quedado colgados y cada descarga va a un archivo nuevo. Si aun así la instalación automática falla dos veces, la app ya no te bloquea: puedes seguir usándola y bajar el instalador desde la web.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.13.0/actualizar.png"
     },
     {
-      "tipo": "mejora",
+      "tipo": "arreglo",
+      "icono": "lock",
+      "titulo": "Tus ajustes, a salvo",
+      "texto": "La configuración se guarda primero aparte y luego se cambia de golpe, con una copia de seguridad. Si la app se cierra a medias, tus miras y perfiles siguen ahí. Y si abres la app cuando ya está abierta en la bandeja, ahora aparece la ventana en vez de no hacer nada."
+    },
+    {
+      "tipo": "nuevo",
       "icono": "sparkles",
-      "titulo": "Se siguen leyendo bien y no gastan",
-      "texto": "Todo el texto y los paneles de cristal se ven claros encima de los temas nuevos, y la animación cuesta pocos milisegundos por fotograma. Como siempre, se pausa sola mientras juegas.",
-      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.12.0/app.png"
+      "titulo": "Marcos y banners animados",
+      "texto": "En Mi perfil hay una tienda nueva. Ganas puntos usando la app (1 por minuto, 20 por día y 50 por logro) y los canjeas por marcos y banners animados: un dragón rojo que se enrosca bajo tu foto y escupe fuego, y un castillo en llamas con un dragón que pasa volando. Con Premium, los 3 primeros marcos y los 3 primeros banners son gratis.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.13.0/perfil.png"
     }
   ]
 }
