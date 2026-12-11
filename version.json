@@ -1,37 +1,42 @@
 {
-  "version": "4.15.1",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.15.1",
+  "version": "4.16.0",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.16.0",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.15.1",
+  "minima": "4.16.0",
   "novedades": [
-    "Pestaña de Amigos rehecha: tu escuadrón, quién juega a qué con el color de cada juego y solicitudes mucho más claras",
-    "Ahora puedes cancelar las solicitudes que has enviado y copiar tu usuario para pasárselo a tus amigos",
-    "Nuevo: botón de Amigos arriba (👥) con su propia pestaña: Amigos y Añadir amigos",
-    "Ves a qué está jugando cada amigo y puedes aceptar solicitudes desde «Añadir amigos»"
+    "Avisos en pantalla rehechos: tarjeta de logro con insignia, número destacado, confeti y barra de tiempo",
+    "Amigos se actualiza solo cada 2 minutos y te avisa cuando un amigo empieza a jugar",
+    "La vista previa de la mira solo sale en las páginas de mira: el resto de páginas tienen más espacio",
+    "Fotos por defecto generadas para cada usuario y Anillo infernal mejorado"
   ],
   "fecha": "11 dic 2026",
   "parche": [
     {
       "tipo": "mejora",
-      "icono": "users",
-      "titulo": "Amigos rehecho: tu escuadrón",
-      "texto": "Arriba ves tu tarjeta con a qué estás jugando y cuántos amigos tienes en línea y jugando. Tus amigos salen agrupados en «Jugando ahora», «En línea» y «Desconectados»; los que juegan llevan el color y las siglas de su juego. En «Añadir amigos» aceptas o rechazas con un clic, puedes cancelar las solicitudes que enviaste y copiar tu usuario para que te añadan.",
-      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.15.1/amigos.png"
-    },
-    {
-      "tipo": "nuevo",
-      "icono": "users",
-      "titulo": "Pestaña de Amigos",
-      "texto": "Arriba, junto a los atajos, hay un botón con dos personitas que abre la pestaña de Amigos dentro de la app. Tiene dos apartados: «Amigos», con tu lista, quién está en línea y a qué está jugando cada uno; y «Añadir amigos», donde mandas solicitudes por nombre de usuario y aceptas o rechazas las que te llegan. El botón muestra un número rojo cuando tienes solicitudes nuevas.",
-      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.15.0/amigos.png"
+      "icono": "sparkles",
+      "titulo": "Avisos en pantalla rehechos",
+      "texto": "Los avisos grandes (¡CORRECTO! del juego de adivinar, ganador de la ronda, fin del tiempo, regalos y tus alertas) ahora salen como una tarjeta de logro: insignia animada con icono, título de color, el nombre en grande, el número acertado en una ficha, confeti con gravedad, un brillo que la cruza y una barra con el tiempo que queda.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.16.0/avisos.png"
     },
     {
       "tipo": "mejora",
-      "icono": "sparkles",
-      "titulo": "Marcos rehechos",
-      "texto": "Anillo infernal, Tormenta de plasma y Órbita galáctica tienen ahora su propio aro alrededor de la foto y todo queda dentro del marco. Se han quitado el marco del dragón y los banners de la tienda; si los habías comprado, se te devuelven los puntos.",
-      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.15.0/marcos.png"
+      "icono": "users",
+      "titulo": "Amigos al día sin abrir la pestaña",
+      "texto": "La app consulta tus amigos cada 2 minutos aunque no estés en la pestaña: tus amigos ven a qué juegas, te llegan las solicitudes con su numerito y te avisa cuando un amigo empieza a jugar.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.16.0/amigos.png"
+    },
+    {
+      "tipo": "mejora",
+      "icono": "monitor",
+      "titulo": "Más espacio",
+      "texto": "La vista previa de la mira se desliza fuera en las páginas donde no pinta nada (Amigos, Mi perfil, TikTok, Ajustes…), así el contenido ocupa todo el ancho."
+    },
+    {
+      "tipo": "mejora",
+      "icono": "user",
+      "titulo": "Fotos por defecto y Anillo infernal",
+      "texto": "Quien no tiene foto ahora sale con un avatar propio generado a partir de su nombre (colores y formas distintos para cada uno). El Anillo infernal tiene llamas más suaves y un halo de calor."
     }
   ]
 }
