@@ -1,10 +1,11 @@
 {
-  "version": "4.17.0",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.17.0",
+  "version": "4.17.1",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.17.1",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.17.0",
+  "minima": "4.17.1",
   "novedades": [
+    "La ruleta ahora tiene su botón «Mover en pantalla» y el menú indica dónde está: TikTok Live › Ruleta",
     "Nueva ruleta para TikTok Live: gira sola con cada follow o regalo y tú eliges qué pone cada porción, sus colores y cuánto sale",
     "TikTok Live rehecho: cabecera de estudio del directo con estadísticas y pestañas (Ronda, Ruleta, Adivina, Sonidos, Pruebas)",
     "Widget de Top donadores rediseñado: una sola tarjeta con reloj, chips y barra de proporción en cada fila"
