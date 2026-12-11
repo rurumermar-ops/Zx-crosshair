@@ -1,16 +1,23 @@
 {
-  "version": "4.19.1",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.19.1",
+  "version": "4.19.2",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.19.2",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.19.1",
+  "minima": "4.19.2",
   "novedades": [
+    "Los regalos salen con su dibujo de TikTok (rosa, león, galaxia…) en vez del nombre",
     "Avisos en pantalla rediseñados: más pequeños, en una sola línea y sin fondo",
-    "Overlays «solo en el directo»: tú no los ves, tus espectadores sí (ruleta, avisos, donadores… todos)",
-    "Nueva fuente de navegador para OBS con fondo transparente"
+    "Overlays «solo en el directo»: tú no los ves, tus espectadores sí (ruleta, avisos, donadores… todos)"
   ],
   "fecha": "11 dic 2026",
   "parche": [
+    {
+      "tipo": "mejora",
+      "icono": "gift",
+      "titulo": "Dibujo real de cada regalo",
+      "texto": "En el aviso de regalo, en el pie del Top donadores y en la animación de galaxia ya no pone «Rosa ×5 💎»: sale el dibujo del regalo tal como lo ves en TikTok, seguido de cuántos han mandado. La app lo descarga la primera vez que alguien envía ese regalo y lo guarda para las siguientes. Mientras tanto usa su emoji.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.19.2/regalos.png"
+    },
     {
       "tipo": "mejora",
       "icono": "bell",
@@ -24,13 +31,6 @@
       "titulo": "Overlays solo para el directo",
       "texto": "En Overlays › «Solo en el directo» puedes marcar cualquier overlay (ruleta, top donadores, adivina el número, avisos grandes, galaxia de regalos, chat, objetivo…). Desaparece de tu pantalla para que no te moleste mientras juegas, pero tus espectadores lo siguen viendo en el directo.",
       "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.19.0/solo_directo.png"
-    },
-    {
-      "tipo": "nuevo",
-      "icono": "film",
-      "titulo": "Fuente de navegador para OBS",
-      "texto": "Copia la dirección que sale en Overlays y añádela en OBS como «Navegador» con la resolución de tu pantalla, encima de la captura del juego. Cada overlay sale con fondo transparente y en el mismo sitio donde lo colocaste. Con «Mover overlays» vuelven a verse un momento para recolocarlos.",
-      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.19.0/obs.png"
     }
   ]
 }
