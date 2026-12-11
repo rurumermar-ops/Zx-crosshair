@@ -1,5 +1,5 @@
 -- ============================================================================
---  Zx_Crosshair 💎 · AMIGOS (lista de amigos + invitaciones con 7 días de Premium) + versión 4.14.1
+--  Zx_Crosshair 💎 · AMIGOS (lista de amigos + invitaciones con 7 días de Premium) + versión 4.15.0
 --
 --  Cómo se usa:  Supabase › SQL Editor › New query › pega este archivo ENTERO › Run.
 --  Se puede ejecutar todas las veces que quieras: no borra cuentas, claves ni invitaciones.
@@ -91,6 +91,7 @@ grant execute on function public.usar_invitacion(text, text, text), public.mis_i
 -- ============================================================================
 alter table public.cuentas add column if not exists perfil jsonb not null default '{}'::jsonb;
 alter table public.cuentas add column if not exists visto timestamptz;
+alter table public.cuentas add column if not exists jugando text;
 
 create table if not exists public.amistades (
   de      uuid not null references public.cuentas(id) on delete cascade,
@@ -117,7 +118,8 @@ create or replace function public._amigo_json(u public.cuentas) returns json
 language sql stable security definer set search_path = public as $$
   select json_build_object('usuario', u.usuario, 'perfil', coalesce(u.perfil, '{}'::jsonb),
                            'online', coalesce(u.visto > now() - interval '3 minutes', false),
-                           'visto', u.visto, 'premium', public._es_premium(u.id))
+                           'visto', u.visto, 'premium', public._es_premium(u.id),
+                           'jugando', case when u.visto > now() - interval '3 minutes' then u.jugando end)
 $$;
 
 -- guarda lo que ven tus amigos: frase, marco, banner y una foto pequeña (máx. 40 KB)
@@ -138,15 +140,20 @@ begin
   return json_build_object('ok', true);
 end $$;
 
-create or replace function public.amigos_lista(p_token text)
+drop function if exists public.amigos_lista(text);
+drop function if exists public.amigos_lista(text, text);
+-- p_jugando: el juego que tienes abierto (lo ven tus amigos mientras estás en línea)
+create or replace function public.amigos_lista(p_token text, p_jugando text default null)
 returns json language plpgsql security definer set search_path = public as $$
 declare c public.cuentas;
 begin
   c := public._sesion_cuenta(p_token);
   if c.id is null then return json_build_object('ok', false, 'error', 'sesion'); end if;
-  update public.cuentas set visto = now() where id = c.id;
+  update public.cuentas set visto = now(), jugando = nullif(left(trim(coalesce(p_jugando, '')), 40), '')
+   where id = c.id;
   return json_build_object('ok', true, 'yo', c.usuario,
-    'amigos', coalesce((select json_agg(public._amigo_json(u) order by (u.visto > now() - interval '3 minutes') desc nulls last, u.usuario)
+    'amigos', coalesce((select json_agg(public._amigo_json(u) order by (u.visto > now() - interval '3 minutes') desc nulls last,
+                                               (u.jugando is not null) desc, u.usuario)
         from public.amistades a join public.cuentas u on u.id = case when a.de = c.id then a.para else a.de end
        where a.estado = 'aceptada' and (a.de = c.id or a.para = c.id) and not u.bloqueada), '[]'::json),
     'recibidas', coalesce((select json_agg(public._amigo_json(u) order by a.creada desc)
@@ -211,9 +218,9 @@ begin
 end $$;
 
 revoke all on function public._es_premium(uuid), public._amigo_json(public.cuentas) from public, anon, authenticated;
-revoke all on function public.perfil_guardar(text, jsonb), public.amigos_lista(text), public.amigo_pedir(text, text),
+revoke all on function public.perfil_guardar(text, jsonb), public.amigos_lista(text, text), public.amigo_pedir(text, text),
   public.amigo_responder(text, text, boolean), public.amigo_quitar(text, text) from public;
-grant execute on function public.perfil_guardar(text, jsonb), public.amigos_lista(text), public.amigo_pedir(text, text),
+grant execute on function public.perfil_guardar(text, jsonb), public.amigos_lista(text, text), public.amigo_pedir(text, text),
   public.amigo_responder(text, text, boolean), public.amigo_quitar(text, text) to anon, authenticated;
 
 -- ============================================================================
@@ -221,16 +228,16 @@ grant execute on function public.perfil_guardar(text, jsonb), public.amigos_list
 -- ============================================================================
 insert into public.app_config (id) values (1) on conflict (id) do nothing;
 update public.app_config set
-  ultima_version = '4.14.1',
-  version_minima = '4.14.1',
-  descarga       = 'https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.14.1',
+  ultima_version = '4.15.0',
+  version_minima = '4.15.0',
+  descarga       = 'https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.15.0',
   novedades      = '["Nuevo: apartado de Amigos con solicitudes, quién está en línea y sus marcos y banners animados",
                      "Marcos y banners mucho más espectaculares",
                      "4 marcos y 5 banners en la tienda",
                      "El dragón del banner quema el castillo con su aliento"]'::jsonb
 where id = 1;
 
--- Comprobación: debe salir 4.14.1 y 7 funciones
+-- Comprobación: debe salir 4.15.0 y 7 funciones
 select (select ultima_version from public.app_config where id = 1) as version,
        (select count(*) from pg_proc where proname in ('usar_invitacion', 'mis_invitaciones', 'perfil_guardar', 'amigos_lista',
          'amigo_pedir', 'amigo_responder', 'amigo_quitar')) as funciones_amigos;
