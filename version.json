@@ -1,37 +1,27 @@
 {
-  "version": "4.17.1",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.17.1",
+  "version": "4.18.0",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.18.0",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.17.1",
+  "minima": "4.18.0",
   "novedades": [
-    "La ruleta ahora tiene su botón «Mover en pantalla» y el menú indica dónde está: TikTok Live › Ruleta",
-    "Nueva ruleta para TikTok Live: gira sola con cada follow o regalo y tú eliges qué pone cada porción, sus colores y cuánto sale",
-    "TikTok Live rehecho: cabecera de estudio del directo con estadísticas y pestañas (Ronda, Ruleta, Adivina, Sonidos, Pruebas)",
-    "Widget de Top donadores rediseñado: una sola tarjeta con reloj, chips y barra de proporción en cada fila"
+    "La mira queda centrada al píxel exacto también con el escalado de Windows al 125 %, 175 %, 225 %…",
+    "La lupa apunta exactamente al centro de la mira",
+    "Premium más seguro: se confirma con el servidor y no se puede activar editando archivos"
   ],
   "fecha": "11 dic 2026",
   "parche": [
     {
-      "tipo": "nuevo",
-      "icono": "dice",
-      "titulo": "Ruleta de follows y regalos",
-      "texto": "Una ruleta en pantalla que gira sola cuando alguien te sigue o te manda un regalo (puedes elegir qué regalo y desde cuántos diamantes). Cada porción es tuya: escribes lo que sale (retos, premios, castigos…), le pones el color que quieras y su probabilidad de ×1 a ×10. Trae plantillas (Retos, Premios, Sí/No, Números, Castigos de juego), paletas de colores (Arcoíris, Neón, Fuego, Hielo, Pastel, Oro y negro, Tema), título, color del borde, duración del giro, sonido, cola si llegan varios a la vez y opción de esconderla cuando no gira.",
-      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.17.0/ruleta.png"
+      "tipo": "arreglo",
+      "icono": "target",
+      "titulo": "Mira centrada al píxel",
+      "texto": "Con algunos escalados de Windows (125 %, 175 %, 225 %…) la mira quedaba 1 píxel arriba o a la izquierda del centro real. Ahora la app lee la resolución real de tu pantalla y la posición exacta de la ventana, así que cae justo en el centro con cualquier escalado. La lupa también apunta ya al centro exacto."
     },
     {
       "tipo": "mejora",
-      "icono": "gift",
-      "titulo": "TikTok Live más ordenado",
-      "texto": "Arriba tienes el estudio del directo: tu usuario, si estás en directo y los diamantes, donadores, follows y ruletas de la sesión. Todo lo demás va en pestañas en vez de una lista eterna.",
-      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.17.0/tiktok.png"
-    },
-    {
-      "tipo": "mejora",
-      "icono": "trophy",
-      "titulo": "Top donadores rediseñado",
-      "texto": "El overlay ahora es una sola tarjeta: reloj grande con barra de progreso, chips con el mínimo, el tiempo extra y los participantes, medallas, una barra en cada fila que enseña cuánto lleva cada uno respecto al primero y el último regalo abajo.",
-      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.17.0/donadores.png"
+      "icono": "lock",
+      "titulo": "Premium más seguro",
+      "texto": "El Premium se confirma con el servidor y queda sellado para tu ordenador: editar los archivos de la app ya no lo activa. Si no hay internet, el Premium sigue funcionando hasta 3 días; en cuanto vuelve la conexión se confirma solo. Si al actualizar no ves tu Premium, conéctate a internet: se recupera en unos segundos."
     }
   ]
 }
