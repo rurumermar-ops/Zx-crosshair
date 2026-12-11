@@ -1,42 +1,36 @@
 {
-  "version": "4.16.0",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.16.0",
+  "version": "4.17.0",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.17.0",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.16.0",
+  "minima": "4.17.0",
   "novedades": [
-    "Avisos en pantalla rehechos: tarjeta de logro con insignia, número destacado, confeti y barra de tiempo",
-    "Amigos se actualiza solo cada 2 minutos y te avisa cuando un amigo empieza a jugar",
-    "La vista previa de la mira solo sale en las páginas de mira: el resto de páginas tienen más espacio",
-    "Fotos por defecto generadas para cada usuario y Anillo infernal mejorado"
+    "Nueva ruleta para TikTok Live: gira sola con cada follow o regalo y tú eliges qué pone cada porción, sus colores y cuánto sale",
+    "TikTok Live rehecho: cabecera de estudio del directo con estadísticas y pestañas (Ronda, Ruleta, Adivina, Sonidos, Pruebas)",
+    "Widget de Top donadores rediseñado: una sola tarjeta con reloj, chips y barra de proporción en cada fila"
   ],
   "fecha": "11 dic 2026",
   "parche": [
     {
-      "tipo": "mejora",
-      "icono": "sparkles",
-      "titulo": "Avisos en pantalla rehechos",
-      "texto": "Los avisos grandes (¡CORRECTO! del juego de adivinar, ganador de la ronda, fin del tiempo, regalos y tus alertas) ahora salen como una tarjeta de logro: insignia animada con icono, título de color, el nombre en grande, el número acertado en una ficha, confeti con gravedad, un brillo que la cruza y una barra con el tiempo que queda.",
-      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.16.0/avisos.png"
+      "tipo": "nuevo",
+      "icono": "dice",
+      "titulo": "Ruleta de follows y regalos",
+      "texto": "Una ruleta en pantalla que gira sola cuando alguien te sigue o te manda un regalo (puedes elegir qué regalo y desde cuántos diamantes). Cada porción es tuya: escribes lo que sale (retos, premios, castigos…), le pones el color que quieras y su probabilidad de ×1 a ×10. Trae plantillas (Retos, Premios, Sí/No, Números, Castigos de juego), paletas de colores (Arcoíris, Neón, Fuego, Hielo, Pastel, Oro y negro, Tema), título, color del borde, duración del giro, sonido, cola si llegan varios a la vez y opción de esconderla cuando no gira.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.17.0/ruleta.png"
     },
     {
       "tipo": "mejora",
-      "icono": "users",
-      "titulo": "Amigos al día sin abrir la pestaña",
-      "texto": "La app consulta tus amigos cada 2 minutos aunque no estés en la pestaña: tus amigos ven a qué juegas, te llegan las solicitudes con su numerito y te avisa cuando un amigo empieza a jugar.",
-      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.16.0/amigos.png"
+      "icono": "gift",
+      "titulo": "TikTok Live más ordenado",
+      "texto": "Arriba tienes el estudio del directo: tu usuario, si estás en directo y los diamantes, donadores, follows y ruletas de la sesión. Todo lo demás va en pestañas en vez de una lista eterna.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.17.0/tiktok.png"
     },
     {
       "tipo": "mejora",
-      "icono": "monitor",
-      "titulo": "Más espacio",
-      "texto": "La vista previa de la mira se desliza fuera en las páginas donde no pinta nada (Amigos, Mi perfil, TikTok, Ajustes…), así el contenido ocupa todo el ancho."
-    },
-    {
-      "tipo": "mejora",
-      "icono": "user",
-      "titulo": "Fotos por defecto y Anillo infernal",
-      "texto": "Quien no tiene foto ahora sale con un avatar propio generado a partir de su nombre (colores y formas distintos para cada uno). El Anillo infernal tiene llamas más suaves y un halo de calor."
+      "icono": "trophy",
+      "titulo": "Top donadores rediseñado",
+      "texto": "El overlay ahora es una sola tarjeta: reloj grande con barra de progreso, chips con el mínimo, el tiempo extra y los participantes, medallas, una barra en cada fila que enseña cuánto lleva cada uno respecto al primero y el último regalo abajo.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.17.0/donadores.png"
     }
   ]
 }
