@@ -1,35 +1,24 @@
 {
-  "version": "4.19.3",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.19.3",
+  "version": "4.20.0",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.20.0",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.19.3",
-  "novedades": [
-    "Preparada para Microsoft Store",
-    "Nueva página de política de privacidad en la web",
-    "Los regalos salen con su dibujo de TikTok (rosa, león, galaxia…) en vez del nombre"
-  ],
+  "minima": "4.20.0",
+  "novedades": "6 marcos nuevos por puntos y el Anillo infernal rehecho",
   "fecha": "11 dic 2026",
   "parche": [
     {
-      "tipo": "mejora",
-      "icono": "lock",
-      "titulo": "Lista para Microsoft Store",
-      "texto": "La app ya sabe funcionar también instalada desde Microsoft Store: allí las actualizaciones llegan por la Store y el inicio con Windows se activa en «Aplicaciones de inicio». En la web hay una nueva página con la política de privacidad, que explica qué datos se guardan en tu PC y cuáles se envían al servidor."
+      "tipo": "nuevo",
+      "icono": "sparkles",
+      "titulo": "6 marcos nuevos en la tienda",
+      "texto": "Mira táctica, Sakura, Glitch, Radiactivo, Corona de hielo y Corona real. Se compran con puntos en Mi perfil.",
+      "imagen": "parches/4.20.0/marcos.png"
     },
     {
       "tipo": "mejora",
-      "icono": "gift",
-      "titulo": "Dibujo real de cada regalo",
-      "texto": "En el aviso de regalo, en el pie del Top donadores y en la animación de galaxia ya no pone «Rosa ×5 💎»: sale el dibujo del regalo tal como lo ves en TikTok, seguido de cuántos han mandado. La app lo descarga la primera vez que alguien envía ese regalo y lo guarda para las siguientes. Mientras tanto usa su emoji.",
-      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.19.2/regalos.png"
-    },
-    {
-      "tipo": "mejora",
-      "icono": "bell",
-      "titulo": "Avisos más discretos",
-      "texto": "Los avisos de «¡Correcto!», ganador de la ronda, fin del tiempo, regalos y tus alertas ahora son una sola línea pequeña arriba de la pantalla, sin tarjeta de fondo, sin halos ni confeti. El texto lleva un contorno oscuro para leerse encima de cualquier juego.",
-      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.19.1/avisos.png"
+      "icono": "star",
+      "titulo": "Anillo infernal rehecho",
+      "texto": "Llamas dibujadas que se mueven de verdad, más nítidas y sin manchas."
     }
   ]
 }
