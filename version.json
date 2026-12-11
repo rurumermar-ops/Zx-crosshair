@@ -1,27 +1,29 @@
 {
-  "version": "4.18.0",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.18.0",
+  "version": "4.19.0",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.19.0",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.18.0",
+  "minima": "4.19.0",
   "novedades": [
-    "La mira queda centrada al píxel exacto también con el escalado de Windows al 125 %, 175 %, 225 %…",
-    "La lupa apunta exactamente al centro de la mira",
-    "Premium más seguro: se confirma con el servidor y no se puede activar editando archivos"
+    "Overlays «solo en el directo»: tú no los ves, tus espectadores sí (ruleta, avisos, donadores… todos)",
+    "Nueva fuente de navegador para OBS con fondo transparente",
+    "Interruptor «solo en el directo» también en la ruleta de TikTok Live"
   ],
   "fecha": "11 dic 2026",
   "parche": [
     {
-      "tipo": "arreglo",
-      "icono": "target",
-      "titulo": "Mira centrada al píxel",
-      "texto": "Con algunos escalados de Windows (125 %, 175 %, 225 %…) la mira quedaba 1 píxel arriba o a la izquierda del centro real. Ahora la app lee la resolución real de tu pantalla y la posición exacta de la ventana, así que cae justo en el centro con cualquier escalado. La lupa también apunta ya al centro exacto."
+      "tipo": "nuevo",
+      "icono": "eyeoff",
+      "titulo": "Overlays solo para el directo",
+      "texto": "En Overlays › «Solo en el directo» puedes marcar cualquier overlay (ruleta, top donadores, adivina el número, avisos grandes, galaxia de regalos, chat, objetivo…). Desaparece de tu pantalla para que no te moleste mientras juegas, pero tus espectadores lo siguen viendo en el directo.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.19.0/solo_directo.png"
     },
     {
-      "tipo": "mejora",
-      "icono": "lock",
-      "titulo": "Premium más seguro",
-      "texto": "El Premium se confirma con el servidor y queda sellado para tu ordenador: editar los archivos de la app ya no lo activa. Si no hay internet, el Premium sigue funcionando hasta 3 días; en cuanto vuelve la conexión se confirma solo. Si al actualizar no ves tu Premium, conéctate a internet: se recupera en unos segundos."
+      "tipo": "nuevo",
+      "icono": "film",
+      "titulo": "Fuente de navegador para OBS",
+      "texto": "Copia la dirección que sale en Overlays y añádela en OBS como «Navegador» con la resolución de tu pantalla, encima de la captura del juego. Cada overlay sale con fondo transparente y en el mismo sitio donde lo colocaste. Con «Mover overlays» vuelven a verse un momento para recolocarlos.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.19.0/obs.png"
     }
   ]
 }
