@@ -1,16 +1,23 @@
 {
-  "version": "4.19.0",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.19.0",
+  "version": "4.19.1",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.19.1",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.19.0",
+  "minima": "4.19.1",
   "novedades": [
+    "Avisos en pantalla rediseñados: más pequeños, en una sola línea y sin fondo",
     "Overlays «solo en el directo»: tú no los ves, tus espectadores sí (ruleta, avisos, donadores… todos)",
-    "Nueva fuente de navegador para OBS con fondo transparente",
-    "Interruptor «solo en el directo» también en la ruleta de TikTok Live"
+    "Nueva fuente de navegador para OBS con fondo transparente"
   ],
   "fecha": "11 dic 2026",
   "parche": [
+    {
+      "tipo": "mejora",
+      "icono": "bell",
+      "titulo": "Avisos más discretos",
+      "texto": "Los avisos de «¡Correcto!», ganador de la ronda, fin del tiempo, regalos y tus alertas ahora son una sola línea pequeña arriba de la pantalla, sin tarjeta de fondo, sin halos ni confeti. El texto lleva un contorno oscuro para leerse encima de cualquier juego.",
+      "imagen": "https://rurumermar-ops.github.io/Zx-crosshair/parches/4.19.1/avisos.png"
+    },
     {
       "tipo": "nuevo",
       "icono": "eyeoff",
