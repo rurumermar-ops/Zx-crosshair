@@ -1,17 +1,23 @@
 {
-  "version": "4.20.1",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.20.1",
+  "version": "4.21.0",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.21.0",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.20.1",
-  "novedades": "Preparada para la nueva dirección de la web",
+  "minima": "4.21.0",
+  "novedades": "Verificación del email con código y recuperar la contraseña",
   "fecha": "12 dic 2026",
   "parche": [
     {
-      "tipo": "mejora",
-      "icono": "link",
-      "titulo": "Nueva dirección de la web",
-      "texto": "La app ya sabe encontrar la web y las actualizaciones en su nueva dirección. No tienes que hacer nada."
+      "tipo": "nuevo",
+      "icono": "lock",
+      "titulo": "Confirma tu email con un código",
+      "texto": "Al crear una cuenta te llega un código de 6 cifras a tu correo. Así nadie puede usar un email que no es suyo. Si te equivocaste al escribirlo, lo puedes cambiar desde la misma pantalla."
+    },
+    {
+      "tipo": "nuevo",
+      "icono": "key",
+      "titulo": "¿Olvidaste la contraseña?",
+      "texto": "Ahora te mandamos un código a tu email para poner una contraseña nueva, sin tener que escribirnos."
     }
   ]
 }

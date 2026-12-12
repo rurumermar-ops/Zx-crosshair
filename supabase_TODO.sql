@@ -1,3 +1,4 @@
+-- ⚠️ Si vuelves a ejecutar este archivo, ejecuta DESPUÉS supabase_email.sql (verificación del email con código).
 -- ============================================================================
 --  Zx_Crosshair 💎 · TODO LO DE SUPABASE EN UN SOLO ARCHIVO (versión 4.9.2)
 --
