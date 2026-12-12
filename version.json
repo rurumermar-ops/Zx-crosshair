@@ -1,29 +1,26 @@
 {
-  "version": "4.22.1",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.22.1",
+  "version": "4.23.0",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4230",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.22.1",
-  "novedades": "Nuevo tema de overlays: Hacker",
+  "minima": "4.23.0",
+  "novedades": "Campo de tiro arreglado (las dianas salen siempre) con arma y retroceso, tema Kitsune para Premium y la app mejor organizada.",
   "fecha": "12 dic 2026",
   "parche": [
     {
-      "tipo": "nuevo",
-      "icono": "palette",
-      "titulo": "Tema Hacker",
-      "texto": "Marco de ordenador antiguo, kills, deaths, wins y objetivo de seguidores con píxeles de glitch."
+      "icon": "target",
+      "titulo": "Campo de tiro arreglado",
+      "texto": "Las dianas salen siempre en pantalla y, si se van, una flecha te dice dónde. Puedes poner un arma con manos que se levanta al disparar."
     },
     {
-      "tipo": "nuevo",
-      "icono": "target",
-      "titulo": "Cámara de monitor antiguo",
-      "texto": "Líneas verdes suaves pasan por la cámara y una luz amarilla recorre sus bordes."
+      "icon": "palette",
+      "titulo": "Kitsune ahora es Premium",
+      "texto": "El tema de overlays Kitsune pasa a ser exclusivo de Premium. Tóxico y Hacker siguen gratis."
     },
     {
-      "tipo": "nuevo",
-      "icono": "trophy",
-      "titulo": "El virus se sacude",
-      "texto": "En wins, el virus del monitor tiembla y al sumar se sacude con un glitch."
+      "icon": "check",
+      "titulo": "App más ordenada",
+      "texto": "Menú por grupos (Tu mira, Juego, Stream, Social, App) y cada opción Premium en su página: Mira Pro en Diseño, macros en Auto clicker, overlays de streamer en Overlays…"
     }
   ]
 }
