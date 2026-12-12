@@ -1,12 +1,17 @@
 {
-  "version": "4.23.0",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4230",
+  "version": "4.23.1",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4231",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.23.0",
-  "novedades": "Campo de tiro arreglado (las dianas salen siempre) con arma y retroceso, tema Kitsune para Premium y la app mejor organizada.",
+  "minima": "4.23.1",
+  "novedades": "El arma del campo de tiro se coloca como en el juego: abajo a la derecha, sin tapar la mira.",
   "fecha": "12 dic 2026",
   "parche": [
+    {
+      "icon": "target",
+      "titulo": "Arma en su sitio",
+      "texto": "El arma del campo de tiro va abajo a la derecha, como en el juego, con la punta lejos de la mira. Al disparar se levanta un poco."
+    },
     {
       "icon": "target",
       "titulo": "Campo de tiro arreglado",
