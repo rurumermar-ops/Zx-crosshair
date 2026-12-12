@@ -9,7 +9,7 @@ window.ZX_CONFIG = {
 
   // Si todavía no has creado ninguna «Release», se descarga este archivo de la propia web.
   descargaDeRespaldo: "descargas/Zx_Crosshair_Instalador.zip",
-  versionDeRespaldo: "4.22.0",
+  versionDeRespaldo: "4.22.1",
 
   // Tu servidor de Discord
   discord: "https://discord.gg/GzfUbcRrQM",

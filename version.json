@@ -1,35 +1,29 @@
 {
-  "version": "4.22.0",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.22.0",
+  "version": "4.22.1",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.22.1",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.22.0",
-  "novedades": "Temas de overlays nuevos: Tóxico y Sakura",
+  "minima": "4.22.1",
+  "novedades": "Nuevo tema de overlays: Hacker",
   "fecha": "12 dic 2026",
   "parche": [
     {
       "tipo": "nuevo",
       "icono": "palette",
-      "titulo": "Temas Tóxico y Sakura",
-      "texto": "Marco de webcam, kills, deaths, wins y objetivo de seguidores con arte animado. Elige el tema en Overlays."
+      "titulo": "Tema Hacker",
+      "texto": "Marco de ordenador antiguo, kills, deaths, wins y objetivo de seguidores con píxeles de glitch."
     },
     {
       "tipo": "nuevo",
       "icono": "target",
-      "titulo": "Kills y deaths con mirilla",
-      "texto": "Al sumar, una mirilla apunta al icono, le da y el icono salta."
-    },
-    {
-      "tipo": "nuevo",
-      "icono": "palette",
-      "titulo": "Marco de webcam",
-      "texto": "La cámara va por debajo del marco y el centro queda transparente para OBS."
+      "titulo": "Cámara de monitor antiguo",
+      "texto": "Líneas verdes suaves pasan por la cámara y una luz amarilla recorre sus bordes."
     },
     {
       "tipo": "nuevo",
       "icono": "trophy",
-      "titulo": "Contador de wins",
-      "texto": "Ctrl+Alt+W suma una win y Ctrl+Alt+X la resta."
+      "titulo": "El virus se sacude",
+      "texto": "En wins, el virus del monitor tiembla y al sumar se sacude con un glitch."
     }
   ]
 }
