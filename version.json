@@ -1,23 +1,35 @@
 {
-  "version": "4.21.2",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.21.2",
+  "version": "4.22.0",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.22.0",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.21.2",
-  "novedades": "La ventana vuelve a su tamaño normal",
+  "minima": "4.22.0",
+  "novedades": "Temas de overlays nuevos: Tóxico y Sakura",
   "fecha": "12 dic 2026",
   "parche": [
     {
-      "tipo": "arreglo",
-      "icono": "check",
-      "titulo": "La ventana vuelve a su tamaño",
-      "texto": "La ventana ya no se hace más grande que la pantalla: abre con su tamaño de siempre y centrada."
+      "tipo": "nuevo",
+      "icono": "palette",
+      "titulo": "Temas Tóxico y Sakura",
+      "texto": "Marco de webcam, kills, deaths, wins y objetivo de seguidores con arte animado. Elige el tema en Overlays."
     },
     {
-      "tipo": "mejora",
-      "icono": "user",
-      "titulo": "Botón de cuenta más pequeño",
-      "texto": "Arriba solo se ve tu foto. Púlsala para ir a tu perfil, cambiar de cuenta o cerrar sesión."
+      "tipo": "nuevo",
+      "icono": "target",
+      "titulo": "Kills y deaths con mirilla",
+      "texto": "Al sumar, una mirilla apunta al icono, le da y el icono salta."
+    },
+    {
+      "tipo": "nuevo",
+      "icono": "cam",
+      "titulo": "Marco de webcam",
+      "texto": "La cámara va por debajo del marco y el centro queda transparente para OBS."
+    },
+    {
+      "tipo": "nuevo",
+      "icono": "trophy",
+      "titulo": "Contador de wins",
+      "texto": "Ctrl+Alt+W suma una win y Ctrl+Alt+X la resta."
     }
   ]
 }
