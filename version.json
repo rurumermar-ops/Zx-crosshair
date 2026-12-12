@@ -1,31 +1,26 @@
 {
-  "version": "4.23.1",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4231",
+  "version": "4.24.0",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4240",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.23.1",
-  "novedades": "El arma del campo de tiro se coloca como en el juego: abajo a la derecha, sin tapar la mira.",
+  "minima": "4.24.0",
+  "novedades": "El campo de tiro trae arma de serie y te da el número exacto de sensibilidad para el juego que elijas.",
   "fecha": "12 dic 2026",
   "parche": [
     {
       "icon": "target",
-      "titulo": "Arma en su sitio",
-      "texto": "El arma del campo de tiro va abajo a la derecha, como en el juego, con la punta lejos de la mira. Al disparar se levanta un poco."
-    },
-    {
-      "icon": "target",
-      "titulo": "Campo de tiro arreglado",
-      "texto": "Las dianas salen siempre en pantalla y, si se van, una flecha te dice dónde. Puedes poner un arma con manos que se levanta al disparar."
-    },
-    {
-      "icon": "palette",
-      "titulo": "Kitsune ahora es Premium",
-      "texto": "El tema de overlays Kitsune pasa a ser exclusivo de Premium. Tóxico y Hacker siguen gratis."
+      "titulo": "Sens perfecta para tu juego",
+      "texto": "Elige tu juego y tu DPI: al terminar el campo de tiro te dice el número exacto que poner en ese juego, y el eDPI."
     },
     {
       "icon": "check",
-      "titulo": "App más ordenada",
-      "texto": "Menú por grupos (Tu mira, Juego, Stream, Social, App) y cada opción Premium en su página: Mira Pro en Diseño, macros en Auto clicker, overlays de streamer en Overlays…"
+      "titulo": "Arma de serie",
+      "texto": "El campo de tiro ya trae un arma con manos que se levanta al disparar. Puedes cambiarla por la tuya."
+    },
+    {
+      "icon": "palette",
+      "titulo": "Página más simple",
+      "texto": "Se quita la medición con regla. La página ahora se llama «Sens perfecta»."
     }
   ]
 }
