@@ -1,23 +1,23 @@
 {
-  "version": "4.21.0",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.21.0",
+  "version": "4.21.1",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.21.1",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.21.0",
-  "novedades": "Verificación del email con código y recuperar la contraseña",
+  "minima": "4.21.1",
+  "novedades": "Botón de tu cuenta: perfil, cambiar de cuenta y cerrar sesión",
   "fecha": "12 dic 2026",
   "parche": [
     {
       "tipo": "nuevo",
-      "icono": "lock",
-      "titulo": "Confirma tu email con un código",
-      "texto": "Al crear una cuenta te llega un código de 6 cifras a tu correo. Así nadie puede usar un email que no es suyo. Si te equivocaste al escribirlo, lo puedes cambiar desde la misma pantalla."
+      "icono": "user",
+      "titulo": "Tu cuenta, siempre a mano",
+      "texto": "Arriba a la derecha tienes tu foto y tu usuario. Púlsalo para ir a tu perfil, a los ajustes de la cuenta, cambiar de cuenta o cerrar sesión."
     },
     {
-      "tipo": "nuevo",
-      "icono": "key",
-      "titulo": "¿Olvidaste la contraseña?",
-      "texto": "Ahora te mandamos un código a tu email para poner una contraseña nueva, sin tener que escribirnos."
+      "tipo": "mejora",
+      "icono": "lock",
+      "titulo": "Correo del código rediseñado",
+      "texto": "El correo con tu código de verificación ahora lleva el logo, el código en casillas grandes y avisa de cuándo caduca."
     }
   ]
 }

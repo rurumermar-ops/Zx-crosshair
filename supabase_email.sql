@@ -1,5 +1,5 @@
 -- ============================================================================
---  Zx_Crosshair 4.21.0 — VERIFICAR EL EMAIL CON UN CÓDIGO (y recuperar la contraseña)
+--  Zx_Crosshair 4.21.1 — VERIFICAR EL EMAIL CON UN CÓDIGO (y recuperar la contraseña)
 --
 --  Ejecútalo entero en Supabase → SQL Editor → New query → Run.
 --  Necesita que antes se haya ejecutado supabase_TODO.sql (usa sus tablas de cuentas).
@@ -78,6 +78,79 @@ begin
   return true;
 end $$;
 
+-- Plantilla del correo (tablas e estilos en línea: se ve igual en Gmail, Outlook, Proton y el móvil)
+create or replace function public._email_html(p_tipo text, p_usuario text, p_cod text) returns text
+language plpgsql immutable as $$
+declare
+  web    text := 'https://rurumermar-ops.github.io/Zx-crosshair/';
+  logo   text := 'https://rurumermar-ops.github.io/Zx-crosshair/assets/correo_logo.png';
+  es_reset boolean := p_tipo = 'reset';
+  etiqueta text := case when es_reset then 'SEGURIDAD DE LA CUENTA' else 'VERIFICACIÓN DE CUENTA' end;
+  titulo text := case when es_reset then 'Tu código para cambiar la contraseña' else '¡Ya casi estás dentro!' end;
+  frase  text := case when es_reset
+    then 'Hola <b style="color:#ffffff">' || p_usuario || '</b>, alguien (seguramente tú) ha pedido poner una contraseña nueva. Escribe este código en la app:'
+    else 'Hola <b style="color:#ffffff">' || p_usuario || '</b>, escribe este código en Zx_Crosshair para activar tu cuenta y guardar tus miras en la nube:' end;
+  cajas  text := '';
+  i int;
+begin
+  for i in 1..6 loop
+    cajas := cajas
+      || '<td align="center" valign="middle" width="52" height="64" bgcolor="#1a1230" style="width:52px;height:64px;'
+      || 'background:#1a1230;border:1px solid #6d4bd8;border-radius:12px;font-family:''SF Mono'',Consolas,''Courier New'',monospace;'
+      || 'font-size:32px;font-weight:800;color:#ffffff;line-height:64px">' || substr(p_cod, i, 1) || '</td>'
+      || case when i = 3 then '<td width="18" style="width:18px;color:#6d4bd8;font-size:24px;font-weight:800" align="center">·</td>'
+              when i < 6 then '<td width="8" style="width:8px;font-size:0;line-height:0">&nbsp;</td>' else '' end;
+  end loop;
+  return
+  '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+  || '<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>Zx_Crosshair</title></head>'
+  || '<body style="margin:0;padding:0;background:#07040f">'
+  -- texto de vista previa (lo que se lee en la bandeja antes de abrirlo)
+  || '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#07040f">Tu código es ' || p_cod
+  || ' · caduca en 15 minutos' || repeat('&#8204;&nbsp;', 40) || '</div>'
+  || '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#07040f" style="background:#07040f">'
+  || '<tr><td align="center" style="padding:36px 14px">'
+  || '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:500px">'
+  -- logo y marca
+  || '<tr><td align="center" style="padding:0 0 22px">'
+  || '<img src="' || logo || '" width="76" height="76" alt="Zx_Crosshair" style="display:block;width:76px;height:76px;border-radius:22px;border:0">'
+  || '<div style="margin-top:12px;font-family:''Segoe UI'',Roboto,Helvetica,Arial,sans-serif;font-size:20px;font-weight:800;'
+  || 'letter-spacing:.3px;color:#ffffff"><span style="color:#a78bfa">Zx</span>_Crosshair</div></td></tr>'
+  -- tarjeta
+  || '<tr><td bgcolor="#120c22" style="background:#120c22;background-image:linear-gradient(160deg,#1d1238 0%,#120c22 55%,#0d0919 100%);'
+  || 'border:1px solid #2b1f4a;border-radius:24px;overflow:hidden">'
+  || '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">'
+  || '<tr><td height="4" bgcolor="#8b5cf6" style="height:4px;line-height:4px;font-size:0;background:#8b5cf6;'
+  || 'background-image:linear-gradient(90deg,#6d28d9,#a855f7,#ec4899,#22d3ee)">&nbsp;</td></tr>'
+  || '<tr><td style="padding:34px 34px 10px;font-family:''Segoe UI'',Roboto,Helvetica,Arial,sans-serif">'
+  || '<div style="display:inline-block;padding:6px 12px;border-radius:999px;background:#241848;border:1px solid #3b2a6b;'
+  || 'font-size:11px;font-weight:800;letter-spacing:1.6px;color:#c4b5fd">' || etiqueta || '</div>'
+  || '<h1 style="margin:18px 0 10px;font-size:26px;line-height:1.25;font-weight:800;color:#ffffff">' || titulo || '</h1>'
+  || '<p style="margin:0;font-size:15px;line-height:1.6;color:#b9b0d4">' || frase || '</p></td></tr>'
+  -- el código
+  || '<tr><td align="center" style="padding:26px 20px 8px">'
+  || '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>' || cajas || '</tr></table></td></tr>'
+  || '<tr><td align="center" style="padding:14px 20px 4px;font-family:''Segoe UI'',Roboto,Helvetica,Arial,sans-serif">'
+  || '<span style="display:inline-block;padding:7px 14px;border-radius:999px;background:#1a1230;border:1px solid #2b1f4a;'
+  || 'font-size:13px;color:#c4b5fd">⏱&nbsp; Caduca en <b style="color:#ffffff">15 minutos</b></span></td></tr>'
+  || '<tr><td align="center" style="padding:6px 34px 0;font-family:''Segoe UI'',Roboto,Helvetica,Arial,sans-serif;font-size:12px;color:#6f6790">'
+  || 'Consejo: puedes copiar el código entero y pegarlo en la primera casilla.</td></tr>'
+  -- aviso de seguridad
+  || '<tr><td style="padding:26px 34px 32px">'
+  || '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+  || '<td bgcolor="#0d0919" style="background:#0d0919;border:1px solid #2b1f4a;border-radius:14px;padding:16px 18px;'
+  || 'font-family:''Segoe UI'',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.55;color:#9a92b8">'
+  || '<b style="color:#ffffff">🔒 ¿No has sido tú?</b><br>Ignora este correo: sin el código nadie puede entrar ni cambiar nada. '
+  || 'Nunca te pediremos este código por Discord, TikTok ni mensaje privado.</td></tr></table></td></tr>'
+  || '</table></td></tr>'
+  -- pie
+  || '<tr><td align="center" style="padding:24px 20px 0;font-family:''Segoe UI'',Roboto,Helvetica,Arial,sans-serif;'
+  || 'font-size:12px;line-height:1.7;color:#5f5880">Tu mira, fija y perfecta en cualquier juego.<br>'
+  || '<a href="' || web || '" style="color:#a78bfa;text-decoration:none;font-weight:700">Zx_Crosshair</a>'
+  || ' &nbsp;·&nbsp; Correo automático, no hace falta responder.</td></tr>'
+  || '</table></td></tr></table></body></html>';
+end $$;
+
 -- Crea un código nuevo y lo manda. Devuelve json: ok / espera (segundos) / error.
 create or replace function public._mandar_codigo(c public.cuentas, p_tipo text) returns json
 language plpgsql security definer set search_path = public, extensions as $$
@@ -103,23 +176,11 @@ begin
 
   if p_tipo = 'reset' then
     asunto := cod || ' es tu código para cambiar la contraseña';
-    titulo := 'Cambiar la contraseña';
-    frase  := 'Has pedido poner una contraseña nueva en tu cuenta <b>' || c.usuario || '</b>. Escribe este código en la app:';
   else
     asunto := cod || ' es tu código de Zx_Crosshair';
-    titulo := 'Confirma tu email';
-    frase  := 'Hola <b>' || c.usuario || '</b>, escribe este código en la app para activar tu cuenta:';
   end if;
-  html := '<div style="background:#0b0614;padding:32px 12px;font-family:Segoe UI,Arial,sans-serif">'
-       || '<div style="max-width:440px;margin:0 auto;background:#151024;border:1px solid #2a2140;border-radius:16px;padding:28px">'
-       || '<div style="font-size:13px;color:#a78bfa;font-weight:700;letter-spacing:1px">ZX_CROSSHAIR</div>'
-       || '<h1 style="color:#ffffff;font-size:22px;margin:10px 0 14px">' || titulo || '</h1>'
-       || '<p style="color:#c4bdd6;font-size:15px;line-height:1.5;margin:0 0 20px">' || frase || '</p>'
-       || '<div style="background:#0b0614;border-radius:12px;padding:18px;text-align:center;font-size:34px;'
-       || 'font-weight:800;letter-spacing:10px;color:#ffffff;font-family:Consolas,monospace">' || cod || '</div>'
-       || '<p style="color:#8b83a3;font-size:13px;line-height:1.5;margin:20px 0 0">Caduca en 15 minutos. '
-       || 'Si no has sido tú, ignora este correo: nadie puede entrar sin el código.</p>'
-       || '</div></div>';
+  html := public._email_html(p_tipo, c.usuario, cod);
+  titulo := case when p_tipo = 'reset' then 'Cambiar la contraseña' else 'Confirma tu email' end;
   if not public._enviar_email(c.email, asunto, html,
         titulo || E'\n\nTu código: ' || cod || E'\n\nCaduca en 15 minutos. Si no has sido tú, ignora este correo.') then
     return json_build_object('ok', false, 'error', 'email_no_config');
@@ -349,9 +410,9 @@ end $$;
 create or replace function public.probar_email(p_para text) returns text
 language plpgsql security definer set search_path = public as $$
 begin
-  if not public._enviar_email(lower(trim(p_para)), 'Prueba de Zx_Crosshair',
-      '<p style="font-family:Arial">Si lees esto, los códigos de Zx_Crosshair ya se envían bien. ✅</p>',
-      'Si lees esto, los códigos de Zx_Crosshair ya se envían bien.') then
+  if not public._enviar_email(lower(trim(p_para)), '123456 es tu código de Zx_Crosshair (prueba)',
+      public._email_html('verificar', 'prueba', '123456'),
+      'Prueba de Zx_Crosshair. Tu código: 123456') then
     return 'Primero ejecuta configurar_email.'; end if;
   return 'Enviado. En unos segundos ejecuta: select * from public.estado_email();';
 end $$;
@@ -365,7 +426,7 @@ $$;
 
 -- ---------------------------------------------------------------- permisos
 revoke all on function public._email_activo(), public._ocultar_email(text), public._enviar_email(text, text, text, text),
-  public._mandar_codigo(public.cuentas, text), public._comprobar_codigo(public.cuentas, text, text),
+  public._mandar_codigo(public.cuentas, text), public._comprobar_codigo(public.cuentas, text, text), public._email_html(text, text, text),
   public._cuenta_auth(text, text, text), public.configurar_email(text, text), public.probar_email(text),
   public.estado_email() from public, anon, authenticated;
 revoke all on function public.reenviar_codigo(text, text, text, text),
@@ -379,11 +440,11 @@ grant execute on function public.registrar(text, text, text, text, text, boolean
 -- ---------------------------------------------------------------- versión en el panel
 insert into public.app_config (id) values (1) on conflict (id) do nothing;
 update public.app_config set
-  ultima_version = '4.21.0',
-  version_minima = '4.21.0',
-  descarga       = 'https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.21.0',
-  novedades      = '["Las cuentas nuevas se confirman con un código que llega a tu email",
-                     "¿Olvidaste la contraseña? Ahora te mandamos un código para poner una nueva"]'::jsonb
+  ultima_version = '4.21.1',
+  version_minima = '4.21.1',
+  descarga       = 'https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.21.1',
+  novedades      = '["Botón de tu cuenta arriba: perfil, cambiar de cuenta y cerrar sesión",
+                     "Correo del código rediseñado"]'::jsonb
 where id = 1;
 select (select ultima_version from public.app_config where id = 1) as version,
        public._email_activo() as correo_configurado,

@@ -1,5 +1,5 @@
 -- ============================================================================
---  Zx_Crosshair 💎 · AMIGOS (lista de amigos + invitaciones con 7 días de Premium) + versión 4.21.0
+--  Zx_Crosshair 💎 · AMIGOS (lista de amigos + invitaciones con 7 días de Premium) + versión 4.21.1
 --
 --  Cómo se usa:  Supabase › SQL Editor › New query › pega este archivo ENTERO › Run.
 --  Se puede ejecutar todas las veces que quieras: no borra cuentas, claves ni invitaciones.
@@ -228,16 +228,16 @@ grant execute on function public.perfil_guardar(text, jsonb), public.amigos_list
 -- ============================================================================
 insert into public.app_config (id) values (1) on conflict (id) do nothing;
 update public.app_config set
-  ultima_version = '4.21.0',
-  version_minima = '4.21.0',
-  descarga       = 'https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.21.0',
+  ultima_version = '4.21.1',
+  version_minima = '4.21.1',
+  descarga       = 'https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.21.1',
   novedades      = '["Nuevo: apartado de Amigos con solicitudes, quién está en línea y sus marcos y banners animados",
                      "Marcos y banners mucho más espectaculares",
                      "4 marcos y 5 banners en la tienda",
                      "El dragón del banner quema el castillo con su aliento"]'::jsonb
 where id = 1;
 
--- Comprobación: debe salir 4.21.0 y 7 funciones
+-- Comprobación: debe salir 4.21.1 y 7 funciones
 select (select ultima_version from public.app_config where id = 1) as version,
        (select count(*) from pg_proc where proname in ('usar_invitacion', 'mis_invitaciones', 'perfil_guardar', 'amigos_lista',
          'amigo_pedir', 'amigo_responder', 'amigo_quitar')) as funciones_amigos;
