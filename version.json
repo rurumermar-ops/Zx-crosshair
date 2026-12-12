@@ -21,7 +21,7 @@
     },
     {
       "tipo": "nuevo",
-      "icono": "cam",
+      "icono": "palette",
       "titulo": "Marco de webcam",
       "texto": "La cámara va por debajo del marco y el centro queda transparente para OBS."
     },
