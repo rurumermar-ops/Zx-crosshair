@@ -1,24 +1,17 @@
 {
-  "version": "4.20.0",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.20.0",
+  "version": "4.20.1",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.20.1",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.20.0",
-  "novedades": "6 marcos nuevos por puntos y el Anillo infernal rehecho",
-  "fecha": "11 dic 2026",
+  "minima": "4.20.1",
+  "novedades": "Preparada para la nueva dirección de la web",
+  "fecha": "12 dic 2026",
   "parche": [
     {
-      "tipo": "nuevo",
-      "icono": "sparkles",
-      "titulo": "6 marcos nuevos en la tienda",
-      "texto": "Mira táctica, Sakura, Glitch, Radiactivo, Corona de hielo y Corona real. Se compran con puntos en Mi perfil.",
-      "imagen": "parches/4.20.0/marcos.png"
-    },
-    {
       "tipo": "mejora",
-      "icono": "star",
-      "titulo": "Anillo infernal rehecho",
-      "texto": "Llamas dibujadas que se mueven de verdad, más nítidas y sin manchas."
+      "icono": "link",
+      "titulo": "Nueva dirección de la web",
+      "texto": "La app ya sabe encontrar la web y las actualizaciones en su nueva dirección. No tienes que hacer nada."
     }
   ]
 }
