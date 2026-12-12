@@ -440,9 +440,9 @@ grant execute on function public.registrar(text, text, text, text, text, boolean
 -- ---------------------------------------------------------------- versión en el panel
 insert into public.app_config (id) values (1) on conflict (id) do nothing;
 update public.app_config set
-  ultima_version = '4.21.1',
-  version_minima = '4.21.1',
-  descarga       = 'https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.21.1',
+  ultima_version = '4.21.2',
+  version_minima = '4.21.2',
+  descarga       = 'https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.21.2',
   novedades      = '["Botón de tu cuenta arriba: perfil, cambiar de cuenta y cerrar sesión",
                      "Correo del código rediseñado"]'::jsonb
 where id = 1;

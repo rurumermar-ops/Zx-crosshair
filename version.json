@@ -1,23 +1,23 @@
 {
-  "version": "4.21.1",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.21.1",
+  "version": "4.21.2",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4.21.2",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.21.1",
-  "novedades": "Botón de tu cuenta: perfil, cambiar de cuenta y cerrar sesión",
+  "minima": "4.21.2",
+  "novedades": "La ventana vuelve a su tamaño normal",
   "fecha": "12 dic 2026",
   "parche": [
     {
-      "tipo": "nuevo",
-      "icono": "user",
-      "titulo": "Tu cuenta, siempre a mano",
-      "texto": "Arriba a la derecha tienes tu foto y tu usuario. Púlsalo para ir a tu perfil, a los ajustes de la cuenta, cambiar de cuenta o cerrar sesión."
+      "tipo": "arreglo",
+      "icono": "check",
+      "titulo": "La ventana vuelve a su tamaño",
+      "texto": "La ventana ya no se hace más grande que la pantalla: abre con su tamaño de siempre y centrada."
     },
     {
       "tipo": "mejora",
-      "icono": "lock",
-      "titulo": "Correo del código rediseñado",
-      "texto": "El correo con tu código de verificación ahora lleva el logo, el código en casillas grandes y avisa de cuándo caduca."
+      "icono": "user",
+      "titulo": "Botón de cuenta más pequeño",
+      "texto": "Arriba solo se ve tu foto. Púlsala para ir a tu perfil, cambiar de cuenta o cerrar sesión."
     }
   ]
 }
