@@ -1,29 +1,25 @@
 {
-  "version": "5.0.0",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5000",
+  "version": "5.0.1",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5001",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "5.0.0",
-  "novedades": "Zx_Crosshair 5.0: ahora tus amigos ven de verdad a qué estás jugando, al momento.",
+  "minima": "5.0.1",
+  "novedades": "Arreglado el error «Windows no encuentra el archivo \\» al actualizar, y el botón Jugar en Roblox ya abre la Torre de TikTok.",
   "fecha": "2026-12-13",
   "parche": [
     {
-      "icon": "game",
-      "titulo": "Detecta tu juego de verdad",
-      "texto": "Funciona con juegos con anticheat (VALORANT, Fortnite…), con cualquier juego de Steam, Epic, Riot, Xbox, EA, Ubisoft, GOG o Battle.net, y con juegos a pantalla completa."
-    },
-    {
-      "icon": "users",
-      "titulo": "Tus amigos lo ven al momento",
-      "texto": "En cuanto cambias de juego se lo decimos a tus amigos, y la lista de Amigos se actualiza cada 20 segundos mientras la tienes abierta."
-    },
-    {
       "icon": "check",
-      "titulo": "Tú decides qué se ve",
-      "texto": "En Amigos ves qué juego ven tus amigos. Si alguno no sale, escríbelo a mano, o apaga «Compartir» para no enseñar a qué juegas."
+      "titulo": "Adiós al error «\\\\»",
+      "texto": "Después de actualizarse, la app salía con un aviso de Windows y no se volvía a abrir sola. Arreglado."
+    },
+    {
+      "icon": "game",
+      "titulo": "Torre de TikTok publicada",
+      "texto": "En Juegos, «Jugar en Roblox» ya abre el juego. Copia tu código y pégalo en el panel del juego (tecla P)."
     }
   ],
-  "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5000",
-  "app_zip_sha256": "26dfc24ee4bcdc379abbfb8bcedda478446df26a7091c24f7b98ba08e80fc92b",
-  "app_zip_desde": "4.29.0"
+  "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5001",
+  "app_zip_sha256": "0da675c5b2b02ba3d66a7962767e76b4b44a0d987c55d20709be332ecc6ae6c5",
+  "app_zip_desde": "4.29.0",
+  "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
