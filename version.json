@@ -1,21 +1,26 @@
 {
-  "version": "4.25.0",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4250",
+  "version": "4.26.0",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4260",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.25.0",
-  "novedades": "Temas con fondos nuevos de verdad: neón, luna, hiperespacio, sedas, sakura, oro líquido y más.",
+  "minima": "4.26.0",
+  "novedades": "Temas animados y mucho más rápidos, y 5 temas Premium rehechos.",
   "fecha": "12 dic 2026",
   "parche": [
     {
       "icon": "palette",
-      "titulo": "Fondos nuevos para los temas",
-      "texto": "11 fondos renderizados: Neón iridiscente, Noche de luna, Ondas B/N, Atardecer retro, Seda negra, Hiperespacio, Seda carmesí, Cerezo en flor y Oro líquido. Premium: Cielo infernal y Estallido de energía."
+      "titulo": "Temas animados",
+      "texto": "Cada fondo se mueve: estrellas que brillan, lluvia, nieve, saltos al hiperespacio, brillos sobre la seda y el oro, luces del árbol de Navidad…"
     },
     {
       "icon": "check",
-      "titulo": "Ajustes",
-      "texto": "La página de Overlays ya no se sale del borde en ventanas pequeñas."
+      "titulo": "Mucho más rápida",
+      "texto": "Ajustes iba muy lento porque recargaba las imágenes de los temas en cada fotograma. Ahora va unas 14 veces más rápido."
+    },
+    {
+      "icon": "palette",
+      "titulo": "Temas Premium nuevos",
+      "texto": "Aurora boreal, Ciudad neón, Navidad nevada, Halloween y Verano tropical con fondos totalmente nuevos."
     }
   ]
 }
