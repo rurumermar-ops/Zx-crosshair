@@ -1,24 +1,29 @@
 {
-  "version": "4.29.1",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4291",
+  "version": "4.30.0",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4300",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.29.1",
-  "novedades": "Torre de TikTok: los me gusta y los comandos del chat (!palabra) ya llegan al juego de Roblox.",
+  "minima": "4.30.0",
+  "novedades": "Invitar amigos arreglado: los dos ganáis 7 días de Premium y tu código sale arriba en Mi perfil.",
   "fecha": "2026-12-13",
   "parche": [
     {
-      "icon": "game",
-      "titulo": "Torre de TikTok: me gusta y chat",
-      "texto": "La app manda al juego de Roblox los me gusta (agrupados) y los comandos del chat que empiezan por ! (por ejemplo !meteoro)."
+      "icon": "gift",
+      "titulo": "Invitar amigos, de verdad",
+      "texto": "Tu código sale arriba del todo en Mi perfil, con botones para copiarlo. Cuando un amigo lo usa, LOS DOS ganáis 7 días de Premium."
+    },
+    {
+      "icon": "users",
+      "titulo": "Código al crear la cuenta",
+      "texto": "Al registrarte puedes poner el código de un amigo y se aplica solo al entrar."
     },
     {
       "icon": "check",
-      "titulo": "Botón Jugar en Roblox arreglado",
-      "texto": "Ya no da error al abrir el juego."
+      "titulo": "Ya no se bloquea por red",
+      "texto": "Antes solo se podía usar una invitación por conexión para siempre. Ahora se puede desde la misma red pasadas 24 horas (nunca desde el mismo PC)."
     }
   ],
-  "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=4290",
-  "app_zip_sha256": "14c3ea2be3f6cad4e77275d9140b0e59c01125e8b7baf669bbe7242b2127a114",
+  "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=4300",
+  "app_zip_sha256": "6801f7f25049890664fb41bf5d4a3b876d940da2e7c2d8fdfe21c29130ff0624",
   "app_zip_desde": "4.29.0"
 }
