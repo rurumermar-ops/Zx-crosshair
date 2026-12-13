@@ -1,31 +1,26 @@
 {
-  "version": "4.27.1",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4271",
-  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
-  "obligatoria": true,
-  "minima": "4.27.1",
-  "novedades": "Lista de temas más limpia.",
-  "fecha": "13 dic 2026",
-  "parche": [
-    {
-      "icon": "palette",
-      "titulo": "Menos temas, mejores",
-      "texto": "Quitados Luna, Verano, Agujero negro, Abismo, Circuito y Cosmos. Si tenías uno puesto, pasas al tema Neón."
-    },
-    {
-      "icon": "palette",
-      "titulo": "HELLFIRE",
-      "texto": "El tema infernal rehecho del todo: fondo 3D con volcanes, océano de lava y esqueletos, paneles de roca volcánica con grietas de magma y botones de lava."
-    },
-    {
-      "icon": "palette",
-      "titulo": "Fondos rehechos en 3D",
-      "texto": "Halloween, Navidad, Ciudad neón, Synthwave, Tormenta y Abismo tienen fondos nuevos renderizados en 3D."
-    },
-    {
-      "icon": "check",
-      "titulo": "Temas sin efectos encima",
-      "texto": "Los fondos ya no llevan animaciones ni efectos por encima: se ven limpios y la app va más ligera."
-    }
-  ]
+ "version": "4.28.0",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4280",
+ "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
+ "obligatoria": true,
+ "minima": "4.28.0",
+ "novedades": "Nueva sección de Juegos con Snake, que también puede manejar el chat de tu directo.",
+ "fecha": "13 dic 2026",
+ "parche": [
+  {
+   "icon": "target",
+   "titulo": "Nueva sección: Juegos",
+   "texto": "En el menú, dentro de JUEGO. Empieza con Snake: flechas o WASD para moverte, Espacio para pausar y R para reiniciar."
+  },
+  {
+   "icon": "chat",
+   "titulo": "Snake con el chat de TikTok",
+   "texto": "Pon el control en «Chat de TikTok» y tu chat mueve la serpiente escribiendo arriba, abajo, izquierda o derecha. Gana la dirección más votada."
+  },
+  {
+   "icon": "trophy",
+   "titulo": "Regalos y seguidores en el juego",
+   "texto": "Cada regalo pone una fruta dorada con el nombre de quien la manda y cada nuevo seguidor, una estrella."
+  }
+ ]
 }
