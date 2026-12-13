@@ -1,26 +1,21 @@
 {
-  "version": "4.24.0",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4240",
+  "version": "4.25.0",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4250",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.24.0",
-  "novedades": "El campo de tiro trae arma de serie y te da el número exacto de sensibilidad para el juego que elijas.",
+  "minima": "4.25.0",
+  "novedades": "Temas con fondos nuevos de verdad: neón, luna, hiperespacio, sedas, sakura, oro líquido y más.",
   "fecha": "12 dic 2026",
   "parche": [
     {
-      "icon": "target",
-      "titulo": "Sens perfecta para tu juego",
-      "texto": "Elige tu juego y tu DPI: al terminar el campo de tiro te dice el número exacto que poner en ese juego, y el eDPI."
+      "icon": "palette",
+      "titulo": "Fondos nuevos para los temas",
+      "texto": "11 fondos renderizados: Neón iridiscente, Noche de luna, Ondas B/N, Atardecer retro, Seda negra, Hiperespacio, Seda carmesí, Cerezo en flor y Oro líquido. Premium: Cielo infernal y Estallido de energía."
     },
     {
       "icon": "check",
-      "titulo": "Arma de serie",
-      "texto": "El campo de tiro ya trae un arma con manos que se levanta al disparar. Puedes cambiarla por la tuya."
-    },
-    {
-      "icon": "palette",
-      "titulo": "Página más simple",
-      "texto": "Se quita la medición con regla. La página ahora se llama «Sens perfecta»."
+      "titulo": "Ajustes",
+      "texto": "La página de Overlays ya no se sale del borde en ventanas pequeñas."
     }
   ]
 }
