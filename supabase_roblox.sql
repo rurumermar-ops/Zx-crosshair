@@ -1,5 +1,5 @@
 -- ============================================================================
---  Zx_Crosshair 4.29.0 — TORRE DE TIKTOK EN ROBLOX
+--  Zx_Crosshair 4.29.1 — TORRE DE TIKTOK EN ROBLOX
 --
 --  Ejecútalo entero en Supabase → SQL Editor → New query → Run.
 --  Se puede ejecutar varias veces.
@@ -10,19 +10,22 @@
 create table if not exists public.roblox_eventos (
   id        bigserial primary key,
   codigo    text not null,
-  tipo      text not null check (tipo in ('gift', 'follow')),
+  tipo      text not null,
   quien     text not null default '',
   regalo    text not null default '',
   diamantes int  not null default 0,
   n         int  not null default 1,
   creado    timestamptz not null default now()
 );
+alter table public.roblox_eventos drop constraint if exists roblox_eventos_tipo_check;
+alter table public.roblox_eventos add constraint roblox_eventos_tipo_check
+  check (tipo in ('gift', 'follow', 'like', 'chat'));
 create index if not exists roblox_eventos_codigo_id on public.roblox_eventos (codigo, id);
 create index if not exists roblox_eventos_creado on public.roblox_eventos (creado);
 alter table public.roblox_eventos enable row level security;   -- sin políticas: solo por las funciones
 revoke all on public.roblox_eventos from anon, authenticated;
 
--- La app manda un regalo o un seguidor.
+-- La app manda un regalo, un seguidor, un paquete de me gusta o un comando del chat (!algo).
 create or replace function public.roblox_enviar(p_codigo text, p_tipo text, p_quien text,
                                                 p_regalo text, p_diamantes int, p_n int)
 returns json language plpgsql security definer set search_path = public as $$
@@ -33,7 +36,7 @@ begin
   if c !~ '^[A-Z0-9]{10}$' then
     return json_build_object('ok', false, 'error', 'codigo');
   end if;
-  if p_tipo not in ('gift', 'follow') then
+  if p_tipo not in ('gift', 'follow', 'like', 'chat') then
     return json_build_object('ok', false, 'error', 'tipo');
   end if;
   select count(*) into recientes from public.roblox_eventos
@@ -43,7 +46,7 @@ begin
   end if;
   insert into public.roblox_eventos (codigo, tipo, quien, regalo, diamantes, n)
   values (c, p_tipo, left(coalesce(p_quien, ''), 40), left(coalesce(p_regalo, ''), 40),
-          greatest(0, least(coalesce(p_diamantes, 0), 10000000)), greatest(1, least(coalesce(p_n, 1), 999)));
+          greatest(0, least(coalesce(p_diamantes, 0), 10000000)), greatest(1, least(coalesce(p_n, 1), 100000)));
   if random() < 0.02 then
     delete from public.roblox_eventos where creado < now() - interval '1 hour';
   end if;

@@ -1,29 +1,24 @@
 {
- "version": "4.29.0",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4290",
- "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
- "obligatoria": true,
- "minima": "4.29.0",
- "novedades": "Torre de TikTok en Roblox y actualizaciones que ya no abren ningún instalador.",
- "fecha": "13 dic 2026",
- "parche": [
-  {
-   "icon": "game",
-   "titulo": "Torre de TikTok en Roblox",
-   "texto": "En Juegos: botón para jugar y tu código. Los regalos y seguidores de tu directo te suben o te bajan plataformas en el juego."
-  },
-  {
-   "icon": "reset",
-   "titulo": "Actualizaciones sin instalador",
-   "texto": "A partir de ahora la app se actualiza sola sin abrir ningún instalador, así Windows ya no la bloquea."
-  },
-  {
-   "icon": "check",
-   "titulo": "Quitado el juego de plataformas de la app",
-   "texto": "El juego de parkour ahora es en Roblox, en 3D."
-  }
- ],
- "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=4290",
- "app_zip_sha256": "9e0a31bbda6f8430e3633a8136fd735989235be28e9795dbc6175eaec3c2e716",
- "app_zip_desde": "4.29.0"
+  "version": "4.29.1",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4291",
+  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
+  "obligatoria": true,
+  "minima": "4.29.1",
+  "novedades": "Torre de TikTok: los me gusta y los comandos del chat (!palabra) ya llegan al juego de Roblox.",
+  "fecha": "2026-12-13",
+  "parche": [
+    {
+      "icon": "game",
+      "titulo": "Torre de TikTok: me gusta y chat",
+      "texto": "La app manda al juego de Roblox los me gusta (agrupados) y los comandos del chat que empiezan por ! (por ejemplo !meteoro)."
+    },
+    {
+      "icon": "check",
+      "titulo": "Botón Jugar en Roblox arreglado",
+      "texto": "Ya no da error al abrir el juego."
+    }
+  ],
+  "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=4290",
+  "app_zip_sha256": "14c3ea2be3f6cad4e77275d9140b0e59c01125e8b7baf669bbe7242b2127a114",
+  "app_zip_desde": "4.29.0"
 }
