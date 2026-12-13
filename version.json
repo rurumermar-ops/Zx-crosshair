@@ -1,26 +1,26 @@
 {
-  "version": "4.26.0",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4260",
+  "version": "4.27.0",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4270",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.26.0",
-  "novedades": "Temas animados y mucho más rápidos, y 5 temas Premium rehechos.",
-  "fecha": "12 dic 2026",
+  "minima": "4.27.0",
+  "novedades": "Tema HELLFIRE nuevo y 7 fondos rehechos en 3D.",
+  "fecha": "13 dic 2026",
   "parche": [
     {
       "icon": "palette",
-      "titulo": "Temas animados",
-      "texto": "Cada fondo se mueve: estrellas que brillan, lluvia, nieve, saltos al hiperespacio, brillos sobre la seda y el oro, luces del árbol de Navidad…"
-    },
-    {
-      "icon": "check",
-      "titulo": "Mucho más rápida",
-      "texto": "Ajustes iba muy lento porque recargaba las imágenes de los temas en cada fotograma. Ahora va unas 14 veces más rápido."
+      "titulo": "HELLFIRE",
+      "texto": "El tema infernal rehecho del todo: fondo 3D con volcanes, océano de lava y esqueletos, paneles de roca volcánica con grietas de magma y botones de lava."
     },
     {
       "icon": "palette",
-      "titulo": "Temas Premium nuevos",
-      "texto": "Aurora boreal, Ciudad neón, Navidad nevada, Halloween y Verano tropical con fondos totalmente nuevos."
+      "titulo": "Fondos rehechos en 3D",
+      "texto": "Halloween, Navidad, Ciudad neón, Synthwave, Tormenta y Abismo tienen fondos nuevos renderizados en 3D."
+    },
+    {
+      "icon": "check",
+      "titulo": "Temas sin efectos encima",
+      "texto": "Los fondos ya no llevan animaciones ni efectos por encima: se ven limpios y la app va más ligera."
     }
   ]
 }
