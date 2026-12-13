@@ -1,12 +1,27 @@
 {
- "version": "4.28.0",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4280",
+ "version": "4.28.1",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4281",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "4.28.0",
- "novedades": "Nueva sección de Juegos con Snake, que también puede manejar el chat de tu directo.",
+ "minima": "4.28.1",
+ "novedades": "Sens perfecta más fiable y con un número que puedes poner en el juego.",
  "fecha": "13 dic 2026",
  "parche": [
+  {
+   "icon": "target",
+   "titulo": "Sens perfecta arreglada",
+   "texto": "A partir de la 2.ª ronda el campo de tiro comparaba siempre las pruebas de la primera, así que el resultado no dependía de cómo jugabas. Ya compara cada ronda bien."
+  },
+  {
+   "icon": "check",
+   "titulo": "Cálculo más preciso",
+   "texto": "Busca en un rango más amplio, ignora la primera diana de calentamiento, usa la mediana para que un fallo raro no lo estropee y al final tiene en cuenta todas las pruebas."
+  },
+  {
+   "icon": "target",
+   "titulo": "Un número que puedes poner",
+   "texto": "La sens sale con un decimal (0.4, 1.3…). Solo si un decimal te cambia la velocidad más de un 4 % usa dos (0.47), nunca tres."
+  },
   {
    "icon": "target",
    "titulo": "Nueva sección: Juegos",
