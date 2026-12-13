@@ -1,41 +1,29 @@
 {
- "version": "4.28.1",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4281",
+ "version": "4.29.0",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4290",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "4.28.1",
- "novedades": "Sens perfecta más fiable y con un número que puedes poner en el juego.",
+ "minima": "4.29.0",
+ "novedades": "Torre de TikTok en Roblox y actualizaciones que ya no abren ningún instalador.",
  "fecha": "13 dic 2026",
  "parche": [
   {
-   "icon": "target",
-   "titulo": "Sens perfecta arreglada",
-   "texto": "A partir de la 2.ª ronda el campo de tiro comparaba siempre las pruebas de la primera, así que el resultado no dependía de cómo jugabas. Ya compara cada ronda bien."
+   "icon": "game",
+   "titulo": "Torre de TikTok en Roblox",
+   "texto": "En Juegos: botón para jugar y tu código. Los regalos y seguidores de tu directo te suben o te bajan plataformas en el juego."
+  },
+  {
+   "icon": "reset",
+   "titulo": "Actualizaciones sin instalador",
+   "texto": "A partir de ahora la app se actualiza sola sin abrir ningún instalador, así Windows ya no la bloquea."
   },
   {
    "icon": "check",
-   "titulo": "Cálculo más preciso",
-   "texto": "Busca en un rango más amplio, ignora la primera diana de calentamiento, usa la mediana para que un fallo raro no lo estropee y al final tiene en cuenta todas las pruebas."
-  },
-  {
-   "icon": "target",
-   "titulo": "Un número que puedes poner",
-   "texto": "La sens sale con un decimal (0.4, 1.3…). Solo si un decimal te cambia la velocidad más de un 4 % usa dos (0.47), nunca tres."
-  },
-  {
-   "icon": "target",
-   "titulo": "Nueva sección: Juegos",
-   "texto": "En el menú, dentro de JUEGO. Empieza con Snake: flechas o WASD para moverte, Espacio para pausar y R para reiniciar."
-  },
-  {
-   "icon": "chat",
-   "titulo": "Snake con el chat de TikTok",
-   "texto": "Pon el control en «Chat de TikTok» y tu chat mueve la serpiente escribiendo arriba, abajo, izquierda o derecha. Gana la dirección más votada."
-  },
-  {
-   "icon": "trophy",
-   "titulo": "Regalos y seguidores en el juego",
-   "texto": "Cada regalo pone una fruta dorada con el nombre de quien la manda y cada nuevo seguidor, una estrella."
+   "titulo": "Quitado el juego de plataformas de la app",
+   "texto": "El juego de parkour ahora es en Roblox, en 3D."
   }
- ]
+ ],
+ "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=4290",
+ "app_zip_sha256": "9e0a31bbda6f8430e3633a8136fd735989235be28e9795dbc6175eaec3c2e716",
+ "app_zip_desde": "4.29.0"
 }
