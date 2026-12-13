@@ -1,12 +1,17 @@
 {
-  "version": "4.27.0",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4270",
+  "version": "4.27.1",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=4271",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "4.27.0",
-  "novedades": "Tema HELLFIRE nuevo y 7 fondos rehechos en 3D.",
+  "minima": "4.27.1",
+  "novedades": "Lista de temas más limpia.",
   "fecha": "13 dic 2026",
   "parche": [
+    {
+      "icon": "palette",
+      "titulo": "Menos temas, mejores",
+      "texto": "Quitados Luna, Verano, Agujero negro, Abismo, Circuito y Cosmos. Si tenías uno puesto, pasas al tema Neón."
+    },
     {
       "icon": "palette",
       "titulo": "HELLFIRE",
