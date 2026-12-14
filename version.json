@@ -1,25 +1,30 @@
 {
-  "version": "5.0.1",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5001",
+  "version": "5.1.0",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5100",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "5.0.1",
-  "novedades": "Arreglado el error «Windows no encuentra el archivo \\» al actualizar, y el botón Jugar en Roblox ya abre la Torre de TikTok.",
-  "fecha": "2026-12-13",
+  "minima": "5.1.0",
+  "novedades": "Nuevo tema de overlays Tormenta (gratis), elige tu webcam para que salga dentro del marco y el temporizador y demás overlays llevan la placa del tema.",
+  "fecha": "2026-12-14",
   "parche": [
     {
-      "icon": "check",
-      "titulo": "Adiós al error «\\\\»",
-      "texto": "Después de actualizarse, la app salía con un aviso de Windows y no se volvía a abrir sola. Arreglado."
+      "icon": "bolt",
+      "titulo": "Tema Tormenta (gratis)",
+      "texto": "Rayos que recorren el marco, piedras y cristales flotando con aura azul y la barra de seguidores eléctrica."
     },
     {
-      "icon": "game",
-      "titulo": "Torre de TikTok publicada",
-      "texto": "En Juegos, «Jugar en Roblox» ya abre el juego. Copia tu código y pégalo en el panel del juego (tecla P)."
+      "icon": "record",
+      "titulo": "Tu webcam dentro del marco",
+      "texto": "En Overlays → Marco de webcam, elige tu cámara. Si la pones desde OBS, deja «Ninguna»."
+    },
+    {
+      "icon": "clock",
+      "titulo": "Overlays con la placa del tema",
+      "texto": "Con Tormenta o Tóxico, el temporizador, el reloj, el chat y los demás overlays llevan su placa."
     }
   ],
-  "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5001",
-  "app_zip_sha256": "0da675c5b2b02ba3d66a7962767e76b4b44a0d987c55d20709be332ecc6ae6c5",
+  "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5100",
+  "app_zip_sha256": "217639c24399adb4d045c6c09a8558991cf793510e266cb60841b1c31f4cc1c8",
   "app_zip_desde": "4.29.0",
   "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
