@@ -1,3 +1,4 @@
+window.__zxT0 = Date.now();
 /* Zx_Crosshair 💎 · web */
 (() => {
   "use strict";
@@ -277,6 +278,7 @@
   form.addEventListener("submit", async e => {
     e.preventDefault();
     if (form.web.value) return;                           // trampa para bots
+    if (Date.now() - (window.__zxT0 || 0) < 4000) return setMsg("Un segundo… revisa el mensaje y vuelve a darle a Enviar", "err");   // los bots envían al instante
     const titulo = form.titulo.value.trim(), descripcion = form.descripcion.value.trim();
     if (titulo.length < 3) { bad(form.titulo); return setMsg("Ponle un título (mínimo 3 letras)", "err"); }
     if (descripcion.length < 5) { bad(form.descripcion); return setMsg("Cuéntame un poco más", "err"); }
@@ -320,7 +322,9 @@
       form.reset(); files = []; renderThumbs(); setTipo(tipo);
     } catch (err) {
       console.error(err);
-      setMsg("No se ha podido enviar. Prueba otra vez o avísame por Discord.", "err");
+      const em = String(err && err.message);
+      setMsg(/demasiadas_peticiones|429|demasiados_reportes/.test(em) ? "Has enviado muchos reportes seguidos. Espera un rato y vuelve a probar 🙏"
+           : /spam/.test(em) ? "El mensaje tiene demasiados enlaces." : "No se ha podido enviar. Prueba otra vez o avísame por Discord.", "err");
     } finally {
       btn.disabled = false; btn.querySelector("span").textContent = "Enviar";
       setTimeout(() => { prog.hidden = true; bar.style.width = "0"; }, 1200);
