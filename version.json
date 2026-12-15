@@ -1,28 +1,28 @@
 {
- "version": "5.3.3",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5330",
+ "version": "5.3.4",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5340",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "5.3.3",
+ "minima": "5.3.4",
  "novedades": [
-  "Ruletas de Tormenta, Tóxico, Kitsune y Hacker recortadas de nuevo: sin restos de fondo",
-  "Se conservan los brillos, el humo y los rayos de cada tema"
+  "La vista previa de la ruleta en Overlays ya muestra la ruleta de tu tema",
+  "Ruletas de los 4 temas limpias, sin restos de fondo y con sus efectos"
  ],
  "fecha": "2026-12-15",
  "parche": [
   {
    "icon": "check",
-   "titulo": "Ruletas limpias",
-   "texto": "Las piezas de las 4 ruletas ya no llevan trozos del fondo de cuadros ni de las piezas de al lado."
+   "titulo": "Vista previa con tu tema",
+   "texto": "En Overlays, la ruleta de prueba ya sale con el aro, el centro y los efectos del tema que tengas elegido."
   },
   {
    "icon": "bolt",
-   "titulo": "Efectos intactos",
-   "texto": "Brillos, humo y rayos se mantienen, ahora sin el patrón de cuadros detrás."
+   "titulo": "Ruletas limpias",
+   "texto": "Sin trozos del fondo de cuadros y con los brillos, el humo y los rayos intactos."
   }
  ],
- "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5330",
- "app_zip_sha256": "8c2393b50b990f08392b0493be809d9c158afab8180aeb7d4708cbcab3758f2d",
+ "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5340",
+ "app_zip_sha256": "3c9a9a8e7008de73d28b011e3ce59306cfd9cc3f0a9f9768502294ee55299995",
  "app_zip_desde": "4.29.0",
  "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
