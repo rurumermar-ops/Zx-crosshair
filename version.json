@@ -1,25 +1,25 @@
 {
-  "version": "5.2.0",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5200",
+  "version": "5.3.0",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5300",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "5.2.0",
-  "novedades": "Ruletas con el arte de los temas Tormenta, Tóxico, Kitsune y Hacker.",
+  "minima": "5.3.0",
+  "novedades": "Ruletas nuevas en los 4 temas y recuadros de Kitsune y Hacker para todos los overlays.",
   "fecha": "2026-12-15",
   "parche": [
     {
       "icon": "bolt",
-      "titulo": "Ruletas temáticas",
-      "texto": "La ruleta de retos ahora lleva el aro, el centro y las placas de tu tema de overlays (Tormenta, Tóxico, Kitsune y Hacker), con tus colores y textos de siempre."
+      "titulo": "Ruletas rehechas",
+      "texto": "Aros, porciones, centros y placas nuevos en Tormenta, Tóxico, Kitsune y Hacker. Los elementos del tema giran alrededor y la porción que toca se ilumina."
     },
     {
-      "icon": "game",
-      "titulo": "Animación al girar",
-      "texto": "El aro destella cada vez que pasa una porción, salta una chispa en la flecha y el centro late mientras gira."
+      "icon": "check",
+      "titulo": "Recuadros de Kitsune y Hacker",
+      "texto": "El temporizador, el reloj, el chat y el resto de overlays llevan el recuadro del tema, con la forma que mejor encaja en cada uno."
     }
   ],
-  "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5200",
-  "app_zip_sha256": "e9c99dae93820fe6001070e9ab36268003d03cce1a76eb56a07bf8d5002dba0c",
+  "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5300",
+  "app_zip_sha256": "2447b411a222d4cc28ad30de9d0afb1a5b522afea344535355cbb5d51a762398",
   "app_zip_desde": "4.29.0",
   "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
