@@ -1,5 +1,5 @@
 -- ============================================================================
---  Zx_Crosshair 4.30.0 — INVITACIONES QUE FUNCIONAN
+--  Zx_Crosshair 5.4.0 — INVITACIONES (canjear cuando quieras)
 --
 --  Ejecútalo entero en Supabase → SQL Editor → New query → Run (se puede repetir).
 --
@@ -7,7 +7,8 @@
 --  · Antes solo se podía usar un código una vez por conexión a internet PARA SIEMPRE, y como muchas
 --    compañías comparten la misma IP entre miles de clientes, casi nadie podía. Ahora la misma
 --    conexión solo se bloquea 24 horas. El mismo ordenador sigue sin poder usar dos códigos.
---  · Se puede meter el código durante los 7 primeros días de la cuenta (antes 3).
+--  · 5.4: cualquier cuenta que no haya canjeado ningún código puede canjear uno cuando quiera
+--    (ya no hay límite de días). Sigue: un código por cuenta, por ordenador y por conexión cada 24 h.
 -- ============================================================================
 drop index if exists public.referidos_ip_idx;
 create index if not exists referidos_ip_fecha_idx on public.referidos (ip, creado);
@@ -34,7 +35,6 @@ declare c public.cuentas; inv public.cuentas; ipx text := public._ip(); hasta ti
 begin
   c := public._sesion_cuenta(p_token);
   if c.id is null then return json_build_object('ok', false, 'error', 'sesion'); end if;
-  if c.creada < now() - interval '7 days' then return json_build_object('ok', false, 'error', 'cuenta_vieja'); end if;
   if exists (select 1 from public.referidos where invitado = c.id) then
     return json_build_object('ok', false, 'error', 'ya_usado'); end if;
   select * into inv from public.cuentas
@@ -64,7 +64,7 @@ begin
   c := public._sesion_cuenta(p_token);
   if c.id is null then return json_build_object('ok', false, 'error', 'sesion'); end if;
   return json_build_object('ok', true, 'codigo', c.usuario,
-    'puede_usar', c.creada > now() - interval '7 days' and not exists (select 1 from public.referidos where invitado = c.id),
+    'puede_usar', not exists (select 1 from public.referidos where invitado = c.id),
     'invitado_por', (select u.usuario from public.referidos r join public.cuentas u on u.id = r.invitador where r.invitado = c.id),
     'total', (select count(*) from public.referidos where invitador = c.id),
     'amigos', coalesce((select json_agg(json_build_object('usuario', u.usuario, 'fecha', r.creado) order by r.creado desc)

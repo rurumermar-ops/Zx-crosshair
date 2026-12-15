@@ -1,25 +1,25 @@
 {
-  "version": "5.3.1",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5310",
-  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
-  "obligatoria": true,
-  "minima": "5.3.1",
-  "novedades": "Ruletas bien centradas y más limpias.",
-  "fecha": "2026-12-15",
-  "parche": [
-    {
-      "icon": "check",
-      "titulo": "Ruletas centradas",
-      "texto": "El disco encaja exacto en el aro de cada tema y los textos van centrados dentro de las placas."
-    },
-    {
-      "icon": "bolt",
-      "titulo": "Más limpias",
-      "texto": "Porciones con colores limpios, bordes sin restos y la placa de abajo más cerca de la ruleta."
-    }
-  ],
-  "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5310",
-  "app_zip_sha256": "5cf3075557c9916037d99e26e643ae768ee5370ef552ce03ea80c6ff2fab36df",
-  "app_zip_desde": "4.29.0",
-  "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
+ "version": "5.3.2",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5320",
+ "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
+ "obligatoria": true,
+ "minima": "5.3.2",
+ "novedades": "Canjea el código de un amigo cuando quieras, también desde Amigos.",
+ "fecha": "2026-12-15",
+ "parche": [
+  {
+   "icon": "check",
+   "titulo": "Código de amigo cuando quieras",
+   "texto": "Cualquier cuenta que no haya usado un código puede canjear uno, aunque ya tenga tiempo. Los dos ganáis 7 días de Premium."
+  },
+  {
+   "icon": "game",
+   "titulo": "Nuevo campo en Amigos",
+   "texto": "En Amigos → Añadir amigos ya puedes canjear el código de tu amigo, además de en Mi perfil."
+  }
+ ],
+ "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5320",
+ "app_zip_sha256": "20b3476dea664d98367d7edafc7d89698b0d42a55210a95d0509834608c72f46",
+ "app_zip_desde": "4.29.0",
+ "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
