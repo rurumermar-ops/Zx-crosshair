@@ -1,22 +1,34 @@
 {
- "version": "5.3.5",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5350",
+ "version": "5.3.6",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5360",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "5.3.5",
+ "minima": "5.3.6",
  "novedades": [
-  "El brillo blanco de los widgets ya no sale cada 5 segundos: ahora cada 20 y más suave"
+  "Nueva pantalla del código del email: se envía sola, se puede pegar y te dice si está bien o mal",
+  "Casilla de edad (14+) y privacidad al crear cuenta",
+  "Si el servidor te frena por demasiados intentos, ahora te lo dice claro"
  ],
  "fecha": "2026-12-15",
  "parche": [
   {
-   "icon": "clock",
-   "titulo": "Menos parpadeo",
-   "texto": "El brillo que cruza los widgets y el parpadeo de las luces salen cada 20 segundos, más lentos y suaves."
+   "icon": "check",
+   "titulo": "Código del email",
+   "texto": "Casillas limpias: al poner el 6.º número se comprueba solo. Gris mientras comprueba, rojo con sacudida si está mal y verde con ✓ si está bien. Puedes pegar el código entero."
+  },
+  {
+   "icon": "shield",
+   "titulo": "Más seguridad",
+   "texto": "Protección contra bots y ataques de fuerza bruta. Si haces demasiados intentos seguidos, la app te pide que esperes un rato."
+  },
+  {
+   "icon": "user",
+   "titulo": "Edad mínima",
+   "texto": "Para crear cuenta hay que confirmar que tienes 14 años o más y aceptar la política de privacidad."
   }
  ],
- "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5350",
- "app_zip_sha256": "7cb2907e4cbc2576c8ce284a0aca214cf3f065bf9cf2fc5ba6f403dc90f81f8b",
+ "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5360",
+ "app_zip_sha256": "9f6edd4492bb1da2cb89099e76e0a32bf08bbdaefbc5db75a69bd94e8509f94b",
  "app_zip_desde": "4.29.0",
  "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
