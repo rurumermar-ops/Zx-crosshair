@@ -1,28 +1,22 @@
 {
- "version": "5.3.4",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5340",
+ "version": "5.3.5",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5350",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "5.3.4",
+ "minima": "5.3.5",
  "novedades": [
-  "La vista previa de la ruleta en Overlays ya muestra la ruleta de tu tema",
-  "Ruletas de los 4 temas limpias, sin restos de fondo y con sus efectos"
+  "El brillo blanco de los widgets ya no sale cada 5 segundos: ahora cada 20 y más suave"
  ],
  "fecha": "2026-12-15",
  "parche": [
   {
-   "icon": "check",
-   "titulo": "Vista previa con tu tema",
-   "texto": "En Overlays, la ruleta de prueba ya sale con el aro, el centro y los efectos del tema que tengas elegido."
-  },
-  {
-   "icon": "bolt",
-   "titulo": "Ruletas limpias",
-   "texto": "Sin trozos del fondo de cuadros y con los brillos, el humo y los rayos intactos."
+   "icon": "clock",
+   "titulo": "Menos parpadeo",
+   "texto": "El brillo que cruza los widgets y el parpadeo de las luces salen cada 20 segundos, más lentos y suaves."
   }
  ],
- "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5340",
- "app_zip_sha256": "3c9a9a8e7008de73d28b011e3ce59306cfd9cc3f0a9f9768502294ee55299995",
+ "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5350",
+ "app_zip_sha256": "7cb2907e4cbc2576c8ce284a0aca214cf3f065bf9cf2fc5ba6f403dc90f81f8b",
  "app_zip_desde": "4.29.0",
  "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
