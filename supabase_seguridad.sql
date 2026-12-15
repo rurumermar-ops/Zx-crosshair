@@ -191,9 +191,32 @@ begin
   if (select count(*) from public.reportes where creado > now() - interval '1 hour') > 300 then
     raise exception 'demasiados_reportes';
   end if;
+  -- los adjuntos solo pueden apuntar a archivos subidos por el formulario (id/1.png …)
+  if exists (select 1 from jsonb_array_elements(coalesce(new.adjuntos, '[]'::jsonb)) a
+             where jsonb_typeof(a) <> 'object'
+                or coalesce(a->>'path', '') !~ '^[0-9a-f-]{36}/[0-9]{1,2}\.[a-z0-9]{1,5}$'
+                or char_length(coalesce(a->>'nombre', '')) > 120
+                or coalesce(a->>'tipo', '') !~ '^(image|video)/[a-z0-9.+-]{1,40}$') then
+    raise exception 'adjuntos_no_validos';
+  end if;
   new.estado := 'nuevo'; new.nota_admin := null;      -- nadie puede marcar su propio reporte
   return new;
 end $$;
 drop trigger if exists zx_reporte_check on public.reportes;
 create trigger zx_reporte_check before insert on public.reportes
   for each row execute function public._zx_reporte_check();
+
+-- ---------------------------------------------------------------- vigilar actividad sospechosa (solo admins)
+--  select * from public.zx_actividad();   → IPs con más peticiones en la última hora
+create or replace function public.zx_actividad()
+returns table (ip text, grupo text, peticiones bigint, ultima timestamptz)
+language sql security definer set search_path = public as $$
+  select l.ip, l.grupo, sum(l.n)::bigint, max(l.ventana)
+  from public.zx_limites l
+  where public.es_admin() and l.ventana > now() - interval '1 hour'
+  group by l.ip, l.grupo
+  order by 3 desc
+  limit 50
+$$;
+revoke all on function public.zx_actividad() from public, anon;
+grant execute on function public.zx_actividad() to authenticated;
