@@ -1,30 +1,25 @@
 {
-  "version": "5.1.0",
-  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5100",
+  "version": "5.2.0",
+  "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5200",
   "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
   "obligatoria": true,
-  "minima": "5.1.0",
-  "novedades": "Nuevo tema de overlays Tormenta (gratis), elige tu webcam para que salga dentro del marco y el temporizador y demás overlays llevan la placa del tema.",
-  "fecha": "2026-12-14",
+  "minima": "5.2.0",
+  "novedades": "Ruletas con el arte de los temas Tormenta, Tóxico, Kitsune y Hacker.",
+  "fecha": "2026-12-15",
   "parche": [
     {
       "icon": "bolt",
-      "titulo": "Tema Tormenta (gratis)",
-      "texto": "Rayos que recorren el marco, piedras y cristales flotando con aura azul y la barra de seguidores eléctrica."
+      "titulo": "Ruletas temáticas",
+      "texto": "La ruleta de retos ahora lleva el aro, el centro y las placas de tu tema de overlays (Tormenta, Tóxico, Kitsune y Hacker), con tus colores y textos de siempre."
     },
     {
-      "icon": "record",
-      "titulo": "Tu webcam dentro del marco",
-      "texto": "En Overlays → Marco de webcam, elige tu cámara. Si la pones desde OBS, deja «Ninguna»."
-    },
-    {
-      "icon": "clock",
-      "titulo": "Overlays con la placa del tema",
-      "texto": "Con Tormenta o Tóxico, el temporizador, el reloj, el chat y los demás overlays llevan su placa."
+      "icon": "game",
+      "titulo": "Animación al girar",
+      "texto": "El aro destella cada vez que pasa una porción, salta una chispa en la flecha y el centro late mientras gira."
     }
   ],
-  "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5100",
-  "app_zip_sha256": "217639c24399adb4d045c6c09a8558991cf793510e266cb60841b1c31f4cc1c8",
+  "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5200",
+  "app_zip_sha256": "e9c99dae93820fe6001070e9ab36268003d03cce1a76eb56a07bf8d5002dba0c",
   "app_zip_desde": "4.29.0",
   "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
