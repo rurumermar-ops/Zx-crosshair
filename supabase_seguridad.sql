@@ -213,7 +213,8 @@ returns table (ip text, grupo text, peticiones bigint, ultima timestamptz)
 language sql security definer set search_path = public as $$
   select l.ip, l.grupo, sum(l.n)::bigint, max(l.ventana)
   from public.zx_limites l
-  where public.es_admin() and l.ventana > now() - interval '1 hour'
+  where (public.es_admin() or session_user <> 'authenticator')   -- admin del panel o tú desde el SQL Editor
+    and l.ventana > now() - interval '1 hour'
   group by l.ip, l.grupo
   order by 3 desc
   limit 50
