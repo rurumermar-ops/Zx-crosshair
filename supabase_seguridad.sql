@@ -149,7 +149,7 @@ notify pgrst, 'reload config';
 create or replace function public.zx_bloquear(p_ip text, p_horas int default 24, p_motivo text default 'manual')
 returns json language plpgsql security definer set search_path = public as $$
 begin
-  if not public.es_admin() then return json_build_object('ok', false, 'error', 'no_admin'); end if;
+  if not (public.es_admin() or session_user <> 'authenticator') then return json_build_object('ok', false, 'error', 'no_admin'); end if;
   insert into public.zx_bloqueos (ip, hasta, motivo) values (p_ip, now() + make_interval(hours => greatest(1, p_horas)), left(p_motivo, 200))
   on conflict (ip) do update set hasta = excluded.hasta, motivo = excluded.motivo;
   return json_build_object('ok', true);
@@ -157,13 +157,13 @@ end $$;
 create or replace function public.zx_desbloquear(p_ip text)
 returns json language plpgsql security definer set search_path = public as $$
 begin
-  if not public.es_admin() then return json_build_object('ok', false, 'error', 'no_admin'); end if;
+  if not (public.es_admin() or session_user <> 'authenticator') then return json_build_object('ok', false, 'error', 'no_admin'); end if;
   delete from public.zx_bloqueos where ip = p_ip;
   return json_build_object('ok', true);
 end $$;
 create or replace function public.zx_bloqueados()
 returns setof public.zx_bloqueos language sql security definer set search_path = public as $$
-  select * from public.zx_bloqueos where public.es_admin() and hasta > now() order by creado desc
+  select * from public.zx_bloqueos where (public.es_admin() or session_user <> 'authenticator') and hasta > now() order by creado desc
 $$;
 revoke all on function public.zx_bloquear(text, int, text), public.zx_desbloquear(text), public.zx_bloqueados() from public, anon;
 grant execute on function public.zx_bloquear(text, int, text), public.zx_desbloquear(text), public.zx_bloqueados() to authenticated;
