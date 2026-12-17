@@ -1,34 +1,34 @@
 {
- "version": "5.3.6",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5360",
+ "version": "5.3.7",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5370",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "5.3.6",
+ "minima": "5.3.7",
  "novedades": [
-  "Nueva pantalla del código del email: se envía sola, se puede pegar y te dice si está bien o mal",
-  "Casilla de edad (14+) y privacidad al crear cuenta",
-  "Si el servidor te frena por demasiados intentos, ahora te lo dice claro"
+  "La app gasta mucha menos CPU: solo se redibuja lo que se mueve",
+  "Los overlays de stream gastan menos (la letra de las canciones ya no se pinta dos veces)",
+  "Todo se ve igual: mismas animaciones y mismos temas"
  ],
- "fecha": "2026-12-15",
+ "fecha": "2026-12-17",
  "parche": [
   {
+   "icon": "bolt",
+   "titulo": "Menos CPU",
+   "texto": "Antes la ventana entera se redibujaba hasta 30 veces por segundo aunque no se moviera nada. Ahora solo se repinta lo que está animado, y los brillos que pasan cada pocos segundos duermen entre pasada y pasada."
+  },
+  {
+   "icon": "monitor",
+   "titulo": "Overlays más ligeros",
+   "texto": "La letra de las canciones ya no se pinta dos veces, y sin canción sonando casi no gasta. El velocímetro del test de internet y el banner del perfil se paran cuando no los estás viendo."
+  },
+  {
    "icon": "check",
-   "titulo": "Código del email",
-   "texto": "Casillas limpias: al poner el 6.º número se comprueba solo. Gris mientras comprueba, rojo con sacudida si está mal y verde con ✓ si está bien. Puedes pegar el código entero."
-  },
-  {
-   "icon": "shield",
-   "titulo": "Más seguridad",
-   "texto": "Protección contra bots y ataques de fuerza bruta. Si haces demasiados intentos seguidos, la app te pide que esperes un rato."
-  },
-  {
-   "icon": "user",
-   "titulo": "Edad mínima",
-   "texto": "Para crear cuenta hay que confirmar que tienes 14 años o más y aceptar la política de privacidad."
+   "titulo": "Misma calidad",
+   "texto": "No se ha quitado ninguna animación ni efecto: todo se ve exactamente igual."
   }
  ],
- "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5360",
- "app_zip_sha256": "9f6edd4492bb1da2cb89099e76e0a32bf08bbdaefbc5db75a69bd94e8509f94b",
+ "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5370",
+ "app_zip_sha256": "a1bb286b21bb0cf917bcada5edd4aa607622718c72155f4609fc78525f228cc8",
  "app_zip_desde": "4.29.0",
  "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
