@@ -1,34 +1,41 @@
 {
- "version": "5.3.7",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5370",
+ "version": "5.4.0",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5400",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "5.3.7",
+ "minima": "5.4.0",
  "novedades": [
-  "La app gasta mucha menos CPU: solo se redibuja lo que se mueve",
-  "Los overlays de stream gastan menos (la letra de las canciones ya no se pinta dos veces)",
-  "Todo se ve igual: mismas animaciones y mismos temas"
+  "Nueva sección «TikTok Lives»: Overlays y TikTok Live juntos, con pestañas",
+  "Contadores de kills, wins y muertes a la vez, cada uno con sus teclas",
+  "La barra de seguidores sube sola con los follows del directo",
+  "Clips: guárdalos con la tecla o botón del ratón que quieras y con cierre «Grabado con Zx Crosshair»",
+  "El auto clicker ya clica bien"
  ],
  "fecha": "2026-12-17",
  "parche": [
   {
-   "icon": "bolt",
-   "titulo": "Menos CPU",
-   "texto": "Antes la ventana entera se redibujaba hasta 30 veces por segundo aunque no se moviera nada. Ahora solo se repinta lo que está animado, y los brillos que pasan cada pocos segundos duermen entre pasada y pasada."
+   "icon": "trophy",
+   "titulo": "Contadores",
+   "texto": "Kills, wins y muertes a la vez en pantalla. Cada uno tiene sus propias teclas para sumar, restar y reiniciar, y puedes cambiarlas (también botones del ratón). La barra de seguidores, el cronómetro, los temporizadores y la hora están en la misma pestaña."
   },
   {
-   "icon": "monitor",
-   "titulo": "Overlays más ligeros",
-   "texto": "La letra de las canciones ya no se pinta dos veces, y sin canción sonando casi no gasta. El velocímetro del test de internet y el banner del perfil se paran cuando no los estás viendo."
+   "icon": "gift",
+   "titulo": "TikTok Lives",
+   "texto": "Overlays y TikTok Live ahora son una sola sección con pestañas. Al conectar tu directo, la barra de seguidores sube sola con cada follow."
   },
   {
-   "icon": "check",
-   "titulo": "Misma calidad",
-   "texto": "No se ha quitado ninguna animación ni efecto: todo se ve exactamente igual."
+   "icon": "film",
+   "titulo": "Clips",
+   "texto": "Elige la tecla, la combinación o el botón del ratón exacto para guardar. Al final de cada clip sale el logo, @zx_crosshair y una voz: «Grabado con Zx Crosshair»."
+  },
+  {
+   "icon": "mouse",
+   "titulo": "Auto clicker",
+   "texto": "Clica de verdad en juegos y programas, y si no pones puntos clica donde tengas el ratón."
   }
  ],
- "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5370",
- "app_zip_sha256": "a1bb286b21bb0cf917bcada5edd4aa607622718c72155f4609fc78525f228cc8",
+ "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5400",
+ "app_zip_sha256": "2caf31bd8375a7562e92c28ecf2fc6f273a0e80c01ec22236c6f5579ec7ce3c2",
  "app_zip_desde": "4.29.0",
  "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
