@@ -1,28 +1,28 @@
 {
- "version": "5.4.3",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5430",
+ "version": "5.5.0",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5500",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "5.4.3",
+ "minima": "5.5.0",
  "novedades": [
-  "Un enlace para cada overlay: cada uno en su fuente, del tamaño justo",
-  "Los overlays ya no se estiran en TikTok LIVE Studio ni en OBS"
+  "Pitido de censura en TikTok Lives: si dices una palabra prohibida, el directo oye el pitido clásico",
+  "Gratis y sin IA en la nube: el reconocedor de voz funciona en tu PC"
  ],
  "fecha": "2026-12-18",
  "parche": [
   {
-   "icon": "link",
-   "titulo": "Un enlace por overlay",
-   "texto": "En Overlays → «Solo en el directo» eliges un overlay y copias su enlace. El recuadro mide justo lo que mide el overlay; la app te dice qué resolución poner."
+   "icon": "warn",
+   "titulo": "Pitido de censura",
+   "texto": "TikTok Lives → Censura. Descarga el reconocedor (una vez), instala VB-Cable y en TikTok LIVE Studio elige «CABLE Output» como micrófono."
   },
   {
    "icon": "check",
-   "titulo": "Sin estirar",
-   "texto": "La ruleta y todos los overlays mantienen su forma aunque la fuente tenga otro tamaño."
+   "titulo": "Tu lista de palabras",
+   "texto": "Trae una lista de insultos y palabras que dan problemas en los directos. Puedes añadir o quitar las que quieras."
   }
  ],
- "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5430",
- "app_zip_sha256": "85d97ef331a7cac004f69590a0f6ced28fe3aa2c1c0e9fabed7b0ff0599ceacb",
+ "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5500",
+ "app_zip_sha256": "16fc5646c419f64441136984e9add230e19f11ce60fe50d074f63ea3e319dc41",
  "app_zip_desde": "4.29.0",
  "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
