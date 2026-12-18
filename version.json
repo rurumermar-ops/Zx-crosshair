@@ -1,28 +1,34 @@
 {
- "version": "5.4.1",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5410",
+ "version": "5.4.2",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5420",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "5.4.1",
+ "minima": "5.4.2",
  "novedades": [
-  "Nueva sección «Personalización» en el menú: temas, cursores, fondo e icono de la app",
-  "Ajustes queda solo para la cuenta, idioma, sonidos y la app"
+  "Cada overlay tiene su botón «Colocar»: ya no hace falta «Mover overlays»",
+  "Ruleta: opción «Solo sale en tu pantalla cuando la giran»",
+  "Enlace nuevo para poner los overlays en TikTok LIVE Studio"
  ],
  "fecha": "2026-12-18",
  "parche": [
   {
-   "icon": "palette",
-   "titulo": "Personalización",
-   "texto": "Todo lo que cambia cómo se ve la app está ahora en su propia sección del menú: temas, apariencia, cursores, fondo con tu imagen e icono de la app."
+   "icon": "move",
+   "titulo": "Botón Colocar",
+   "texto": "Cada overlay tiene su propio botón «Colocar»: lo enciende, lo arrastras y pulsas «Listo». Solo se mueve ese, sin tocar los demás."
   },
   {
-   "icon": "gear",
-   "titulo": "Ajustes más limpio",
-   "texto": "En Ajustes solo quedan tu cuenta, actualizaciones, idioma, sonidos y las opciones de la app."
+   "icon": "dice",
+   "titulo": "Ruleta escondida",
+   "texto": "Activa «Solo sale en tu pantalla cuando la giran»: aparece con cada follow o regalo y se esconde sola al enseñar el premio."
+  },
+  {
+   "icon": "link",
+   "titulo": "TikTok LIVE Studio",
+   "texto": "En Overlays → «Solo en el directo» hay un enlace nuevo que sí acepta TikTok LIVE Studio (Añadir fuente → Enlace)."
   }
  ],
- "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5410",
- "app_zip_sha256": "753af4c6a15a23037820be93f4797d9e9de12f529f62ae1f42f5ca01a552bf77",
+ "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5420",
+ "app_zip_sha256": "85a1c4577820ec5aba2cab5071db20604dfafb2e6201ae0611637e850c21ea27",
  "app_zip_desde": "4.29.0",
  "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }

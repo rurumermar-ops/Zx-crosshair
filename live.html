@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Zx Crosshair · Directo</title><style>
+html,body{margin:0;padding:0;background:transparent;overflow:hidden;width:100vw;height:100vh}
+canvas{position:absolute;pointer-events:none;display:none}</style></head><body><script>
+const P=(new URLSearchParams(location.search).get('p')||'47821').replace(/[^0-9]/g,'');
+const B='http://127.0.0.1:'+P;
+const E={};
+function mk(id){const c=document.createElement('canvas');document.body.appendChild(c);
+ const e={c:c,g:c.getContext('2d'),im:new Image(),busy:false,live:false,last:0};
+ e.im.onload=()=>{if(e.c.width!==e.im.naturalWidth||e.c.height!==e.im.naturalHeight){e.c.width=e.im.naturalWidth;e.c.height=e.im.naturalHeight;}
+  e.g.clearRect(0,0,e.c.width,e.c.height);e.g.drawImage(e.im,0,0);e.c.style.display=e.live?'block':'none';e.busy=false;};
+ e.im.onerror=()=>{e.busy=false;};return E[id]=e;}
+async function lay(){try{const r=await fetch(B+'/layout?t='+Date.now(),{cache:'no-store'});const L=await r.json();const seen={};
+ for(const o of L.items){seen[o.id]=1;const e=E[o.id]||mk(o.id);const s=e.c.style;
+  s.left=(o.x*100)+'%';s.top=(o.y*100)+'%';s.width=(o.w*100)+'%';s.height=(o.h*100)+'%';s.opacity=o.a;e.live=true;}
+ for(const k in E){if(!seen[k]){E[k].live=false;E[k].c.style.display='none';}}}catch(err){}
+ setTimeout(lay,200);}
+function loop(){const now=performance.now();for(const k in E){const e=E[k];
+ if(e.live&&!e.busy&&now-e.last>=33){e.busy=true;e.last=now;e.im.src=B+'/f/'+k+'.png?t='+Date.now();}}
+ requestAnimationFrame(loop);}
+lay();loop();
+</script></body></html>
