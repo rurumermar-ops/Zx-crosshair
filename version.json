@@ -1,28 +1,28 @@
 {
- "version": "5.5.2",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5520",
+ "version": "5.5.3",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5530",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "5.5.2",
+ "minima": "5.5.3",
  "novedades": [
-  "Censura: botón «Probar micro» y medidores de volumen",
-  "Te dice por qué no llega audio (micro silenciado, bloqueado por Windows…)"
+  "Censura: sonido limpio, sin cortes ni chasquidos",
+  "El reconocedor entiende mejor lo que dices"
  ],
  "fecha": "2026-12-18",
  "parche": [
   {
-   "icon": "mic",
-   "titulo": "Probar micro",
-   "texto": "TikTok Lives → Censura → «Probar micro». Habla: la barra «Tu micro» se mueve si llega audio. Si no, te dice qué pasa y cómo arreglarlo."
+   "icon": "volume",
+   "titulo": "Sonido limpio",
+   "texto": "El audio de la censura va en su propio hilo, en el formato nativo de tu micro y tu salida, sin cortes aunque la app esté ocupada."
   },
   {
-   "icon": "volume",
-   "titulo": "Medidores de volumen",
-   "texto": "Dos barras en dB: lo que entra por tu micro y lo que sale al directo, con el pitido incluido."
+   "icon": "check",
+   "titulo": "Reconoce mejor",
+   "texto": "El reconocedor recibe tu voz en alta calidad, así que pilla mejor las palabras prohibidas."
   }
  ],
- "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5520",
- "app_zip_sha256": "2fb99f7620d1c6f8d88364b51644929b861f9bec2e22a09c81f7f53d3e5cd6f4",
+ "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5530",
+ "app_zip_sha256": "5b24062af17b487a0fbd3b638abccdbe8938594edda13f6716ed839cb3c52641",
  "app_zip_desde": "4.29.0",
  "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
