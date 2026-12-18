@@ -1,28 +1,19 @@
 {
- "version": "5.5.3",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5530",
+ "version": "5.6.0",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5560",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "5.5.3",
+ "minima": "5.6.0",
  "novedades": [
-  "Censura: sonido limpio, sin cortes ni chasquidos",
-  "El reconocedor entiende mejor lo que dices"
+  "Censura: nuevo botón «Instalar micrófono Zx_Crosshair». Crea en tu PC el micrófono «Zx_Crosshair Micro» (tu voz ya censurada) con un solo permiso de Windows",
+  "Las dos partes del cable salen con nombre propio: «Zx_Crosshair Micro» (lo eliges en TikTok LIVE Studio, Discord u OBS) y «Zx_Crosshair Salida» (la usa la app sola)",
+  "Si ya tenías VB-Cable, el botón solo le pone el nombre. Si algo falla, sigue funcionando con su nombre original",
+  "La app ya nunca usa el cable virtual como tu micro o tus cascos por error, aunque Windows lo ponga como predeterminado"
  ],
  "fecha": "2026-12-18",
- "parche": [
-  {
-   "icon": "volume",
-   "titulo": "Sonido limpio",
-   "texto": "El audio de la censura va en su propio hilo, en el formato nativo de tu micro y tu salida, sin cortes aunque la app esté ocupada."
-  },
-  {
-   "icon": "check",
-   "titulo": "Reconoce mejor",
-   "texto": "El reconocedor recibe tu voz en alta calidad, así que pilla mejor las palabras prohibidas."
-  }
- ],
- "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5530",
- "app_zip_sha256": "5b24062af17b487a0fbd3b638abccdbe8938594edda13f6716ed839cb3c52641",
+ "parche": "Micrófono Zx_Crosshair para la censura",
+ "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5560",
+ "app_zip_sha256": "0722651dcd7f47dbff666140d930917d276cb3270279b45a3740c3125fdedcf9",
  "app_zip_desde": "4.29.0",
  "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
