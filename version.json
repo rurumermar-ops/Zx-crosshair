@@ -1,39 +1,33 @@
 {
- "version": "5.6.1",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5561",
+ "version": "5.6.2",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5562",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "5.6.1",
+ "minima": "5.6.2",
  "novedades": [
-  "Censura: botón «Instalar micrófono Zx_Crosshair» (crea «Zx_Crosshair Micro»)",
-  "Arreglada la detección del cable en Windows de 64 bits",
-  "Si no lo encuentra, la app te enseña qué aparatos ve Windows"
+  "Micrófono Zx_Crosshair: la app comprueba de verdad si Windows guardó el nombre",
+  "Si no, te abre el panel de Sonido con los pasos para ponerlo a mano"
  ],
  "fecha": "2026-12-18",
  "parche": [
   {
-   "icon": "mic",
-   "titulo": "Micrófono Zx_Crosshair",
-   "texto": "En Censura, paso 3: un botón instala el micrófono «Zx_Crosshair Micro» (tu voz ya censurada) con un solo permiso de Windows. Elígelo en TikTok LIVE Studio, Discord u OBS."
+   "icon": "check",
+   "titulo": "Comprueba el nombre de verdad",
+   "texto": "Después de renombrar, la app vuelve a leer el nombre en Windows. Solo dice «Listo» si de verdad se ha guardado."
   },
   {
-   "icon": "check",
-   "titulo": "Detección arreglada",
-   "texto": "Corregido un fallo al leer los nombres de los aparatos de audio en Windows de 64 bits, que hacía que no encontrara el cable aunque estuviera instalado."
+   "icon": "edit",
+   "titulo": "Plan B que funciona siempre",
+   "texto": "Si Windows no deja cambiarlo solo, se abre el panel de Sonido en Grabación con los 3 pasos para ponerle «Zx_Crosshair Micro» a mano. También tienes el botón «Ponerle el nombre a mano»."
   },
   {
    "icon": "search",
-   "titulo": "Ves lo que ve Windows",
-   "texto": "Si no encuentra el micrófono, debajo del botón salen los micros y salidas que ve la app para saber qué pasa."
-  },
-  {
-   "icon": "check",
-   "titulo": "Notas del parche",
-   "texto": "Arreglado: las notas de la versión anterior salían letra a letra."
+   "titulo": "Detalle técnico",
+   "texto": "Debajo del botón sale el resultado exacto de Windows para poder arreglar la causa."
   }
  ],
- "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5561",
- "app_zip_sha256": "8b38f31a2cb1522a3aaff8c5acec297771ed017209b1758a7a580e5f5f07aea6",
+ "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5562",
+ "app_zip_sha256": "ee21188f65b22bded2e8c27eff5d89b0f6baba3741950b07d831e8a05530a160",
  "app_zip_desde": "4.29.0",
  "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
