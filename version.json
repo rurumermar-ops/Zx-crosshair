@@ -1,28 +1,28 @@
 {
- "version": "5.5.1",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5510",
+ "version": "5.5.2",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5520",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "5.5.1",
+ "minima": "5.5.2",
  "novedades": [
-  "Censura arreglada: guía paso a paso que se comprueba sola",
-  "Modo prueba: te oyes en tus cascos y ves lo que entiende el reconocedor"
+  "Censura: botón «Probar micro» y medidores de volumen",
+  "Te dice por qué no llega audio (micro silenciado, bloqueado por Windows…)"
  ],
  "fecha": "2026-12-18",
  "parche": [
   {
-   "icon": "warn",
-   "titulo": "Censura, paso a paso",
-   "texto": "TikTok Lives → Censura. Cada paso marca ✔ cuando está bien: descargar el reconocedor, probarlo con tus cascos, instalar VB-Cable y elegir «CABLE Output» en TikTok LIVE Studio."
+   "icon": "mic",
+   "titulo": "Probar micro",
+   "texto": "TikTok Lives → Censura → «Probar micro». Habla: la barra «Tu micro» se mueve si llega audio. Si no, te dice qué pasa y cómo arreglarlo."
   },
   {
-   "icon": "check",
-   "titulo": "Pruébalo antes del directo",
-   "texto": "«Probar ahora» te deja oírte con el retraso y el pitido, con la barra del micro y el texto que va entendiendo."
+   "icon": "volume",
+   "titulo": "Medidores de volumen",
+   "texto": "Dos barras en dB: lo que entra por tu micro y lo que sale al directo, con el pitido incluido."
   }
  ],
- "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5510",
- "app_zip_sha256": "ac822576c00ab64a88330dca197285a34adfb025b9cc610721eccc57f417f3ac",
+ "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5520",
+ "app_zip_sha256": "2fb99f7620d1c6f8d88364b51644929b861f9bec2e22a09c81f7f53d3e5cd6f4",
  "app_zip_desde": "4.29.0",
  "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
