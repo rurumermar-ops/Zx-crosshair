@@ -1,41 +1,28 @@
 {
- "version": "5.4.0",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5400",
+ "version": "5.4.1",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5410",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "5.4.0",
+ "minima": "5.4.1",
  "novedades": [
-  "Nueva sección «TikTok Lives»: Overlays y TikTok Live juntos, con pestañas",
-  "Contadores de kills, wins y muertes a la vez, cada uno con sus teclas",
-  "La barra de seguidores sube sola con los follows del directo",
-  "Clips: guárdalos con la tecla o botón del ratón que quieras y con cierre «Grabado con Zx Crosshair»",
-  "El auto clicker ya clica bien"
+  "Nueva sección «Personalización» en el menú: temas, cursores, fondo e icono de la app",
+  "Ajustes queda solo para la cuenta, idioma, sonidos y la app"
  ],
- "fecha": "2026-12-17",
+ "fecha": "2026-12-18",
  "parche": [
   {
-   "icon": "trophy",
-   "titulo": "Contadores",
-   "texto": "Kills, wins y muertes a la vez en pantalla. Cada uno tiene sus propias teclas para sumar, restar y reiniciar, y puedes cambiarlas (también botones del ratón). La barra de seguidores, el cronómetro, los temporizadores y la hora están en la misma pestaña."
+   "icon": "palette",
+   "titulo": "Personalización",
+   "texto": "Todo lo que cambia cómo se ve la app está ahora en su propia sección del menú: temas, apariencia, cursores, fondo con tu imagen e icono de la app."
   },
   {
-   "icon": "gift",
-   "titulo": "TikTok Lives",
-   "texto": "Overlays y TikTok Live ahora son una sola sección con pestañas. Al conectar tu directo, la barra de seguidores sube sola con cada follow."
-  },
-  {
-   "icon": "film",
-   "titulo": "Clips",
-   "texto": "Elige la tecla, la combinación o el botón del ratón exacto para guardar. Al final de cada clip sale el logo, @zx_crosshair y una voz: «Grabado con Zx Crosshair»."
-  },
-  {
-   "icon": "mouse",
-   "titulo": "Auto clicker",
-   "texto": "Clica de verdad en juegos y programas, y si no pones puntos clica donde tengas el ratón."
+   "icon": "gear",
+   "titulo": "Ajustes más limpio",
+   "texto": "En Ajustes solo quedan tu cuenta, actualizaciones, idioma, sonidos y las opciones de la app."
   }
  ],
- "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5400",
- "app_zip_sha256": "2caf31bd8375a7562e92c28ecf2fc6f273a0e80c01ec22236c6f5579ec7ce3c2",
+ "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5410",
+ "app_zip_sha256": "753af4c6a15a23037820be93f4797d9e9de12f529f62ae1f42f5ca01a552bf77",
  "app_zip_desde": "4.29.0",
  "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
