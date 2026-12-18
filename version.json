@@ -1,19 +1,39 @@
 {
- "version": "5.6.0",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5560",
+ "version": "5.6.1",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5561",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "5.6.0",
+ "minima": "5.6.1",
  "novedades": [
-  "Censura: nuevo botón «Instalar micrófono Zx_Crosshair». Crea en tu PC el micrófono «Zx_Crosshair Micro» (tu voz ya censurada) con un solo permiso de Windows",
-  "Las dos partes del cable salen con nombre propio: «Zx_Crosshair Micro» (lo eliges en TikTok LIVE Studio, Discord u OBS) y «Zx_Crosshair Salida» (la usa la app sola)",
-  "Si ya tenías VB-Cable, el botón solo le pone el nombre. Si algo falla, sigue funcionando con su nombre original",
-  "La app ya nunca usa el cable virtual como tu micro o tus cascos por error, aunque Windows lo ponga como predeterminado"
+  "Censura: botón «Instalar micrófono Zx_Crosshair» (crea «Zx_Crosshair Micro»)",
+  "Arreglada la detección del cable en Windows de 64 bits",
+  "Si no lo encuentra, la app te enseña qué aparatos ve Windows"
  ],
  "fecha": "2026-12-18",
- "parche": "Micrófono Zx_Crosshair para la censura",
- "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5560",
- "app_zip_sha256": "0722651dcd7f47dbff666140d930917d276cb3270279b45a3740c3125fdedcf9",
+ "parche": [
+  {
+   "icon": "mic",
+   "titulo": "Micrófono Zx_Crosshair",
+   "texto": "En Censura, paso 3: un botón instala el micrófono «Zx_Crosshair Micro» (tu voz ya censurada) con un solo permiso de Windows. Elígelo en TikTok LIVE Studio, Discord u OBS."
+  },
+  {
+   "icon": "check",
+   "titulo": "Detección arreglada",
+   "texto": "Corregido un fallo al leer los nombres de los aparatos de audio en Windows de 64 bits, que hacía que no encontrara el cable aunque estuviera instalado."
+  },
+  {
+   "icon": "search",
+   "titulo": "Ves lo que ve Windows",
+   "texto": "Si no encuentra el micrófono, debajo del botón salen los micros y salidas que ve la app para saber qué pasa."
+  },
+  {
+   "icon": "check",
+   "titulo": "Notas del parche",
+   "texto": "Arreglado: las notas de la versión anterior salían letra a letra."
+  }
+ ],
+ "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5561",
+ "app_zip_sha256": "8b38f31a2cb1522a3aaff8c5acec297771ed017209b1758a7a580e5f5f07aea6",
  "app_zip_desde": "4.29.0",
  "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
