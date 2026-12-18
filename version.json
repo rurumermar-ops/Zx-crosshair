@@ -1,33 +1,28 @@
 {
- "version": "5.6.2",
- "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5562",
+ "version": "5.6.3",
+ "descarga": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_Instalador.zip?v=5563",
  "web": "https://rurumermar-ops.github.io/Zx-crosshair/",
  "obligatoria": true,
- "minima": "5.6.2",
+ "minima": "5.6.3",
  "novedades": [
-  "Micrófono Zx_Crosshair: la app comprueba de verdad si Windows guardó el nombre",
-  "Si no, te abre el panel de Sonido con los pasos para ponerlo a mano"
+  "Censura: vídeo tutorial dentro de la app",
+  "Explicado qué es cada aparato: CABLE Input (salida, la usa la app) y CABLE Output (micrófono, el de TikTok)"
  ],
  "fecha": "2026-12-18",
  "parche": [
   {
-   "icon": "check",
-   "titulo": "Comprueba el nombre de verdad",
-   "texto": "Después de renombrar, la app vuelve a leer el nombre en Windows. Solo dice «Listo» si de verdad se ha guardado."
+   "icon": "play",
+   "titulo": "Vídeo tutorial",
+   "texto": "En TikTok Lives → Censura, «Cómo se usa» tiene un vídeo de 1 minuto que se reproduce ahí mismo con todos los pasos."
   },
   {
-   "icon": "edit",
-   "titulo": "Plan B que funciona siempre",
-   "texto": "Si Windows no deja cambiarlo solo, se abre el panel de Sonido en Grabación con los 3 pasos para ponerle «Zx_Crosshair Micro» a mano. También tienes el botón «Ponerle el nombre a mano»."
-  },
-  {
-   "icon": "search",
-   "titulo": "Detalle técnico",
-   "texto": "Debajo del botón sale el resultado exacto de Windows para poder arreglar la causa."
+   "icon": "mic",
+   "titulo": "Qué es cada aparato",
+   "texto": "CABLE Input es una SALIDA y la elige la app sola. CABLE Output es un MICRÓFONO: el que pones en TikTok LIVE Studio. Tu micro de siempre, en TikTok no."
   }
  ],
- "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5562",
- "app_zip_sha256": "ee21188f65b22bded2e8c27eff5d89b0f6baba3741950b07d831e8a05530a160",
+ "app_zip": "https://rurumermar-ops.github.io/Zx-crosshair/descargas/Zx_Crosshair_App.zip?v=5563",
+ "app_zip_sha256": "2b4535b7f984255e7b9612b9b9c2096f7b3ead66d46f911dea876e846c5837e3",
  "app_zip_desde": "4.29.0",
  "roblox": "https://www.roblox.com/share?code=6a9972f2315f634887833ecdf6c4c143&type=ExperienceDetails&stamp=1797192670646"
 }
